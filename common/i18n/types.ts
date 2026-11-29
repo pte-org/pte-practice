@@ -306,6 +306,8 @@ export interface LocaleDict {
     works: string;
     speakerIntro: string;
     speakerPlay: string;
+    speakerPause: string;
+    speakerResume: string;
     speakerLeft: string;
     speakerRight: string;
     speakerTips: string;
@@ -405,6 +407,7 @@ export interface LocaleDict {
     finish: string;
     finishTitle: string;
     finishDescription: string;
+    finishDescriptionMock: string;
     finishError: string;
     pauseDescription: string;
     exitWithoutSaving: string;
@@ -452,6 +455,8 @@ export interface LocaleDict {
   review: {
     scoreAll: string;
     scoreAllHint: string;
+    scoreAllHintOne: string;
+    scoringAllOne: string;
     scoringAll: string;
     scoreAllError: string;
     eyebrow: string;
