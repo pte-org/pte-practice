@@ -407,6 +407,7 @@ export const vi: LocaleDict = {
     finish: "Nộp bài",
     finishTitle: "Nộp bài ngay?",
     finishDescription: "Bạn đã trả lời {answered}/{total} câu. Các câu chưa làm sẽ được tính là bỏ qua và phiên kết thúc; bạn xem lại kết quả ở trang tiếp theo.",
+    finishDescriptionMock: "Bạn đã trả lời {answered}/{total} câu. Các câu chưa làm sẽ tính 0 điểm trong điểm ước lượng và bài thi thử kết thúc; ở trang kết quả bạn có thể bấm Chấm điểm để AI chấm phần nói và viết.",
     finishError: "Không nộp được bài. Thử lại sau.",
     pauseDescription: "Lưu để quay lại làm tiếp từ câu này, hoặc thoát mà không lưu câu đang làm.",
     pauseConfirm: "Lưu và tạm dừng",

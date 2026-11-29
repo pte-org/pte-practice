@@ -407,6 +407,7 @@ export interface LocaleDict {
     finish: string;
     finishTitle: string;
     finishDescription: string;
+    finishDescriptionMock: string;
     finishError: string;
     pauseDescription: string;
     exitWithoutSaving: string;

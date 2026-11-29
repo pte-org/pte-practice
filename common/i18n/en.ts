@@ -407,6 +407,7 @@ export const en: LocaleDict = {
     finish: "Submit",
     finishTitle: "Submit now?",
     finishDescription: "You have answered {answered}/{total} questions. The ones not done count as skipped and the session ends; your results open next.",
+    finishDescriptionMock: "You have answered {answered}/{total} questions. The ones not done count as zero in the estimated score and the test ends; your results open next, where you can have the AI score your speaking and writing.",
     finishError: "Could not submit. Try again later.",
     pauseDescription: "Save to continue later from this question, or exit without saving the answer in progress.",
     pauseConfirm: "Save and pause",
