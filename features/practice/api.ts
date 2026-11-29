@@ -23,7 +23,8 @@ import {
 } from "./contracts";
 import { clearPracticeSession, getPracticeSession, savePracticeSession } from "./session-storage";
 import { refreshOnce } from "./token-refresh";
-import { scoringRequests } from "./scoring-api";
+import { scoringRequests, withFeedbackLanguage } from "./scoring-api";
+import type { Locale } from "@/common/i18n/types";
 import type { ChangePasswordBody } from "../auth/change-password-body";
 
 export class PracticeApiError extends Error {
@@ -140,9 +141,9 @@ export function createPracticeApiClient() {
       requireItemResult(await request<unknown>(
         `${API_PATHS.practiceSessions}/${sessionPublicId}/items/${itemPublicId}/result`)),
     retryScoring: async (sessionPublicId: string, itemPublicId: string,
-      idempotencyKey = createPracticeIdempotencyKey("retry-scoring")): Promise<PracticeItemResult> =>
-      requireItemResult(await request<unknown>(
-        `${API_PATHS.practiceSessions}/${sessionPublicId}/items/${itemPublicId}/scoring/retry`,
+      idempotencyKey = createPracticeIdempotencyKey("retry-scoring"), language?: Locale): Promise<PracticeItemResult> =>
+      requireItemResult(await request<unknown>(withFeedbackLanguage(
+        `${API_PATHS.practiceSessions}/${sessionPublicId}/items/${itemPublicId}/scoring/retry`, language),
         { method: "POST", headers: { "Idempotency-Key": idempotencyKey } })),
     ...scoringRequests(request, (code) => new PracticeApiError(API_ERROR_TEXT.invalidSession, 502, code)),
     getReview: async (sessionPublicId: string): Promise<PracticeReview> =>

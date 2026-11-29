@@ -1,3 +1,4 @@
+import type { Locale } from "@/common/i18n/types";
 import { API_PATHS } from "./constants";
 import type { PracticeItemResult } from "./contracts";
 import { normalizePracticeItemResult } from "./session-contracts";
@@ -11,12 +12,16 @@ export interface MockTestScoringStart {
   scoringCount: number;
 }
 
+/** Asks the AI to write its feedback in the language the student reads the app in. */
+export const withFeedbackLanguage = (path: string, language?: Locale): string =>
+  language ? `${path}?language=${language}` : path;
+
 /** The "Chấm điểm" calls: one answer of a task or skill session, or every unscored answer of a finished mock test. */
 export function scoringRequests(request: PracticeRequest, invalid: (code: string) => Error) {
   return {
-    requestScoring: async (sessionPublicId: string, itemPublicId: string): Promise<PracticeItemResult> => {
-      const result = normalizePracticeItemResult(await request<unknown>(
-        `${API_PATHS.practiceSessions}/${sessionPublicId}/items/${itemPublicId}/scoring`, { method: "POST" }));
+    requestScoring: async (sessionPublicId: string, itemPublicId: string, language?: Locale): Promise<PracticeItemResult> => {
+      const result = normalizePracticeItemResult(await request<unknown>(withFeedbackLanguage(
+        `${API_PATHS.practiceSessions}/${sessionPublicId}/items/${itemPublicId}/scoring`, language), { method: "POST" }));
       if (!result) throw invalid("INVALID_ITEM_RESULT");
       return result;
     },
@@ -43,9 +48,9 @@ export function scoringRequests(request: PracticeRequest, invalid: (code: string
       (await request<unknown>(`${API_PATHS.practiceSessions}/${sessionPublicId}/finish`, { method: "POST" })) === true,
     discardSession: async (sessionPublicId: string): Promise<boolean> =>
       (await request<unknown>(`${API_PATHS.practiceSessions}/${sessionPublicId}/discard`, { method: "POST" })) === true,
-    requestMockTestScoring: async (sessionPublicId: string): Promise<MockTestScoringStart> => {
+    requestMockTestScoring: async (sessionPublicId: string, language?: Locale): Promise<MockTestScoringStart> => {
       const response = await request<{ queuedCount?: unknown; scoringCount?: unknown }>(
-        `${API_PATHS.practiceSessions}/${sessionPublicId}/scoring`, { method: "POST" });
+        withFeedbackLanguage(`${API_PATHS.practiceSessions}/${sessionPublicId}/scoring`, language), { method: "POST" });
       return {
         queuedCount: typeof response?.queuedCount === "number" ? response.queuedCount : 0,
         scoringCount: typeof response?.scoringCount === "number" ? response.scoringCount : 0,
