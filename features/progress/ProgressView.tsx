@@ -50,6 +50,7 @@ export const ProgressView = (): ReactElement => {
           </div>
         ))}
       </div>
+      <p className="estimated-note" data-testid="progress-practice-note">{t("progress.practiceNote")}</p>
 
       <section className="home-section" aria-labelledby="by-skill-title">
         <h2 id="by-skill-title" className="section-title">{t("progress.bySkill")}</h2>

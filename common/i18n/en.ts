@@ -513,6 +513,7 @@ export const en: LocaleDict = {
   },
   progress: {
     title: "Progress",
+    practiceNote: "These figures come from practice sessions. They are not exam scores.",
     metricSessions: "Sessions",
     metricCompleted: "Completed",
     metricAnswered: "Questions answered",

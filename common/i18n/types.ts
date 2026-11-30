@@ -513,6 +513,7 @@ export interface LocaleDict {
   };
   progress: {
     title: string;
+    practiceNote: string;
     metricSessions: string;
     metricCompleted: string;
     metricAnswered: string;
