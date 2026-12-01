@@ -386,7 +386,7 @@ export function PracticeSessionView() {
             && !hasAnswer(effectiveDraft(currentTask, draftTaskId, draft));
           if (untouched) void exitWithoutSaving(); else setConfirm("pause");
         }}
-        finishAction={session.kind === MOCK_TEST_KIND ? undefined : <FinishSessionButton api={api} sessionId={session.publicId} reviewFrom={sessionOrigin(session)}
+        finishAction={session.kind === MOCK_TEST_KIND && session.timingMode === "TIMED" ? undefined : <FinishSessionButton api={api} sessionId={session.publicId} reviewFrom={sessionOrigin(session)} mockTest={session.kind === MOCK_TEST_KIND}
           answeredCount={session.answeredItemCount} totalCount={session.totalItemCount} disabled={state.phase === "submitting" || recorderBusy || !online} />}
       />
       <ConfirmDialog open={confirm === "pause"} tone="accent" title={t("session.pauseTitle")} description={t("session.pauseDescription")}

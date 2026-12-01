@@ -49,6 +49,11 @@ export interface LocaleDict {
     accessChecking: string;
     accessUnlocked: string;
     accessLocked: string;
+    accessLockedOrgSuspended: string;
+    accessLockedNoSubscription: string;
+    accessLockedQuotaExceeded: string;
+    accessLockedStudentInactive: string;
+    accessLockedNotStudent: string;
     accessUnavailable: string;
     accessUnknown: string;
     serverUnreachable: string;
@@ -143,6 +148,7 @@ export interface LocaleDict {
     requesting: string;
     requestHint: string;
     requestError: string;
+    scoringSwitchedOff: string;
     mockScoredLater: string;
     traitReasons: string;
     tips: string;
@@ -300,6 +306,8 @@ export interface LocaleDict {
     works: string;
     speakerIntro: string;
     speakerPlay: string;
+    speakerPause: string;
+    speakerResume: string;
     speakerLeft: string;
     speakerRight: string;
     speakerTips: string;
@@ -399,6 +407,7 @@ export interface LocaleDict {
     finish: string;
     finishTitle: string;
     finishDescription: string;
+    finishDescriptionMock: string;
     finishError: string;
     pauseDescription: string;
     exitWithoutSaving: string;
@@ -446,6 +455,8 @@ export interface LocaleDict {
   review: {
     scoreAll: string;
     scoreAllHint: string;
+    scoreAllHintOne: string;
+    scoringAllOne: string;
     scoringAll: string;
     scoreAllError: string;
     eyebrow: string;
@@ -502,6 +513,7 @@ export interface LocaleDict {
   };
   progress: {
     title: string;
+    practiceNote: string;
     metricSessions: string;
     metricCompleted: string;
     metricAnswered: string;
@@ -720,6 +732,7 @@ export interface LocaleDict {
       network: string;
       accessDenied: string;
       unavailable: string;
+      disabled: string;
       generic: string;
     };
   };

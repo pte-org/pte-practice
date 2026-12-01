@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "./api";
 import type { PracticeReview } from "./contracts";
 import { POLL_MAX_DELAY_MS, POLL_TIMEOUT_MS } from "./scoring-poll";
@@ -35,6 +36,8 @@ export function useMockTestScoring(api: PracticeApiClient, review: PracticeRevie
   const [watchRun, setWatchRun] = useState(0);
   const scoring = scoringCounts(review).scoring;
   const sessionId = review.sessionPublicId;
+  // The AI writes its feedback in the language the student reads the app in when they ask.
+  const { locale } = useTranslation();
   const onReviewRef = useRef(onReview);
 
   useEffect(() => {
@@ -63,7 +66,7 @@ export function useMockTestScoring(api: PracticeApiClient, review: PracticeRevie
   const scoreAll = useCallback(() => {
     setRequesting(true);
     setFailed(false);
-    api.requestMockTestScoring(sessionId)
+    api.requestMockTestScoring(sessionId, locale)
       .then(() => api.getReview(sessionId))
       .then((next) => {
         onReviewRef.current(next);
@@ -71,7 +74,7 @@ export function useMockTestScoring(api: PracticeApiClient, review: PracticeRevie
       })
       .catch(() => setFailed(true))
       .finally(() => setRequesting(false));
-  }, [api, sessionId]);
+  }, [api, sessionId, locale]);
 
   return { requesting, failed, scoreAll };
 }

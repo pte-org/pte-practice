@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "./api";
 import type { PracticeItemResult } from "./contracts";
 import { pollItemResult } from "./scoring-poll";
@@ -77,10 +78,12 @@ export function useItemResult(
       .finally(() => setRetrying(false));
   }, [recheck]);
 
-  const retryScoring = useCallback(() => send(() => api.retryScoring(sessionId, itemId)),
-    [api, sessionId, itemId, send]);
-  const requestScoring = useCallback(() => send(() => api.requestScoring(sessionId, itemId)),
-    [api, sessionId, itemId, send]);
+  // The AI writes its feedback in the language the student reads the app in when they ask.
+  const { locale } = useTranslation();
+  const retryScoring = useCallback(() => send(() => api.retryScoring(sessionId, itemId, undefined, locale)),
+    [api, sessionId, itemId, send, locale]);
+  const requestScoring = useCallback(() => send(() => api.requestScoring(sessionId, itemId, locale)),
+    [api, sessionId, itemId, send, locale]);
 
   return { result, watch, retrying, retryError, recheck, retryScoring, requestScoring };
 }
