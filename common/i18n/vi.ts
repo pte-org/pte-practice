@@ -513,6 +513,7 @@ export const vi: LocaleDict = {
   },
   progress: {
     title: "Tiến trình",
+    practiceNote: "Các số liệu này đến từ các phiên luyện tập, không phải điểm thi.",
     metricSessions: "Phiên",
     metricCompleted: "Hoàn thành",
     metricAnswered: "Câu đã trả lời",
