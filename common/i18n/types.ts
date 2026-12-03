@@ -547,6 +547,7 @@ export interface LocaleDict {
     empty: string;
     inProgress: string;
     completed: string;
+    expired: string;
     loadError: string;
     sessionChoiceTitle: string;
     resumeOptionTitle: string;
