@@ -250,6 +250,7 @@ export interface LocaleDict {
   mode: {
     modeLabel: string;
     timedTitle: string;
+    chooseTitle: string;
     timedDescription: string;
     untimedTitle: string;
     untimedDescription: string;
@@ -274,6 +275,7 @@ export interface LocaleDict {
     estimateTitle: string;
     estimateNote: string;
     estimatePending: string;
+    estimateProvisional: string;
     estimateSkipped: string;
     estimateExcluded: string;
     emptyBank: string;
@@ -362,6 +364,14 @@ export interface LocaleDict {
     passwordChanged: string;
     avatar: string;
     avatarMale: string;
+    groupDisplay: string;
+    groupAssistant: string;
+    groupAccount: string;
+    descDisplay: string;
+    descAssistant: string;
+    descAccount: string;
+    languageHint: string;
+    themeHint: string;
     avatarFemale: string;
     avatarSaveError: string;
   };
@@ -396,6 +406,7 @@ export interface LocaleDict {
     answerHint: string;
     practiceTip: string;
     askAssistant: string;
+    askAssistantAction: string;
     askAssistantDescription: string;
     exitBeforeLeaving: string;
     recordingLocalDraft: string;
@@ -465,7 +476,6 @@ export interface LocaleDict {
     back: string;
     backToProgress: string;
     metaCefr: string;
-    metaCefrNone: string;
     criteria: string;
     criteriaTitle: string;
     criteriaLevel: string;
@@ -480,13 +490,16 @@ export interface LocaleDict {
     statRight: string;
     statWrong: string;
     statMissed: string;
+    rightPosition: string;
     correctAnswers: string;
-    metaQuestion: string;
-    metaTask: string;
-    metaSkill: string;
+    questionNumber: string;
     metaStatus: string;
     questionNav: string;
-    chipScored: string;
+    filterLabel: string;
+    filterSkill: string;
+    chipHigh: string;
+    chipMid: string;
+    chipLow: string;
     chipAnswered: string;
     chipEmpty: string;
     pagerPosition: string;
@@ -537,6 +550,7 @@ export interface LocaleDict {
     empty: string;
     inProgress: string;
     completed: string;
+    expired: string;
     loadError: string;
     sessionChoiceTitle: string;
     resumeOptionTitle: string;
@@ -596,6 +610,7 @@ export interface LocaleDict {
   };
   shell: {
     pearson: string;
+    expandRail: string;
     pteOfficialAIPractice: string;
     quickStudy: string;
     search: string;
@@ -663,6 +678,12 @@ export interface LocaleDict {
     nextMonth: string;
     toggleManualInput: string;
     inputLabel: string;
+    daysLeft: string;
+    tomorrow: string;
+    today: string;
+    past: string;
+    pickNew: string;
+    schedule: string;
   };
   commandPalette: {
     placeholder: string;

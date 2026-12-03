@@ -66,7 +66,7 @@ interface SessionFooterProps {
 }
 
 /**
- * Bottom action bar:
+ * Bottom action bar: going back sits on the left; skip and the one filled button that moves forward sit on the right.
  * - When !hasAnswer: [ ← Trước ] (if history) + [ Bỏ qua ⏭ ]
  * - When hasAnswer: [ ← Trước ] (if history) + [ Nộp câu trả lời ]
  * - When scoring: [ ← Trước ] (if history), Next hidden
@@ -94,33 +94,19 @@ export function SessionFooter({
   const { t } = useTranslation();
   return (
     <footer className="session-footer">
-      {showSubmit && onSubmit ? (
-        <div className="session-footer-center">
-          <button
-            className="session-btn-primary"
-            type="button"
-            disabled={busy || submitDisabled}
-            aria-busy={busy}
-            onClick={onSubmit}
-          >
-            <span>{submitLabel ?? t("session.submitAnswer")}</span>
-          </button>
-        </div>
+      {showPrev && onPrev ? (
+        <button
+          className="session-btn-outline"
+          type="button"
+          disabled={busy || prevDisabled}
+          onClick={onPrev}
+        >
+          <AppIcon name="arrowLeft" size={18} />
+          <span>{prevLabel ?? t("session.previous")}</span>
+        </button>
       ) : null}
 
       <div className="session-footer-nav">
-        {showPrev && onPrev ? (
-          <button
-            className="session-btn-outline"
-            type="button"
-            disabled={busy || prevDisabled}
-            onClick={onPrev}
-          >
-            <AppIcon name="arrowLeft" size={18} />
-            <span>{prevLabel ?? t("session.previous")}</span>
-          </button>
-        ) : null}
-
         {showSkip && onSkip ? (
           <button
             className="session-btn-outline"
@@ -133,9 +119,21 @@ export function SessionFooter({
           </button>
         ) : null}
 
+        {showSubmit && onSubmit ? (
+          <button
+            className="session-btn-primary"
+            type="button"
+            disabled={busy || submitDisabled}
+            aria-busy={busy}
+            onClick={onSubmit}
+          >
+            <span>{submitLabel ?? t("session.submitAnswer")}</span>
+          </button>
+        ) : null}
+
         {showNext && onNext ? (
           <button
-            className="session-btn-outline"
+            className="session-btn-primary"
             type="button"
             disabled={busy || nextDisabled}
             aria-busy={busy}

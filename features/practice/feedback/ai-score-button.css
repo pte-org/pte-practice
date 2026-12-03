@@ -1,0 +1,16 @@
+/* The web's own blue, with an outline running from it to the violet and pink of the scoring ring. The outline is a second
+   background that shows through the transparent border. */
+.ai-score-button { --ai-fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); --ai-ink: #c3d1ff;
+  --ai-line: linear-gradient(to right, #35d0f5, #5b8cff 35%, #a07bff 70%, #ee7fe0);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 8px 22px;
+  border: 2px solid transparent; border-radius: 999px; color: var(--ai-ink); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  background: linear-gradient(var(--ai-fill), var(--ai-fill)) padding-box, var(--ai-line) border-box;
+  transition: box-shadow 150ms ease; }
+html[data-theme="light"] .ai-score-button { --ai-fill: color-mix(in srgb, var(--accent) 7%, var(--surface)); --ai-ink: var(--accent-strong);
+  --ai-line: linear-gradient(to right, #17aee0, #4169e8 35%, #8246f5 70%, #d94fc8); }
+.ai-score-button:hover:not(:disabled) { --ai-fill: color-mix(in srgb, var(--accent) 24%, var(--surface)); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 28%, transparent); }
+html[data-theme="light"] .ai-score-button:hover:not(:disabled) { --ai-fill: color-mix(in srgb, var(--accent) 13%, var(--surface)); }
+.ai-score-button:focus-visible { outline: 2px solid var(--button-ring); outline-offset: 3px; }
+.ai-score-button:disabled, html[data-theme="light"] .ai-score-button:disabled { --ai-fill: var(--surface-raised); --ai-ink: var(--button-disabled-ink);
+  --ai-line: linear-gradient(var(--line), var(--line)); cursor: not-allowed; }
+.ai-score-button svg { flex: 0 0 auto; }

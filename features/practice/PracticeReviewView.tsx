@@ -9,6 +9,7 @@ import { createPracticeApiClient, PracticeApiError } from "./api";
 import type { PracticeItemResult, PracticeReview } from "./contracts";
 import { ReviewPager, ReviewQuestionNav } from "./review/ReviewPager";
 import { ReviewQuestion } from "./review/ReviewQuestion";
+import { filteredPositions, NO_REVIEW_FILTER, shownPositions, toggleGroup, toggleSection, type ReviewFilter } from "./review/review-filter";
 import { REVIEW_FROM_PARAM, reviewReturnTarget } from "./review-return";
 import { useActiveNav } from "@/features/shell/ActiveNav";
 import { EstimatedScores } from "../mockTests/EstimatedScores";
@@ -27,6 +28,7 @@ export function PracticeReviewView() {
   const [review, setReview] = useState<PracticeReview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
+  const [filter, setFilter] = useState<ReviewFilter>(NO_REVIEW_FILTER);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -48,26 +50,39 @@ export function PracticeReviewView() {
   if (error) return <ReviewState message={error} />;
   if (!review) return <LoadingState message={t("review.loading")} />;
   const isMockTest = review.kind === MOCK_TEST_KIND;
-  const current = review.items[Math.min(index, review.items.length - 1)];
+  const current = review.items[index];
+  const positions = shownPositions(review.items, filter, index);
+  const applyFilter = (next: ReviewFilter): void => {
+    const matching = filteredPositions(review.items, next);
+    setFilter(next);
+    if (matching.length > 0 && !matching.includes(index)) setIndex(matching[0]);
+  };
 
   return (
     <section className="practice-review" data-testid="practice-review">
       <div className="page-heading">
         <div><h1>{t("review.title")}</h1>
           <p>{t("review.description")}</p></div>
-        <button className="button button-outline button-pill" type="button" onClick={() => router.push(returnTarget.href)}>
-          {t(returnTarget.label)}
-        </button>
+        <div className="review-heading-actions">
+          {isMockTest ? <MockTestScoringBar api={api} review={review} onReview={setReview} /> : null}
+          <button className="button button-outline button-pill" type="button" onClick={() => router.push(returnTarget.href)}>
+            {t(returnTarget.label)}
+          </button>
+        </div>
       </div>
-      {isMockTest ? <MockTestScoringBar api={api} review={review} onReview={setReview} /> : null}
-      {review.estimatedScores ? <EstimatedScores scores={review.estimatedScores} /> : null}
+      {review.estimatedScores ? (
+        <EstimatedScores scores={review.estimatedScores} compact selectedSections={filter.sections}
+          availableSections={review.items.map((item) => item.section.toUpperCase())}
+          onToggleSection={(section) => applyFilter(toggleSection(review.items, filter, section))} />
+      ) : null}
       {current ? (
         <>
-          <ReviewQuestionNav items={review.items} index={index} onSelect={setIndex} />
+          <ReviewQuestionNav items={review.items} positions={positions} index={index} filter={filter}
+            onSelect={setIndex} onToggleGroup={(group) => applyFilter(toggleGroup(filter, group))} />
           {/* A new scoring state remounts the score so it starts from the review's latest result. */}
           <ReviewQuestion key={`${current.publicId}:${current.result?.state ?? ""}`} item={current} sessionId={sessionId} api={api}
             canRequestScoring={!isMockTest} onResultChange={(result) => updateResult(current.publicId, result)} />
-          <ReviewPager items={review.items} index={index} onSelect={setIndex} />
+          <ReviewPager positions={positions} index={index} onSelect={setIndex} />
         </>
       ) : null}
     </section>

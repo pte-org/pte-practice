@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { stringArray } from "../answer-payloads";
 import { useLocale } from "../../../common/i18n/LocaleProvider";
 import type { TaskRendererProps } from "./RendererTypes";
@@ -18,6 +18,21 @@ export function OrderRenderer({ fixture, value, disabled = false, onChange }: Ta
     if (!hasSavedOrder && order.length > 0 && !disabled) onChange({ order });
   }, [hasSavedOrder, order, disabled, onChange]);
 
+  // Dragging a row: `dragId` is the row in hand, `overId` the row it hovers (the dragged row lands in that slot).
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [overId, setOverId] = useState<string | null>(null);
+  const endDrag = () => { setDragId(null); setOverId(null); };
+  function drop(targetId: string) {
+    const from = dragId === null ? -1 : order.indexOf(dragId);
+    const to = order.indexOf(targetId);
+    endDrag();
+    if (from < 0 || to < 0 || from === to) return;
+    const next = [...order];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    onChange({ order: next });
+  }
+
   function move(index: number, offset: -1 | 1) {
     const target = index + offset;
     if (target < 0 || target >= order.length) return;
@@ -32,7 +47,14 @@ export function OrderRenderer({ fixture, value, disabled = false, onChange }: Ta
         const paragraph = byId.get(id);
         if (!paragraph) return null;
         return (
-          <li className="task-order-row" key={id}>
+          <li key={id}
+            className={`task-order-row${dragId === id ? " task-order-dragging" : ""}${overId === id && dragId !== id ? " task-order-over" : ""}`}
+            draggable={!disabled}
+            onDragStart={(event) => { setDragId(id); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", id); }}
+            onDragOver={(event) => { if (dragId === null) return; event.preventDefault(); event.dataTransfer.dropEffect = "move"; if (overId !== id) setOverId(id); }}
+            onDrop={(event) => { event.preventDefault(); drop(id); }}
+            onDragEnd={endDrag}>
+            <span className="task-order-grip" aria-hidden="true">⋮⋮</span>
             <span className="task-order-index">{index + 1}</span>
             <span className="task-order-text">{paragraph.text}</span>
             <span className="task-order-actions">

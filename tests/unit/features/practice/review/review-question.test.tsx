@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { ToastProvider } from "@/common/components";
 import { LocaleProvider } from "@/common/i18n";
 import { en } from "@/common/i18n/en";
 import { createPracticeApiClient } from "@/features/practice/api";
@@ -18,10 +19,10 @@ const render = (taskCode: string, result: unknown): string => {
       options: [{ text: "one", orderIndex: 0 }, { text: "two", orderIndex: 1 }, { text: "three", orderIndex: 2 }] }],
   }, "session-1").items;
   return renderToStaticMarkup(
-    <LocaleProvider>
+    <LocaleProvider><ToastProvider>
       <ReviewQuestion item={item} sessionId="session-1" api={createPracticeApiClient()} canRequestScoring
         onResultChange={() => undefined} />
-    </LocaleProvider>,
+    </ToastProvider></LocaleProvider>,
   );
 };
 

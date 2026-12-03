@@ -45,7 +45,7 @@ export const CollapsibleSection = ({
         {actions}
       </div>
       {subtitle ? <p className="collapsible-subtitle">{subtitle}</p> : null}
-      {open ? <div id={contentId} className={contentClassName}>{children}</div> : null}
+      {open ? <div id={contentId} className={`collapsible-content${contentClassName ? ` ${contentClassName}` : ""}`}>{children}</div> : null}
     </section>
   );
 };

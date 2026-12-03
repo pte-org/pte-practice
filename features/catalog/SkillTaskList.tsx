@@ -1,11 +1,12 @@
 "use client";
 
-import { AppIcon, ProgressRing } from "@/common/components";
+import { AppIcon, DuoIcon, ProgressRing } from "@/common/components";
 import type { ReactElement } from "react";
 import { useTranslation } from "@/common/i18n";
 import { orderCatalogSections } from "@/features/practice/catalog-order";
 import type { PracticeCatalogSection, PracticeCatalogTask, PracticeProgressEntry } from "@/features/practice/contracts";
 import { iconForSection } from "@/features/practice/icon-mapping";
+import { toneForSection } from "@/features/practice/icon-tones";
 import { skillKey } from "@/features/practice/presentation";
 import { SkillTaskRow } from "@/features/practice/SkillTaskRow";
 import type { PracticeAccessState } from "@/features/practice/access-state";
@@ -40,8 +41,8 @@ export const SkillTaskList = ({ sections, isPracticeUnlocked, onStartIntent, pro
           <section className="card card-flush skill-group" key={section.code}
             aria-labelledby={showGroupHeader ? `skill-${section.code}` : undefined}
             aria-label={showGroupHeader ? undefined : name}>
-            {showGroupHeader ? <div className="skill-group-head">
-              <span className="skill-group-icon" aria-hidden="true"><AppIcon name={iconForSection(section.code)} size={20} /></span>
+            {showGroupHeader ? <div className="skill-group-head" data-icon-tone={toneForSection(section.code)}>
+              <span className="skill-group-icon" aria-hidden="true"><DuoIcon name={iconForSection(section.code)} tone={toneForSection(section.code)} /></span>
               <span className="skill-group-copy">
                 <strong id={`skill-${section.code}`}>{t("presentation.skillItems").replace("{skill}", name)}</strong>
                 {showGroupProgress ? <span>{section.answeredQuestionCount} {t("presentation.answers")}</span> : null}

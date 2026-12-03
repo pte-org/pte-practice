@@ -1,4 +1,6 @@
 export { AppIcon, ProductMark } from "./AppIcon";
+export { DuoIcon } from "./DuoIcon";
+export type { IconTone } from "./DuoIcon";
 export type { IconName } from "./AppIcon";
 export { ArrowAction } from "./ArrowAction";
 export { Checkbox } from "./Checkbox";
@@ -30,3 +32,4 @@ export { ToastProvider, useToast, DEFAULT_TOAST_DURATION_MS } from "./Toast";
 export type { ShowToastOptions, ToastTone } from "./Toast";
 export { ScoreGauge } from "./ScoreGauge";
 export type { ScoreGaugeProps, ScoreGaugeTone } from "./ScoreGauge";
+export { fadeOutOnRemove } from "./fade-out-on-remove";

@@ -9,7 +9,7 @@ import { PRACTICE_ROUTES } from "@/features/practice/constants";
 import { reviewHref } from "@/features/practice/review-return";
 import { formatScore, scoreTone, sessionDisplayName } from "@/features/practice/presentation";
 import {
-  HISTORY_FILTERS, HISTORY_PAGE_SIZE, historyFilterCounts, isEntryInProgress, matchesHistoryFilter, type HistoryFilter,
+  entryStatusLabel, HISTORY_FILTERS, HISTORY_PAGE_SIZE, historyFilterCounts, isEntryInProgress, matchesHistoryFilter, type HistoryFilter,
 } from "./history-filter";
 
 const FILTER_LABELS: Record<HistoryFilter, TranslationKey> = {
@@ -78,7 +78,7 @@ const HistoryRow = ({ entry, taskName }: { entry: PracticeProgressEntry; taskNam
     <li className="history-row">
       <Link className="history-copy history-row-link" href={targetUrl}>
         <strong>{sessionDisplayName(entry, taskName, t)}</strong>
-        <span>{formatDate(entry.completedAt ?? entry.lastActivityAt ?? entry.startedAt)} · {entry.answeredItemCount}/{entry.totalItemCount} · {inProgress ? t("progress.inProgress") : t("progress.completed")}</span>
+        <span>{formatDate(entry.completedAt ?? entry.lastActivityAt ?? entry.startedAt)} · {entry.answeredItemCount}/{entry.totalItemCount} · {t(entryStatusLabel(entry))}</span>
       </Link>
       {badges.map((badge) => <span key={badge.key} className={`history-scoring history-scoring-${badge.tone}`}>{badge.text}</span>)}
       {/* The score averages only the answered items, so a half-done session would read as 100%. */}

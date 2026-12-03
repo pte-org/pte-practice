@@ -3,6 +3,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { AppIcon, CollapsibleSection } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
+import { AiScoreButton } from "../feedback/AiScoreButton";
 import { getTaskBriefing } from "../task-briefing";
 import { useChatLauncher } from "@/features/chat/ChatLauncher";
 
@@ -35,7 +36,7 @@ export const PracticeSupport = ({ taskCode, hints }: PracticeSupportProps): Reac
           <strong>{t("session.askAssistant")}</strong>
         </span>
         <p>{t("session.askAssistantDescription")}</p>
-        <button type="button" className="button" onClick={chat.open}>{t("session.askAssistant")}</button>
+        <AiScoreButton label={t("session.askAssistantAction")} onClick={chat.open} />
       </div> : null}
     </aside>
   );

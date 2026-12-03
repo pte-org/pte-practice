@@ -77,10 +77,16 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): ReactElement =>
 
     // Modern View Transitions API for hardware-accelerated circular expanding transition
     const docWithTransition = document as unknown as {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+      startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
     };
 
     if (typeof docWithTransition.startViewTransition === "function") {
+      // A second circle over a running one can crash the tab in Chromium: just switch the colours under it.
+      const { classList } = document.documentElement;
+      if (classList.contains("theme-transitioning") || classList.contains("locale-transitioning")) {
+        setTheme(nextTheme);
+        return;
+      }
       document.documentElement.classList.add("theme-transitioning");
       const cleanup = () => {
         document.documentElement.classList.remove("theme-transitioning");
@@ -90,6 +96,10 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): ReactElement =>
         setTheme(nextTheme);
       });
 
+      // Only once the whole transition is over: dropping the class when the circle ends lets the browser's default
+      // cross-fade play, which flashes the old theme again.
+      transition.finished.then(cleanup, cleanup);
+
       transition.ready
         .then(() => {
           const clipPath = [
@@ -97,7 +107,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): ReactElement =>
             `circle(${endRadius}px at ${x}px ${y}px)`,
           ];
 
-          const anim = (document.documentElement as unknown as {
+          (document.documentElement as unknown as {
             animate: (keyframes: unknown[], options: unknown) => Animation;
           }).animate(
             [
@@ -110,10 +120,9 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): ReactElement =>
               pseudoElement: "::view-transition-new(root)",
             }
           );
-          anim.onfinish = cleanup;
-          anim.oncancel = cleanup;
         })
-        .catch(cleanup);
+        // Skipped (a hidden tab): the theme still changes, just without the circle.
+        .catch(() => undefined);
       return;
     }
 

@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 import { useTranslation } from "@/common/i18n";
-import { LoadingState } from "@/common/components";
 import type { PracticeApiClient } from "./api";
 import type { PracticeItemResult } from "./contracts";
 import { formatSubScore, subScoreLabel } from "./score-labels";
 import { AnswerFeedback } from "./feedback/AnswerFeedback";
+import { ScoringOrb } from "./feedback/ScoringOrb";
 import { ScoringRequest } from "./feedback/ScoringRequest";
 import { ScoreDial } from "./ScoreDial";
 import { useItemResult } from "./useItemResult";
@@ -30,7 +30,7 @@ interface ScoreViewProps {
 /** Score of one answered item: waits for scoring, then shows score, breakdown, feedback and transcript. */
 export function ScoreView({ api, sessionId, itemId, initial, compact = false, canRequestScoring = true, onResultChange }: ScoreViewProps) {
   const { t } = useTranslation();
-  const { result, watch, retrying, retryError, recheck, retryScoring, requestScoring } =
+  const { result, watch, retrying, recheck, retryScoring, requestScoring } =
     useItemResult(api, sessionId, itemId, initial);
   const scoringOn = usePracticeScoringSwitch(api);
   useEffect(() => {
@@ -48,8 +48,9 @@ export function ScoreView({ api, sessionId, itemId, initial, compact = false, ca
   }
   if (!result || result.state === "SCORING") {
     return (
-      <div className={className} role="status" aria-live="polite">
-        <LoadingState compact message={t("score.scoring")} />
+      <div className={`${className} score-panel-scoring`} role="status" aria-live="polite">
+        <ScoringOrb />
+        <p>{t("score.scoring")}</p>
         <small>{t("score.scoringHint")}</small>
       </div>
     );
@@ -63,14 +64,13 @@ export function ScoreView({ api, sessionId, itemId, initial, compact = false, ca
             {retrying ? t("score.retrying") : t("score.retry")}
           </button>
         ) : <small>{t("score.retryLimit")}</small>}
-        {retryError ? <small>{retryError}</small> : null}
       </div>
     );
   }
   if (result.state === "NONE") {
     return (
       <div className={className}>
-        <ScoringRequest canRequest={canRequestScoring} requesting={retrying} switchedOff={!scoringOn} error={retryError}
+        <ScoringRequest canRequest={canRequestScoring} requesting={retrying} switchedOff={!scoringOn}
           onRequest={requestScoring} />
       </div>
     );
