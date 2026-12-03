@@ -36,7 +36,7 @@ const PracticeWorkspace = ({ children }: PracticeWorkspaceProps): ReactElement =
       beforeContent={HIDE_RESUME_ROUTES.includes(pathname)
         ? undefined
         : <DashboardRecommendations cards={cards} sections={catalog.sections} state={status} />}
-      sidebar={<DashboardSidebar entries={progress.entries} state={status} taskName={taskName}
+      sidebar={<DashboardSidebar entries={progress.entries} state={status} taskName={taskName} sections={catalog.sections}
         organization={entitlement?.organizationContext?.displayName} />}>
       {children}
     </WorkspaceLayout>
