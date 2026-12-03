@@ -17,6 +17,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
+html[data-theme="dark"] .sign-in-page, html[data-theme="dark"] .sign-in-page .auth-backdrop { background: var(--auth-surface-page); }
 .sign-in-page .sign-in-toolbar { align-items: center; }
 .sign-in-page .locale-control { position: relative; }
 .sign-in-page .locale-control > svg { position: absolute; right: 10px; top: 12px; pointer-events: none; color: var(--auth-ink-muted); }

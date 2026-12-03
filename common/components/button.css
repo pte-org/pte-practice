@@ -9,9 +9,9 @@
   --action-tint: #163859;
   --action-tint-hover: #204a70;
   --action-foreground: #07111d;
-  --button-surface: #171718;
-  --button-subtle: #18181b;
-  --button-border: rgba(255, 255, 255, 0.05);
+  --button-surface: #0e0f12;
+  --button-subtle: #15161a;
+  --button-border: rgba(255, 255, 255, 0.1);
   --button-ink: rgba(255, 255, 255, 0.9);
   --button-secondary-ink: #a1a1aa;
   --button-danger-tint: #4b292b;
