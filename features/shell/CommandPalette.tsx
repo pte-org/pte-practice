@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { AppIcon, type IconName } from "@/common/components";
+import { AppIcon, fadeOutOnRemove, type IconName } from "@/common/components";
 import { useTranslation, type TranslationKey } from "@/common/i18n";
 import { useTheme } from "@/common/providers/ThemeProvider";
 import { useToast } from "@/common/components/Toast";
@@ -344,6 +344,7 @@ export function CommandPalette({
 
   return (
     <div
+      ref={fadeOutOnRemove}
       className="command-palette-backdrop"
       role="presentation"
       onClick={(e) => {

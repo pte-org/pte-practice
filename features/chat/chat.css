@@ -44,6 +44,12 @@
 
 .chat-panel[hidden] { display: none; }
 
+/* Closing: stays drawn for the 120 ms it takes to fade, then leaves the layout as before. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-panel { transition: opacity 120ms ease-out, display 120ms allow-discrete; }
+  .chat-panel[hidden] { opacity: 0; pointer-events: none; animation: none; }
+}
+
 @keyframes chat-pop {
   from { opacity: 0; transform: translateY(12px) scale(0.96); }
   to { opacity: 1; transform: none; }

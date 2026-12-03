@@ -2932,11 +2932,33 @@ html[data-theme="dark"] .media-player {
 .inline-result-section h4 { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
 .inline-result-text { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--muted-strong); white-space: pre-wrap; }
 
+/* Opening and closing: short opacity-only fades. Overlays leave through fadeOutOnRemove (common/components). */
+.is-fading-out,
+.is-fading-out * {
+  animation: none !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collapsible-content { animation: modalFadeIn 140ms ease-out; }
+  .estimated-notes::details-content { opacity: 0; transition: opacity 120ms ease-out, content-visibility 120ms allow-discrete; }
+  .estimated-notes[open]::details-content { opacity: 1; }
+  @starting-style { .estimated-notes[open]::details-content { opacity: 0; } }
+}
+
 /* Circular spreading reveal transition ONLY when switching dark/light mode */
 .theme-transitioning::view-transition-old(root),
 .theme-transitioning::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Colours switch at once inside the circle instead of fading element by element. */
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition: none !important;
 }
 
 .theme-transitioning::view-transition-old(root) {
@@ -2945,6 +2967,13 @@ html[data-theme="dark"] .media-player {
 
 .theme-transitioning::view-transition-new(root) {
   z-index: 999999;
+}
+
+/* Language switch: the old text fades into the new one. */
+.locale-transitioning::view-transition-old(root),
+.locale-transitioning::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease-in-out;
 }
 
 /* Fallback ripple overlay if View Transitions API is not available */
