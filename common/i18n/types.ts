@@ -541,6 +541,9 @@ export interface LocaleDict {
     historyFilterCompleted: string;
     historyFilterAwaitingScore: string;
     historyFilterEmpty: string;
+    awaitingTitle: string;
+    awaitingHint: string;
+    scoreAction: string;
     historyShowMore: string;
     historyUnscored: string;
     historyScoring: string;

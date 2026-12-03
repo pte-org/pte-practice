@@ -3100,4 +3100,5 @@ html { scrollbar-gutter: stable; }
 .history-scoring-warn { background: var(--amber-soft); color: var(--amber); }
 .history-scoring-info { background: var(--accent-soft); color: var(--accent); }
 .history-scoring-error { background: var(--red-soft); color: var(--red); }
+.awaiting-score-section .section-title { display: flex; align-items: center; gap: 8px; }
 .history-more { justify-self: center; margin: 12px auto 0; display: flex; }

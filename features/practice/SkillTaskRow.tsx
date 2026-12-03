@@ -8,7 +8,7 @@ import { canStartPractice, type PracticeCatalogTask } from "./contracts";
 import { iconForTaskType } from "./icon-mapping";
 import { toneForSection } from "./icon-tones";
 import { formatScore, scoreTone, taskDisplayName } from "./presentation";
-import { TaskActionButtons } from "./TaskActionButtons";
+import { awaitingScoreCount, TaskActionButtons, type CompletedTaskSession } from "./TaskActionButtons";
 
 export interface SkillTaskRowProps {
   task: PracticeCatalogTask;
@@ -20,12 +20,7 @@ export interface SkillTaskRowProps {
     answeredItemCount: number;
     totalItemCount: number;
   } | null;
-  completedSession?: {
-    sessionPublicId: string;
-    answeredItemCount?: number;
-    totalItemCount?: number;
-    score?: number | null;
-  } | null;
+  completedSession?: CompletedTaskSession | null;
   onStart: (task: PracticeCatalogTask) => void;
   className?: string;
 }
@@ -51,6 +46,8 @@ export const SkillTaskRow = ({
     : state === "error" || contentState === "error" ? t("common.unavailableAction")
       : state === "loading" || contentState === "loading" ? t("ui.accessChecking") : t("common.unavailableAction");
 
+  const awaiting = awaitingScoreCount(completedSession);
+
   return (
     <div className={`skill-task-row ${className ?? ""}`.trim()}>
       <span className="skill-task-icon" aria-hidden="true">
@@ -72,6 +69,9 @@ export const SkillTaskRow = ({
           ) : null}
         </span>
       </span>
+      {awaiting > 0 ? (
+        <span className="history-scoring history-scoring-warn">{t("progress.historyUnscored").replace("{count}", String(awaiting))}</span>
+      ) : null}
       {!canStart ? (
         state === "locked" ? <LockBadge locked label={blockedLabel} /> : <span className="quiet-note" role="status">{blockedLabel}</span>
       ) : task.averageScore !== null && Number.isFinite(task.averageScore) ? (

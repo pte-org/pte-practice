@@ -11,6 +11,7 @@ import { usePractice } from "@/features/practice/PracticeProvider";
 import { formatScore, skillKey, taskDisplayName } from "@/features/practice/presentation";
 import { SkillTaskRow } from "@/features/practice/SkillTaskRow";
 import { latestActiveTaskSession } from "@/features/practice/task-session";
+import { AwaitingScoreSection } from "./AwaitingScoreSection";
 import { HistorySection } from "./HistorySection";
 import { progressMetrics } from "./progress-summary";
 import { useWorkspaceProgress } from "@/features/workspace/WorkspaceProgressProvider";
@@ -52,6 +53,8 @@ export const ProgressView = (): ReactElement => {
         ))}
       </div>
       <p className="estimated-note" data-testid="progress-practice-note">{t("progress.practiceNote")}</p>
+
+      <AwaitingScoreSection entries={progress.entries} taskName={taskName} />
 
       <section className="home-section" aria-labelledby="by-skill-title">
         <h2 id="by-skill-title" className="section-title">{t("progress.bySkill")}</h2>

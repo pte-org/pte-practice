@@ -8,10 +8,24 @@ import { PRACTICE_ROUTES } from "./constants";
 import type { PracticeCatalogTask } from "./contracts";
 import { reviewHref } from "./review-return";
 
+/** The task's latest finished session; the scoring counts come with a progress entry. */
+export interface CompletedTaskSession {
+  sessionPublicId: string;
+  answeredItemCount?: number;
+  totalItemCount?: number;
+  score?: number | null;
+  unscoredAiCount?: number;
+  scoringFailedCount?: number;
+}
+
+/** Answers of the session the student still has to send to the AI scorer: never scored, or failed. */
+export const awaitingScoreCount = (session: CompletedTaskSession | null | undefined): number =>
+  (session?.unscoredAiCount ?? 0) + (session?.scoringFailedCount ?? 0);
+
 export interface TaskActionButtonsProps {
   task: PracticeCatalogTask;
   activeSession?: { sessionPublicId: string; answeredItemCount?: number; totalItemCount?: number } | null;
-  completedSession?: { sessionPublicId: string; answeredItemCount?: number; totalItemCount?: number; score?: number | null } | null;
+  completedSession?: CompletedTaskSession | null;
   canStart: boolean;
   onStart: (task: PracticeCatalogTask) => void;
   className?: string;
@@ -31,7 +45,7 @@ export const TaskActionButtons = ({ task, activeSession, completedSession, canSt
   return (
     <div className={`skill-task-actions ${className ?? ""}`.trim()}>
       {!activeSession && completedSession && canStart
-        ? <ArrowAction label={t("progress.review")} href={reviewHref(completedSession.sessionPublicId, pathname)} /> : null}
+        ? <ArrowAction label={t(awaitingScoreCount(completedSession) > 0 ? "progress.scoreAction" : "progress.review")} href={reviewHref(completedSession.sessionPublicId, pathname)} /> : null}
       {activeSession ? <Button variant="secondary" appearance="fill" size="sm" className="task-new-set-button"
         title={t("progress.startNewSetAction")} aria-label={t("progress.startNewSetAction")}
         disabled={!canStart} onClick={() => onStart(task)} leftIcon={<AppIcon name="retake" size={16} />}>
