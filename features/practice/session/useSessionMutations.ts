@@ -82,6 +82,14 @@ export function useSessionMutations(options: UseSessionMutationsOptions) {
             // fall through to the error screen
           }
         }
+        // A recording that did not upload is still in memory: keep the task (and its recorder) on screen so the
+        // student can press submit again, instead of an error page that rebuilds the question from scratch.
+        if (reason instanceof PracticeApiError && reason.code?.startsWith("MEDIA_UPLOAD")) {
+          retryMutation.current = null;
+          setHasRetryAction(false);
+          dispatch({ type: "noticed", message: reason.message });
+          return;
+        }
         retryMutation.current = retry;
         setHasRetryAction(true);
         dispatch({ type: "failed", message: errorMessage(reason) });
