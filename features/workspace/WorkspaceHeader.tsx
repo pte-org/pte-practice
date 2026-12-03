@@ -20,7 +20,6 @@ export const WorkspaceHeader = ({ resumeHref }: WorkspaceHeaderProps): ReactElem
   return (
     <section className="dashboard-welcome" aria-labelledby="experience-title">
       <div className="dashboard-welcome-copy">
-        <span className="dashboard-product">{catalog.title}</span>
         <h1 id="experience-title">{copy.welcome}</h1><p>{copy.intro}</p>
         {/* With something to resume, the "Continue" cards right below are the one way back in; a second button here only repeats them. */}
         {resumeHref ? null : (
