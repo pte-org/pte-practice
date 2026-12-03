@@ -362,6 +362,14 @@ export interface LocaleDict {
     passwordChanged: string;
     avatar: string;
     avatarMale: string;
+    groupDisplay: string;
+    groupAssistant: string;
+    groupAccount: string;
+    descDisplay: string;
+    descAssistant: string;
+    descAccount: string;
+    languageHint: string;
+    themeHint: string;
     avatarFemale: string;
     avatarSaveError: string;
   };
@@ -596,6 +604,7 @@ export interface LocaleDict {
   };
   shell: {
     pearson: string;
+    expandRail: string;
     pteOfficialAIPractice: string;
     quickStudy: string;
     search: string;
