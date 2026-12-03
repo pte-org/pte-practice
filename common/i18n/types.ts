@@ -610,7 +610,6 @@ export interface LocaleDict {
   };
   shell: {
     pearson: string;
-    expandRail: string;
     pteOfficialAIPractice: string;
     quickStudy: string;
     search: string;

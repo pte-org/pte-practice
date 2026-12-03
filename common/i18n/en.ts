@@ -610,7 +610,6 @@ export const en: LocaleDict = {
   },
   shell: {
     pearson: "Pearson",
-    expandRail: "Expand sidebar",
     pteOfficialAIPractice: "PTE Official AI Practice",
     quickStudy: "Quick study",
     search: "Search",

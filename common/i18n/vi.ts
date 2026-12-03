@@ -610,7 +610,6 @@ export const vi: LocaleDict = {
   },
   shell: {
     pearson: "Pearson",
-    expandRail: "Mở rộng thanh bên",
     pteOfficialAIPractice: "Luyện thi PTE bằng AI",
     quickStudy: "Học nhanh",
     search: "Tìm kiếm",
