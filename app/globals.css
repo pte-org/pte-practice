@@ -778,6 +778,12 @@ h3 { font-size: 1.05rem; line-height: 1.25; }
 .task-choice-selected .task-choice-marker { border-color: var(--accent); }
 .task-order-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .task-order-row { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-raised); }
+.task-order-row { cursor: grab; transition: border-color 120ms ease, box-shadow 120ms ease, opacity 120ms ease; }
+.task-order-row:active { cursor: grabbing; }
+.task-order-grip { flex: 0 0 auto; color: var(--muted); font-size: 1rem; letter-spacing: -2px; line-height: 1; user-select: none; }
+.task-order-dragging { opacity: 0.45; }
+.task-order-over { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.task-order-text { user-select: none; }
 .task-order-index { display: grid; width: 26px; height: 26px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--surface-soft); color: var(--accent); font-size: 0.78rem; }
 .task-order-text { min-width: 0; flex: 1; color: var(--muted-strong); }
 .task-order-actions { display: flex; gap: 5px; }
