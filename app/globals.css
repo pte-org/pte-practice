@@ -651,8 +651,8 @@ h3 { font-size: 1.05rem; line-height: 1.25; }
 .study-pack-summary p { margin-top: 3px; color: var(--muted); font-size: 0.82rem; }
 .study-pack-heading { font-size: 0.95rem; font-weight: 600; }
 .study-skill-list { display: grid; margin: 0; padding: 0; overflow: hidden; border-radius: 14px; background: var(--surface); list-style: none; }
-.study-skill-row { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 16px 20px; }
-.study-skill-icon { display: grid; width: 52px; height: 52px; flex: 0 0 auto; place-items: center; border: 4px solid var(--line-strong); border-radius: 50%; color: var(--text); }
+.study-skill-row { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 16px 20px; background: color-mix(in srgb, var(--duo-color) 8%, var(--surface)); }
+.study-skill-icon { display: grid; flex: 0 0 auto; place-items: center; }
 .study-skill-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
 .study-skill-copy strong { font-size: 1rem; font-weight: 600; }
 .study-skill-copy span { color: var(--muted); font-size: 0.82rem; }
@@ -706,10 +706,7 @@ h3 { font-size: 1.05rem; line-height: 1.25; }
 .home-skill-task-list { border-top: 1px solid var(--line); }
 .skill-task-row { display: flex; width: 100%; min-height: 61px; align-items: center; gap: 12px; padding: 11px 16px 11px 62px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); text-align: left; }
 .skill-task-row:last-child { border-bottom: 0; }
-.skill-task-row:not(:disabled):hover { background: var(--surface-raised); }
-.skill-task-row-ready { cursor: pointer; }
 .skill-task-icon { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; color: var(--text); }
-.skill-task-row-ready .skill-task-icon { color: var(--text); }
 .skill-task-copy { display: block; min-width: 0; flex: 1; }
 .skill-task-copy strong, .skill-task-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .skill-task-copy strong { font-size: 0.82rem; }
@@ -900,9 +897,8 @@ h3 { font-size: 1.05rem; line-height: 1.25; }
     overflow: visible;
   }
   .study-skill-row {
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--duo-color) 24%, var(--line));
     border-radius: 14px;
-    background: var(--surface);
   }
   .mock-test-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -972,7 +968,6 @@ h3 { font-size: 1.05rem; line-height: 1.25; }
   .access-banner-unlocked, .access-banner-locked, .access-banner-loading { flex-direction: row; align-items: center; }
   .catalog-card { padding: 15px; }
   .study-skill-row { gap: 12px; padding: 12px 14px; }
-  .study-skill-icon { width: 44px; height: 44px; }
   .experience-identity { align-items: flex-start; }
   .experience-ring { width: 72px; height: 72px; border-width: 8px; }
   .experience-ring svg, .experience-ring img { width: 36px; height: auto; object-fit: contain; }
@@ -1827,17 +1822,13 @@ html[data-theme="light"] { --amber-soft: #fff6e5; --exam-primary: #4169e8; --exa
 .recommendation-tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .recommendation-tile-chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .skill-groups { display: grid; gap: 16px; }
-.skill-group-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.skill-group-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: color-mix(in srgb, var(--duo-color, transparent) 8%, transparent); }
 .skill-group-icon, .skill-task-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--surface-raised); color: var(--text); }
-.skill-task-icon { background: transparent; }
+.skill-group-icon, .skill-task-icon { background: transparent; }
 .skill-group-copy, .skill-task-copy { display: grid; min-width: 0; flex: 1; gap: 2px; }
 .skill-group-copy strong { font-size: 1.05rem; font-weight: 600; }
 .skill-group-copy span, .skill-task-copy span { color: var(--muted); font-size: 0.78rem; }
-.skill-task-row { display: flex; width: 100%; align-items: center; gap: 14px; padding: 14px 20px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; text-align: left; transition: background 120ms ease; }
-button.skill-task-row, div.skill-task-row-ready { cursor: pointer; }
-div.skill-task-row { cursor: default; }
-.skill-task-row:hover:not(:disabled) { background: var(--surface-raised); }
-.skill-task-row:disabled { cursor: default; opacity: 0.7; }
+.skill-task-row { display: flex; width: 100%; align-items: center; gap: 14px; padding: 14px 20px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; text-align: left; }
 .skill-task-copy strong { font-size: 0.95rem; font-weight: 600; }
 /* Practice Session Choice Modal (Direct-action cards) */
 .session-choice-dialog {
@@ -2264,7 +2255,7 @@ div.skill-task-row { cursor: default; }
   .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-logo-ring { width: 72px; height: 72px; }
 }
-.study-skill-list .study-skill-row + .study-skill-row { border-top: 1px solid var(--line); }
+.study-skill-list .study-skill-row + .study-skill-row { border-top: 1px solid color-mix(in srgb, var(--duo-color) 24%, var(--line)); }
 .mock-test-row.card { padding: 18px 20px; }
 
 /* ----- Session page, after the Pearson practice session (design §4.4) ----- */

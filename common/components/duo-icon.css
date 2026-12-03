@@ -1,0 +1,13 @@
+/* Two-layer icons on a soft tile of their own colour: a vivid glyph with a tint of the same colour inside it. */
+[data-icon-tone="blue"] { --duo-color: #2f6bff; }
+[data-icon-tone="green"] { --duo-color: #0fa968; }
+[data-icon-tone="violet"] { --duo-color: #8246f5; }
+[data-icon-tone="orange"] { --duo-color: #f2710c; }
+html[data-theme="dark"] [data-icon-tone="blue"] { --duo-color: #6b9bff; }
+html[data-theme="dark"] [data-icon-tone="green"] { --duo-color: #3ddc97; }
+html[data-theme="dark"] [data-icon-tone="violet"] { --duo-color: #b18cff; }
+html[data-theme="dark"] [data-icon-tone="orange"] { --duo-color: #ffa14a; }
+.duo-icon { --duo-tint: 0.28; box-sizing: content-box; display: block; flex: 0 0 auto; padding: 8px; border-radius: 12px;
+  fill: var(--duo-color); background: color-mix(in srgb, var(--duo-color) 14%, transparent); }
+.duo-icon-tint { opacity: var(--duo-tint); }
+.duo-icon-solid { fill-opacity: var(--duo-tint); stroke: var(--duo-color); stroke-width: 1.5; stroke-linejoin: round; }

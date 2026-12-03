@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, type ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { PracticeAccessState } from "./access-state";
-import { AppIcon, LockBadge } from "@/common/components";
+import { DuoIcon, LockBadge } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { canStartPractice, type PracticeCatalogTask } from "./contracts";
 import { iconForTaskType } from "./icon-mapping";
+import { toneForSection } from "./icon-tones";
 import { formatScore, scoreTone, taskDisplayName } from "./presentation";
 import { TaskActionButtons } from "./TaskActionButtons";
 
@@ -49,27 +50,11 @@ export const SkillTaskRow = ({
   const blockedLabel = state === "locked" ? t("common.lockedAction")
     : state === "error" || contentState === "error" ? t("common.unavailableAction")
       : state === "loading" || contentState === "loading" ? t("ui.accessChecking") : t("common.unavailableAction");
-  const actionRef = useRef<HTMLDivElement>(null);
-
-  const handleRowClick = (e: React.MouseEvent) => {
-    if (!canStart) return;
-    if (
-      (e.target as HTMLElement).closest(".skill-task-actions") ||
-      (e.target as HTMLElement).closest(".modal-backdrop") ||
-      (e.target as HTMLElement).closest(".modal-dialog")
-    ) {
-      return;
-    }
-    actionRef.current?.querySelector<HTMLElement>(".task-primary-action")?.click();
-  };
 
   return (
-    <div
-      className={`skill-task-row ${canStart ? "skill-task-row-ready" : ""} ${className ?? ""}`.trim()}
-      onClick={handleRowClick}
-    >
+    <div className={`skill-task-row ${className ?? ""}`.trim()}>
       <span className="skill-task-icon" aria-hidden="true">
-        <AppIcon name={iconForTaskType(task.code)} size={20} />
+        <DuoIcon name={iconForTaskType(task.code)} tone={toneForSection(task.section)} />
       </span>
       <span className="skill-task-copy">
         <strong>{taskDisplayName(task.code, task.displayName, t)}</strong>
@@ -95,7 +80,6 @@ export const SkillTaskRow = ({
         </span>
       ) : null}
       <TaskActionButtons
-        ref={actionRef}
         task={task}
         activeSession={activeSession}
         completedSession={completedSession}

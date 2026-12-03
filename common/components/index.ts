@@ -1,4 +1,6 @@
 export { AppIcon, ProductMark } from "./AppIcon";
+export { DuoIcon } from "./DuoIcon";
+export type { IconTone } from "./DuoIcon";
 export type { IconName } from "./AppIcon";
 export { ArrowAction } from "./ArrowAction";
 export { Checkbox } from "./Checkbox";
