@@ -250,6 +250,7 @@ export const en: LocaleDict = {
   mode: {
     modeLabel: "Practice mode",
     timedTitle: "Timed, like the real exam",
+    chooseTitle: "Choose how to take the test",
     timedDescription: "The prompt plays once, then you prepare and record or answer against the clock. No re-recording.",
     untimedTitle: "No timer",
     untimedDescription: "Take your time: replay the prompt, record, listen back and record again as often as you like.",

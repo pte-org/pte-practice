@@ -1124,12 +1124,29 @@ html[data-theme="dark"] .audio-waveform-bar { fill: #64748b; opacity: 0.45; }
 .audio-waveform-bar-played { fill: #4169e8 !important; opacity: 1 !important; filter: drop-shadow(0 0 2px rgba(65, 105, 232, 0.35)); }
 .audio-waveform-seekable:hover .audio-waveform-bar:not(.audio-waveform-bar-played) { opacity: 0.75; }
 .task-recording-actions .button { display: inline-flex; align-items: center; gap: 6px; }
-.mode-option { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
-.mode-option:hover:not(:disabled) { border-color: var(--line-strong); }
+/* Mode picker: header band, two cards side by side, each with a large icon tile. */
+/* Mode picker: centred title, two illustrated choices with a pill label, and a footer band with one big button. */
+.modal-dialog.mode-dialog { gap: 0; padding: 0; overflow: hidden auto; }
+.mode-dialog .modal-header { position: relative; justify-content: center; padding: 28px 56px 4px; }
+.mode-dialog .modal-header h2 { color: var(--text); }
+.mode-dialog .modal-header h2 { flex: none; font-size: 1.5rem; text-align: center; }
+.mode-dialog .modal-close { position: absolute; top: 14px; right: 14px; }
+.mode-dialog .modal-body { padding: 8px 40px 32px; gap: 20px; }
+.mode-test-name { margin: 0; color: var(--accent); font-size: 0.9rem; text-align: center; }
+.mode-dialog .modal-footer { justify-content: center; padding: 22px 24px; border-top: 1px solid var(--line); background: var(--accent-soft); }
+.mode-start { min-width: 220px; min-height: 44px; border-radius: 8px; font-weight: 700; }
+.mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 560px) { .mode-options { grid-template-columns: 1fr; } }
+.mode-option { display: grid; justify-items: center; align-content: start; gap: 14px; padding: 0; border: 0; background: transparent; color: var(--text); text-align: center; cursor: pointer; }
 .mode-option:disabled { opacity: 0.55; cursor: not-allowed; }
-.mode-option-selected { border-color: var(--accent); background: var(--accent-soft); }
-.mode-option-title { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.mode-option-description { color: var(--muted); font-size: 0.8rem; }
+.mode-option-art { display: block; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); color: color-mix(in srgb, var(--accent) 40%, var(--muted)); transition: border-color 140ms ease, color 140ms ease, background 140ms ease; }
+.mode-option-art svg { display: block; width: 100%; height: auto; }
+.mode-option:hover:not(:disabled) .mode-option-art { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: color-mix(in srgb, var(--accent) 70%, var(--muted)); }
+.mode-option-selected .mode-option-art, .mode-option-selected:hover:not(:disabled) .mode-option-art { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.mode-option:focus-visible .mode-option-art { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mode-option-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted-strong); font-size: 0.9rem; font-weight: 700; transition: border-color 140ms ease, color 140ms ease; }
+.mode-option-selected .mode-option-pill { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.mode-option-description { max-width: 260px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
 .mode-count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
 .mode-count-label { margin-right: 4px; color: var(--muted-strong); font-size: 0.82rem; }
 .mode-count-chip { min-width: 44px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }

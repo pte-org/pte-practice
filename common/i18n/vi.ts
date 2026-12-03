@@ -249,6 +249,7 @@ export const vi: LocaleDict = {
   },
   mode: {
     modeLabel: "Chế độ luyện tập",
+    chooseTitle: "Chọn cách làm bài thi",
     timedTitle: "Tính giờ như thi thật",
     timedDescription: "Đề chỉ phát một lần, sau đó bạn chuẩn bị rồi ghi âm hoặc trả lời theo đồng hồ. Không ghi âm lại được.",
     untimedTitle: "Không tính giờ",

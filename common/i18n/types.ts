@@ -250,6 +250,7 @@ export interface LocaleDict {
   mode: {
     modeLabel: string;
     timedTitle: string;
+    chooseTitle: string;
     timedDescription: string;
     untimedTitle: string;
     untimedDescription: string;
