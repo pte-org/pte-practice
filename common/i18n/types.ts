@@ -405,6 +405,7 @@ export interface LocaleDict {
     answerHint: string;
     practiceTip: string;
     askAssistant: string;
+    askAssistantAction: string;
     askAssistantDescription: string;
     exitBeforeLeaving: string;
     recordingLocalDraft: string;

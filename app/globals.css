@@ -2884,7 +2884,6 @@ html[data-theme="dark"] .media-player {
 .inline-status-text { display: grid; gap: 8px; }
 .inline-retry-btn { min-height: 36px; padding: 6px 16px; width: fit-content; }
 .inline-status-subtext { color: var(--muted); font-size: 0.8rem; }
-.inline-error-msg { color: var(--red); font-size: 0.82rem; margin: 0; }
 .inline-result-scoring { display: grid; gap: 8px; padding: 20px 24px; }
 .inline-scoring-bar { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 0.95rem; }
 .inline-scoring-hint { color: var(--muted); font-size: 0.82rem; }
