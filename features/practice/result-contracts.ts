@@ -38,6 +38,11 @@ export interface PracticeItemResult {
   feedbackDetail?: PracticeAnswerFeedback;
   /** Right or wrong per option of a scored choice answer; absent for other answers and for an unfinished mock test. */
   optionVerdicts?: PracticeOptionVerdict[];
+  /**
+   * Key of a scored answer without options to mark: word positions (highlight incorrect words), paragraph labels in
+   * order (re-order paragraphs) or the sentence (write from dictation). Absent for other answers.
+   */
+  answerKey?: string[];
 }
 
 function normalizeOptionVerdicts(value: unknown): PracticeOptionVerdict[] {
@@ -63,6 +68,7 @@ export function normalizePracticeItemResult(value: unknown): PracticeItemResult 
   const subScoreMax = normalizeSubScores(record.subScoreMax);
   const feedbackDetail = normalizeAnswerFeedback(record.feedbackDetail);
   const optionVerdicts = normalizeOptionVerdicts(record.optionVerdicts);
+  const answerKey = Array.isArray(record.answerKey) ? record.answerKey.filter((entry) => typeof entry === "string") : [];
   return {
     itemPublicId,
     taskCode: asString(record.taskCode, ""),
@@ -79,6 +85,7 @@ export function normalizePracticeItemResult(value: unknown): PracticeItemResult 
     scoredAt: asNullableString(record.scoredAt),
     ...(feedbackDetail ? { feedbackDetail } : {}),
     ...(optionVerdicts.length > 0 ? { optionVerdicts } : {}),
+    ...(answerKey.length > 0 ? { answerKey } : {}),
   };
 }
 

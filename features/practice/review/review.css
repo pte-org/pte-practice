@@ -104,6 +104,13 @@
 .review-heading-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; }
 .review-heading-actions .mock-scoring-bar { padding: 0; border: 0; background: none; }
 
+.review-mark-right { background: var(--green-soft); color: var(--green); }
+.review-mark-wrong { background: var(--red-soft); color: var(--red); }
+.review-mark-missed { background: var(--amber-soft); color: var(--amber); }
+.review-mark-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted-strong); font-size: 0.8rem; }
+.review-order-row { flex-wrap: nowrap; }
+.review-order-text { min-width: 0; flex: 1; color: var(--text); line-height: 1.5; }
+.review-order-row .review-blank-verdict { flex-shrink: 0; }
 
 /* One screen: the page never scrolls on a desktop-sized window. The heading, the estimate, the chips and the pager keep
    their own height; the two panels share what is left and each scrolls inside itself. Smaller windows keep the normal flow. */

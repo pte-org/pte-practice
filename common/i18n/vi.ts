@@ -489,6 +489,7 @@ export const vi: LocaleDict = {
     statRight: "Chọn đúng",
     statWrong: "Chọn sai",
     statMissed: "Bỏ sót",
+    rightPosition: "Vị trí đúng: {n}",
     correctAnswers: "Đáp án đúng",
     questionNumber: "Câu {n}",
     metaStatus: "Trạng thái",

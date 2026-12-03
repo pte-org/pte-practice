@@ -489,6 +489,7 @@ export const en: LocaleDict = {
     statRight: "Right picks",
     statWrong: "Wrong picks",
     statMissed: "Missed",
+    rightPosition: "Belongs at {n}",
     correctAnswers: "Correct answers",
     questionNumber: "Question {n}",
     metaStatus: "Status",

@@ -9,6 +9,7 @@ import { ScoreView } from "../ScoreView";
 import { ObjectiveResultCard } from "./ObjectiveResultCard";
 import { isObjectiveTask } from "./objective-result";
 import { ReviewAnswerPane } from "./ReviewAnswerPane";
+import { highlightVerdicts } from "./answer-key";
 import { correctOptionLabels, reviewChoiceView } from "./review-choice";
 import { RubricCriteriaButton } from "./RubricCriteriaButton";
 
@@ -59,7 +60,7 @@ export const ReviewQuestion = ({ item, sessionId, api, canRequestScoring, onResu
         </header>
         {item.status !== "ANSWERED" ? <p className="review-answer-empty">{t("score.answerNotSubmitted")}</p>
           : objectiveScore !== null && scored ? (
-            <ObjectiveResultCard score={objectiveScore} verdicts={scored.optionVerdicts ?? []}
+            <ObjectiveResultCard score={objectiveScore} verdicts={scored.optionVerdicts ?? highlightVerdicts(item)}
               correctAnswers={choice ? correctOptionLabels(choice) : []} />
           ) : (
             <ScoreView api={api} sessionId={sessionId} itemId={item.publicId} initial={item.result} compact

@@ -7,6 +7,8 @@ import type { PracticeReviewItem } from "../contracts";
 import { parseBlankPrompt } from "../blank-prompt";
 import { describeSavedAnswer } from "../review-answer";
 import { ChoiceOptionList } from "../renderers/ChoiceOptionList";
+import { dictationWords, highlightedWords, orderedParagraphs } from "./answer-key";
+import { DictationComparison, HighlightedPassage, OrderedParagraphList } from "./AnswerKeyView";
 import { reviewBlankRows, type ReviewBlankRow } from "./review-blank";
 import { reviewChoiceView } from "./review-choice";
 
@@ -36,6 +38,17 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
       </section>
     );
   }
+  const passage = highlightedWords(item);
+  if (passage) {
+    return (
+      <section className="review-block review-block-answer">
+        <h4>{t("review.answerPane")}</h4>
+        <HighlightedPassage words={passage} />
+      </section>
+    );
+  }
+  const paragraphs = orderedParagraphs(item);
+  const dictation = dictationWords(item);
   return (
     <>
       {item.promptText ? (
@@ -56,7 +69,9 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
         {choice ? (
           <ChoiceOptionList options={choice.options} selected={choice.selected} multiple={choice.multiple} disabled
             verdicts={choice.verdicts} />
-        ) : blanks ? <BlankRowList rows={blanks} /> : <SavedAnswerView item={item} api={api} />}
+        ) : blanks ? <BlankRowList rows={blanks} />
+          : paragraphs ? <OrderedParagraphList paragraphs={paragraphs} />
+            : dictation ? <DictationComparison words={dictation} /> : <SavedAnswerView item={item} api={api} />}
       </section>
     </>
   );

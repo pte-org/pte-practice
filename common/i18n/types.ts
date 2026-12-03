@@ -490,6 +490,7 @@ export interface LocaleDict {
     statRight: string;
     statWrong: string;
     statMissed: string;
+    rightPosition: string;
     correctAnswers: string;
     questionNumber: string;
     metaStatus: string;
