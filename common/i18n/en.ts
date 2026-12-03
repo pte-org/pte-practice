@@ -675,6 +675,12 @@ export const en: LocaleDict = {
     nextMonth: "Next month",
     toggleManualInput: "Switch input mode",
     inputLabel: "Choose exam date (DD/MM/YYYY)",
+    daysLeft: "{count} days left",
+    tomorrow: "Exam tomorrow",
+    today: "Exam today",
+    past: "Exam date has passed",
+    pickNew: "Set a new date",
+    schedule: "Set exam date",
   },
   commandPalette: {
     placeholder: "Type a command or search",

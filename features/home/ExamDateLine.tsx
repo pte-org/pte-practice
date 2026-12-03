@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AppIcon, Modal, useToast } from "@/common/components";
+import { AppIcon, DuoIcon, Modal, useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { fetchProfile, saveProfile } from "./exam-date-api";
 import {
   buildCalendarDays,
+  daysUntilExam,
   examDateBounds,
   formatExamDate,
   formatMonthYearHeader,
@@ -62,13 +63,14 @@ export function ExamDateLine() {
   const years = examDateYears(bounds);
 
   const handleOpen = () => {
-    const initial = examDate || bounds.todayStr;
-    setSelectedDate(examDate ?? "");
-    const [y, m] = (initial ?? "").split("-").map(Number);
+    // A date that has passed cannot be kept, so the picker opens on this month with nothing selected.
+    const upcoming = examDate && isExamDateInBounds(examDate, bounds) ? examDate : "";
+    setSelectedDate(upcoming);
+    const [y, m] = (upcoming || bounds.todayStr).split("-").map(Number);
     setViewYear(y || new Date().getFullYear());
     setViewMonth(m ? m - 1 : new Date().getMonth());
-    if (examDate && /^\d{4}-\d{2}-\d{2}$/.test(examDate)) {
-      const [ey, em, ed] = examDate.split("-");
+    if (upcoming) {
+      const [ey, em, ed] = upcoming.split("-");
       setManualDateText(`${ed}/${em}/${ey}`);
     } else {
       setManualDateText("");
@@ -190,6 +192,16 @@ export function ExamDateLine() {
   };
 
   const formattedDate = formatExamDate(examDate, locale);
+  const daysLeft = daysUntilExam(examDate);
+  const isPast = daysLeft !== null && daysLeft < 0;
+  const headline = (): string => {
+    if (loading) return t("examDate.loading");
+    if (daysLeft === null) return t("examDate.notScheduled");
+    if (isPast) return t("examDate.past");
+    if (daysLeft === 0) return t("examDate.today");
+    return daysLeft === 1 ? t("examDate.tomorrow") : t("examDate.daysLeft");
+  };
+  const [beforeCount, afterCount] = headline().split("{count}");
   const shortHeadline =
     formatShortExamDate(selectedDate, locale) ?? t("examDate.chooseDate");
   const weekdays = getWeekdayLabels(locale);
@@ -204,23 +216,17 @@ export function ExamDateLine() {
 
   return (
     <>
-      <p className="exam-date-line">
-        <AppIcon name="calendar" size={16} />
-        <span>{t("examDate.label")}</span>{" "}
-        <strong>
-          {loading
-            ? t("examDate.loading")
-            : formattedDate ?? t("examDate.notScheduled")}
-        </strong>
-        <button
-          className="exam-date-edit-btn"
-          type="button"
-          aria-label={t("examDate.editAria")}
-          onClick={handleOpen}
-        >
-          <AppIcon name="edit" size={14} />
-        </button>
-      </p>
+      <button className="exam-date-tile" type="button" title={t("examDate.editAria")} data-past={isPast || undefined}
+        disabled={loading} onClick={handleOpen}>
+        <DuoIcon name="calendar" tone={isPast ? "orange" : "blue"} size={22} />
+        <span className="exam-date-copy">
+          <strong>{beforeCount}{afterCount === undefined ? null : <><b>{daysLeft}</b>{afterCount}</>}</strong>
+          {formattedDate ? <span>{t("examDate.label")} {formattedDate}</span> : null}
+          {!loading && (isPast || !formattedDate)
+            ? <span className="exam-date-action">{t(isPast ? "examDate.pickNew" : "examDate.schedule")}</span> : null}
+        </span>
+        <AppIcon name="edit" size={16} />
+      </button>
 
       <Modal
         open={open}

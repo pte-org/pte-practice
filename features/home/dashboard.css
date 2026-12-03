@@ -118,7 +118,7 @@
 .dashboard-plan { display: grid; gap: 14px; }
 .dashboard-plan-icon, .dashboard-empty-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); color: var(--text); }
 .dashboard-plan h2, .dashboard-activity h2 { font-size: 16px; }
-.dashboard-plan .exam-date-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0; padding: 16px; background: var(--surface-soft); border-radius: 12px; font-size: 12px; }
+/* The exam date tile is styled in globals.css (.exam-date-tile). */
 .dashboard-organization { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .dashboard-organization svg { flex-shrink: 0; }
 .dashboard-activity { display: grid; gap: 20px; }

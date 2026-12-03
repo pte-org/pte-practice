@@ -675,6 +675,12 @@ export interface LocaleDict {
     nextMonth: string;
     toggleManualInput: string;
     inputLabel: string;
+    daysLeft: string;
+    tomorrow: string;
+    today: string;
+    past: string;
+    pickNew: string;
+    schedule: string;
   };
   commandPalette: {
     placeholder: string;

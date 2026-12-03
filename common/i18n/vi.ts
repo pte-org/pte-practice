@@ -675,6 +675,12 @@ export const vi: LocaleDict = {
     nextMonth: "Tháng sau",
     toggleManualInput: "Chuyển chế độ nhập",
     inputLabel: "Chọn ngày thi (DD/MM/YYYY)",
+    daysLeft: "Còn {count} ngày",
+    tomorrow: "Ngày mai thi",
+    today: "Hôm nay thi",
+    past: "Ngày thi đã qua",
+    pickNew: "Đặt ngày mới",
+    schedule: "Đặt ngày thi",
   },
   commandPalette: {
     placeholder: "Nhập lệnh hoặc tìm kiếm",
