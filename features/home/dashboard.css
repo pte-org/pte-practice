@@ -176,8 +176,9 @@
 .resume-item-featured h3 { font-size: 14px; font-weight: 600; line-height: 1.5; }
 .resume-item-featured .dashboard-resume-icon { width: 36px; height: 36px; border-radius: 10px; }
 .resume-item-featured > .button { padding: 8px 10px; }
-.resume-item { background: var(--surface-soft); border-color: transparent; }
-.resume-item-featured { background: var(--surface-soft); }
+/* Same white card and skill colours as the task list below. */
+.resume-item .dashboard-resume-icon { border: 0; background: none; }
+.resume-item-meta { background: color-mix(in srgb, var(--duo-color) 14%, transparent); color: color-mix(in srgb, var(--duo-color) 55%, var(--text)); }
 @media (min-width: 768px) {
   /* The first card and the rest are peers in one two-column grid; before, a lone second card sat half-width under a wide one. */
   .resume-content:not(:has(.tabs)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
