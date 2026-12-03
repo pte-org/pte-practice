@@ -26,7 +26,7 @@
   line-height: 20px;
 }
 html[data-theme="dark"] .toast-container {
-  --toast-surface: #171718;
+  --toast-surface: #0e0f12;
   --toast-subtle: #18181b;
   --toast-border: #2b2c2e;
   --toast-muted: #a1a1aa;

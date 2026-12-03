@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "./api";
 import type { PracticeItemResult } from "./contracts";
@@ -11,10 +12,8 @@ type ItemResultWatch = "watching" | "settled" | "timeout" | "error";
 export interface ItemResultControls {
   result: PracticeItemResult | null;
   watch: ItemResultWatch;
-  /** A "Chấm điểm" or retry request is on its way. */
+  /** A "Chấm điểm" or retry request is on its way. If it fails, a toast says so. */
   retrying: boolean;
-  /** Set when that request itself failed. */
-  retryError: string | null;
   /** Resume polling after a timeout or a run of failed requests. */
   recheck: () => void;
   retryScoring: () => void;
@@ -35,7 +34,6 @@ export function useItemResult(
   const [result, setResult] = useState<PracticeItemResult | null>(initial);
   const [watch, setWatch] = useState<ItemResultWatch>(initial && initial.state !== "SCORING" ? "settled" : "watching");
   const [retrying, setRetrying] = useState(false);
-  const [retryError, setRetryError] = useState<string | null>(null);
   const [pollRun, setPollRun] = useState(0);
   const latest = useRef<PracticeItemResult | null>(initial);
 
@@ -64,9 +62,11 @@ export function useItemResult(
     setPollRun((run) => run + 1);
   }, []);
 
+  // The AI writes its feedback in the language the student reads the app in when they ask.
+  const { t, locale } = useTranslation();
+  const { showToast } = useToast();
   const send = useCallback((call: () => Promise<PracticeItemResult>) => {
     setRetrying(true);
-    setRetryError(null);
     call()
       .then((next) => {
         latest.current = next;
@@ -74,16 +74,14 @@ export function useItemResult(
         if (next.state === "SCORING") recheck();
         else setWatch("settled");
       })
-      .catch((reason: unknown) => setRetryError(reason instanceof Error ? reason.message : "retry failed"))
+      .catch(() => showToast(t("score.requestError"), { tone: "error" }))
       .finally(() => setRetrying(false));
-  }, [recheck]);
+  }, [recheck, showToast, t]);
 
-  // The AI writes its feedback in the language the student reads the app in when they ask.
-  const { locale } = useTranslation();
   const retryScoring = useCallback(() => send(() => api.retryScoring(sessionId, itemId, undefined, locale)),
     [api, sessionId, itemId, send, locale]);
   const requestScoring = useCallback(() => send(() => api.requestScoring(sessionId, itemId, locale)),
     [api, sessionId, itemId, send, locale]);
 
-  return { result, watch, retrying, retryError, recheck, retryScoring, requestScoring };
+  return { result, watch, retrying, recheck, retryScoring, requestScoring };
 }

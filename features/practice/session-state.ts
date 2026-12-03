@@ -15,6 +15,8 @@ export type PracticeSessionAction =
   | { type: "mutation_succeeded"; session: PracticeSession }
   | { type: "exited"; session: PracticeSession }
   | { type: "failed"; message: string }
+  /** A failure the student can fix in place: the task stays on screen and the message shows as a toast. */
+  | { type: "noticed"; message: string }
   | { type: "reset_error" };
 
 export const INITIAL_PRACTICE_SESSION_STATE: PracticeSessionState = {
@@ -40,6 +42,8 @@ export function practiceSessionReducer(
       return { phase: "exited", session: action.session, error: null };
     case "failed":
       return { ...state, phase: "error", error: action.message };
+    case "noticed":
+      return { ...state, phase: phaseForSession(state.session), error: action.message };
     case "reset_error":
       return { ...state, phase: phaseForSession(state.session), error: null };
   }

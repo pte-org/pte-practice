@@ -72,7 +72,7 @@
 .chat-bubble-user {
   border-radius: 16px 16px 4px 16px;
   background: var(--primary-action-gradient);
-  color: var(--action-foreground);
+  color: var(--primary-action-ink);
 }
 .chat-bubble-assistant {
   max-width: 100%;

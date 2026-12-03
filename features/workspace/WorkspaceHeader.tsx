@@ -20,13 +20,15 @@ export const WorkspaceHeader = ({ resumeHref }: WorkspaceHeaderProps): ReactElem
   return (
     <section className="dashboard-welcome" aria-labelledby="experience-title">
       <div className="dashboard-welcome-copy">
-        <span className="dashboard-product">{catalog.title}</span>
         <h1 id="experience-title">{copy.welcome}</h1><p>{copy.intro}</p>
-        <div className="dashboard-welcome-actions">
-          <Link className="button button-primary" href={resumeHref ?? `${PRACTICE_ROUTES.home}#dashboard-tasks-title`}>
-            <AppIcon name="play" size={18} />{resumeHref ? copy.continue : copy.browse}
-          </Link>
-        </div>
+        {/* With something to resume, the "Continue" cards right below are the one way back in; a second button here only repeats them. */}
+        {resumeHref ? null : (
+          <div className="dashboard-welcome-actions">
+            <Link className="button button-primary" href={`${PRACTICE_ROUTES.home}#dashboard-tasks-title`}>
+              <AppIcon name="play" size={18} />{copy.browse}
+            </Link>
+          </div>
+        )}
       </div>
       <div className="dashboard-summary" aria-busy={!ready}>
         <div><strong>{ready ? total : "—"}</strong><span>{copy.questions}</span></div>

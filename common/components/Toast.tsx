@@ -2,6 +2,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
+import { fadeOutOnRemove } from "./fade-out-on-remove";
 import {
   createContext,
   useCallback,
@@ -106,6 +107,7 @@ export function ToastProvider({ children }: { children: ReactNode }): ReactEleme
               return (
                 <div
                   key={toast.id}
+                  ref={fadeOutOnRemove}
                   role={isAlert ? "alert" : "status"}
                   className="toast-item"
                   data-tone={toast.tone}

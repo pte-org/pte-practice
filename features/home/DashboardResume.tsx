@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState, type ReactElement } from "react";
-import { AppIcon, Tabs } from "@/common/components";
+import { AppIcon, DuoIcon, Tabs } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { orderCatalogSections } from "@/features/practice/catalog-order";
 import type { PracticeCatalogSection } from "@/features/practice/contracts";
 import { iconForTaskType } from "@/features/practice/icon-mapping";
+import { toneForSection } from "@/features/practice/icon-tones";
 import { skillKey } from "@/features/practice/presentation";
 import { DASHBOARD_COPY, DASHBOARD_RESUME_PREVIEW_ITEMS } from "./constants";
 import { selectResumeCards, type Recommendation } from "./recommendations";
@@ -14,16 +15,19 @@ import { selectResumeCards, type Recommendation } from "./recommendations";
 interface ResumeItemProps {
   card: Recommendation;
   skill: string;
+  /** Section code ("SPEAKING"): gives the card the same colour as its group in the task list. */
+  section: string;
   featured?: boolean;
 }
 
-const ResumeItem = ({ card, skill, featured = false }: ResumeItemProps): ReactElement | null => {
+const ResumeItem = ({ card, skill, section, featured = false }: ResumeItemProps): ReactElement | null => {
   const { t } = useTranslation();
   if (card.target.type !== "href") return null;
+  const tone = toneForSection(section);
   return (
-    <article className={`resume-item${featured ? " resume-item-featured" : ""}`}>
+    <article className={`resume-item${featured ? " resume-item-featured" : ""}`} data-icon-tone={tone}>
       <span className="dashboard-resume-icon" aria-hidden="true">
-        <AppIcon name={iconForTaskType(card.taskCode ?? "")} size={featured ? 26 : 20} />
+        <DuoIcon name={iconForTaskType(card.taskCode ?? "")} tone={tone} size={20} />
       </span>
       <div className="resume-item-copy">
         <span className="resume-item-meta">{skill}</span>
@@ -100,11 +104,11 @@ export const DashboardRecommendations = ({ cards, sections, state }: DashboardRe
       <div id="dashboard-resume-content" className="resume-content" hidden={collapsed}>
         {!collapsed ? <>
         {expanded ? <Tabs id="dashboard-resume" items={items} value={selected} onChange={setSelected}
-          ariaLabel={copy.next} variant="minimal" /> : <ResumeItem card={cards[0]} skill={skillName(cards[0])} featured />}
+          ariaLabel={copy.next} variant="minimal" /> : <ResumeItem card={cards[0]} skill={skillName(cards[0])} section={groupFor(cards[0])?.code ?? ""} featured />}
         <div className="resume-list" role={expanded ? "tabpanel" : undefined}
           id={expanded ? `dashboard-resume-panel-${selected}` : undefined}
           aria-labelledby={expanded ? `dashboard-resume-tab-${selected}` : undefined}>
-          {visible.map((card) => <ResumeItem key={card.id} card={card} skill={skillName(card)} />)}
+          {visible.map((card) => <ResumeItem key={card.id} card={card} skill={skillName(card)} section={groupFor(card)?.code ?? ""} />)}
           {expanded && !visible.length ? <p className="resume-filter-empty" role="status">{copy.resumeFilterEmpty}</p> : null}
         </div>
         </> : null}

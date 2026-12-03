@@ -41,7 +41,7 @@ export const FinishSessionButton = ({ api, sessionId, answeredCount, totalCount,
 
   return (
     <>
-      <button className="button button-primary button-pill session-finish-btn" type="button"
+      <button className="button button-outline button-pill session-finish-btn" type="button"
         disabled={disabled || answeredCount === 0} onClick={() => setOpen(true)}>
         {t("session.finish")}
       </button>

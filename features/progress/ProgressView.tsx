@@ -1,15 +1,17 @@
 "use client";
 
 import { useState, type ReactElement } from "react";
-import { AppIcon, ErrorBanner, Skeleton, TabPanel, Tabs } from "@/common/components";
+import { AppIcon, DuoIcon, ErrorBanner, Skeleton, TabPanel, Tabs } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { orderCatalogSections } from "@/features/practice/catalog-order";
 import { iconForSection } from "@/features/practice/icon-mapping";
+import { toneForSection } from "@/features/practice/icon-tones";
 import { usePracticeStart } from "@/features/practice/mode/usePracticeStart";
 import { usePractice } from "@/features/practice/PracticeProvider";
 import { formatScore, skillKey, taskDisplayName } from "@/features/practice/presentation";
 import { SkillTaskRow } from "@/features/practice/SkillTaskRow";
 import { latestActiveTaskSession } from "@/features/practice/task-session";
+import { AwaitingScoreSection } from "./AwaitingScoreSection";
 import { HistorySection } from "./HistorySection";
 import { progressMetrics } from "./progress-summary";
 import { useWorkspaceProgress } from "@/features/workspace/WorkspaceProgressProvider";
@@ -52,13 +54,15 @@ export const ProgressView = (): ReactElement => {
       </div>
       <p className="estimated-note" data-testid="progress-practice-note">{t("progress.practiceNote")}</p>
 
+      <AwaitingScoreSection entries={progress.entries} taskName={taskName} />
+
       <section className="home-section" aria-labelledby="by-skill-title">
         <h2 id="by-skill-title" className="section-title">{t("progress.bySkill")}</h2>
         <div className="card card-flush">
           <Tabs ariaLabel={t("progress.bySkill")} value={current?.code ?? ""} onChange={setSkill} variant="minimal"
             items={sections.map((section) => {
               const key = skillKey(section.code);
-              return { id: section.code, label: key ? t(key) : section.displayName, icon: <AppIcon name={iconForSection(section.code)} size={16} /> };
+              return { id: section.code, label: key ? t(key) : section.displayName, icon: <DuoIcon name={iconForSection(section.code)} tone={toneForSection(section.code)} size={18} /> };
             })} />
           {current ? (
             <TabPanel id={`progress-${current.code}`} active>

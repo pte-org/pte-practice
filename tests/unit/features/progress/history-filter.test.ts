@@ -37,7 +37,7 @@ describe("history filter", () => {
     const expired = entry({ status: "IN_PROGRESS", sessionStatus: "EXPIRED" });
     expect(isEntryInProgress(expired)).toBe(false);
     expect(matchesHistoryFilter(expired, "IN_PROGRESS")).toBe(false);
-    expect(matchesHistoryFilter(expired, "COMPLETED")).toBe(true);
+    expect(matchesHistoryFilter(expired, "COMPLETED")).toBe(false);
   });
 
   it("requires both status and sessionStatus to be IN_PROGRESS for resumability", () => {

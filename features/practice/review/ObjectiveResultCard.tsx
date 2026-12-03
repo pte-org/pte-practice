@@ -17,7 +17,7 @@ interface ObjectiveResultCardProps {
   correctAnswers: readonly string[];
 }
 
-/** The result of an answer scored against a fixed key: a big score gauge, how it did, the picks, and the key. */
+/** The result of an answer scored against a fixed key: a score gauge beside how it did and the picks, then the key. */
 export const ObjectiveResultCard = ({ score, verdicts, correctAnswers }: ObjectiveResultCardProps): ReactElement => {
   const { t } = useTranslation();
   const outcome = objectiveOutcome(score, verdicts);
@@ -33,18 +33,20 @@ export const ObjectiveResultCard = ({ score, verdicts, correctAnswers }: Objecti
     <div className="objective-result" data-testid="objective-result">
       <div className="objective-result-gauge">
         <ScoreDial score={score} />
-        <span className={`objective-result-chip objective-result-chip-${outcome}`}>{t(OUTCOME_TEXT[outcome])}</span>
+        <div className="objective-result-summary">
+          <span className={`objective-result-chip objective-result-chip-${outcome}`}>{t(OUTCOME_TEXT[outcome])}</span>
+          {verdicts.length > 0 ? (
+            <dl className="objective-result-stats">
+              {stats.map((stat) => (
+                <div key={stat.key} className={`objective-stat objective-stat-${stat.key}`}>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
       </div>
-      {verdicts.length > 0 ? (
-        <dl className="objective-result-stats">
-          {stats.map((stat) => (
-            <div key={stat.key} className={`objective-stat objective-stat-${stat.key}`}>
-              <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
       {correctAnswers.length > 0 ? (
         <section className="objective-key">
           <h4>{t("review.correctAnswers")}</h4>

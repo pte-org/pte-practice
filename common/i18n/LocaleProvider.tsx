@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactElement, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import type { Locale, LocaleDict } from "./types";
 import { en } from "./en";
 import { vi } from "./vi";
@@ -64,9 +65,28 @@ export const LocaleProvider = ({ children }: LocaleProviderProps): ReactElement 
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = (newLocale: Locale) => {
+  const applyLocale = (newLocale: Locale) => {
     localStorage.setItem(LOCALE_STORAGE_KEY, newLocale);
     window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
+  };
+
+  /** Cross-fades the page from one language to the other where the browser can; otherwise the text just changes. */
+  const setLocale = (newLocale: Locale) => {
+    if (newLocale === locale) return;
+    const root = document.documentElement;
+    const canFade = typeof document.startViewTransition === "function"
+      && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+      // Two page transitions at once can crash the tab in Chromium.
+      && !root.classList.contains("theme-transitioning") && !root.classList.contains("locale-transitioning");
+    if (!canFade) {
+      applyLocale(newLocale);
+      return;
+    }
+    root.classList.add("locale-transitioning");
+    const cleanup = () => root.classList.remove("locale-transitioning");
+    const transition = document.startViewTransition(() => flushSync(() => applyLocale(newLocale)));
+    transition.ready.catch(() => undefined);
+    transition.finished.then(cleanup, cleanup);
   };
 
   const t = (key: TranslationKey): string => {

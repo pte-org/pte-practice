@@ -37,28 +37,26 @@ describe("AnswerFeedback", () => {
 
 describe("ScoringRequest", () => {
   it("offers the Score button in a task session", () => {
-    const html = render(<ScoringRequest canRequest requesting={false} error={null} onRequest={() => undefined} />);
+    const html = render(<ScoringRequest canRequest requesting={false} onRequest={() => undefined} />);
     expect(html).toContain(en.score.requestScoring);
     expect(html).toContain(en.score.requestHint);
   });
 
   it("locks the Score button and says why while the admin has AI scoring off", () => {
     const html = render(
-      <ScoringRequest canRequest requesting={false} switchedOff error={null} onRequest={() => undefined} />);
+      <ScoringRequest canRequest requesting={false} switchedOff onRequest={() => undefined} />);
     expect(html).toContain(en.score.scoringSwitchedOff);
     expect(html).toMatch(/<button[^>]* disabled=""/);
   });
 
   it("explains that a mock test is scored after it is submitted", () => {
-    const html = render(<ScoringRequest canRequest={false} requesting={false} error={null} onRequest={() => undefined} />);
+    const html = render(<ScoringRequest canRequest={false} requesting={false} onRequest={() => undefined} />);
     expect(html).toContain(en.score.mockScoredLater);
     expect(html).not.toContain("<button");
   });
 
-  it("shows the sending state and a safe error message", () => {
-    const html = render(<ScoringRequest canRequest requesting error="boom" onRequest={() => undefined} />);
+  it("shows the sending state", () => {
+    const html = render(<ScoringRequest canRequest requesting onRequest={() => undefined} />);
     expect(html).toContain(en.score.requesting);
-    expect(html).toContain(en.score.requestError);
-    expect(html).not.toContain("boom");
   });
 });
