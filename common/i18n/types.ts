@@ -275,6 +275,7 @@ export interface LocaleDict {
     estimateTitle: string;
     estimateNote: string;
     estimatePending: string;
+    estimateProvisional: string;
     estimateSkipped: string;
     estimateExcluded: string;
     emptyBank: string;
@@ -475,7 +476,6 @@ export interface LocaleDict {
     back: string;
     backToProgress: string;
     metaCefr: string;
-    metaCefrNone: string;
     criteria: string;
     criteriaTitle: string;
     criteriaLevel: string;
@@ -491,12 +491,14 @@ export interface LocaleDict {
     statWrong: string;
     statMissed: string;
     correctAnswers: string;
-    metaQuestion: string;
-    metaTask: string;
-    metaSkill: string;
+    questionNumber: string;
     metaStatus: string;
     questionNav: string;
-    chipScored: string;
+    filterLabel: string;
+    filterSkill: string;
+    chipHigh: string;
+    chipMid: string;
+    chipLow: string;
     chipAnswered: string;
     chipEmpty: string;
     pagerPosition: string;

@@ -1179,9 +1179,18 @@ html[data-theme="dark"] .audio-waveform-bar { fill: #64748b; opacity: 0.45; }
 .estimated-overall { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .estimated-overall strong { font-size: 2rem; font-weight: 600; }
 .estimated-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; gap: 10px; list-style: none; }
-.estimated-skills li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--surface-raised); }
-.estimated-skills span { color: var(--muted); font-size: 0.74rem; }
-.estimated-skills strong { font-size: 1.15rem; }
+.estimated-skill { position: relative; display: flex; width: 100%; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; }
+.estimated-skill:hover:not(:disabled) { border-color: color-mix(in srgb, var(--duo-color) 55%, var(--line)); }
+.estimated-skill:focus-visible { outline: 2px solid var(--duo-color); outline-offset: 2px; }
+.estimated-skill:disabled { opacity: 0.55; cursor: default; }
+.estimated-skill[aria-pressed="true"] { border-color: var(--duo-color); background: color-mix(in srgb, var(--duo-color) 10%, var(--surface)); }
+.estimated-skills .estimated-skill-check { position: absolute; top: -6px; right: -4px; display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; visibility: hidden; background: var(--duo-color); color: var(--surface); font-size: 0.7rem; line-height: 1; }
+.estimated-skill[aria-pressed="true"] .estimated-skill-check { visibility: visible; }
+.estimated-skills span { color: var(--text); font-size: 0.88rem; font-weight: 600; }
+.estimated-skills strong { min-width: 36px; margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--surface-raised); font-size: 0.95rem; text-align: center; }
+.estimated-skill > svg:not(.duo-icon) { flex-shrink: 0; color: var(--muted); }
+.estimated-skill[aria-pressed="true"] > svg:not(.duo-icon) { color: var(--duo-color); }
+.estimated-provisional { align-self: center; padding: 3px 8px; border-radius: 8px; background: var(--amber-soft); color: var(--amber); font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
 .estimated-note { color: var(--muted); font-size: 0.76rem; }
 
 @media (max-width: 640px) {
