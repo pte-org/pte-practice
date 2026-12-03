@@ -153,3 +153,31 @@ describe("SkillTaskRow", () => {
     expect(html).not.toContain("score-badge");
   });
 });
+
+describe("a finished session with answers still to score", () => {
+  const awaiting = { sessionPublicId: "sess-9", unscoredAiCount: 1, scoringFailedCount: 1 };
+
+  it("turns Review into Score and leads to that session", () => {
+    const html = renderWithLocale(
+      <TaskActionButtons task={sampleTask} activeSession={null} completedSession={awaiting} canStart={true} onStart={vi.fn()} />
+    );
+    expect(html).toContain(">Score<");
+    expect(html).not.toContain(">Review<");
+    expect(html).toContain("sessionId=sess-9");
+  });
+
+  it("shows on the task row how many answers wait", () => {
+    const html = renderWithLocale(
+      <SkillTaskRow task={sampleTask} isPracticeUnlocked activeSession={null} completedSession={awaiting} onStart={vi.fn()} />
+    );
+    expect(html).toContain("2 not scored");
+  });
+
+  it("keeps Review once everything is scored", () => {
+    const html = renderWithLocale(
+      <TaskActionButtons task={sampleTask} activeSession={null} completedSession={{ sessionPublicId: "sess-9", unscoredAiCount: 0 }}
+        canStart={true} onStart={vi.fn()} />
+    );
+    expect(html).toContain(">Review<");
+  });
+});

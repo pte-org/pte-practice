@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "./api";
 import type { PracticeReview } from "./contracts";
@@ -19,8 +20,7 @@ export function scoringCounts(review: PracticeReview): { unscored: number; scori
 
 export interface MockTestScoringControls {
   requesting: boolean;
-  failed: boolean;
-  /** "Chấm điểm": queue every unscored answer, then refresh the review until none is scoring. */
+  /** "Chấm điểm": queue every unscored answer, then refresh the review until none is scoring. A failure shows a toast. */
   scoreAll: () => void;
 }
 
@@ -32,12 +32,12 @@ export interface MockTestScoringControls {
 export function useMockTestScoring(api: PracticeApiClient, review: PracticeReview,
   onReview: (review: PracticeReview) => void): MockTestScoringControls {
   const [requesting, setRequesting] = useState(false);
-  const [failed, setFailed] = useState(false);
   const [watchRun, setWatchRun] = useState(0);
   const scoring = scoringCounts(review).scoring;
   const sessionId = review.sessionPublicId;
   // The AI writes its feedback in the language the student reads the app in when they ask.
-  const { locale } = useTranslation();
+  const { t, locale } = useTranslation();
+  const { showToast } = useToast();
   const onReviewRef = useRef(onReview);
 
   useEffect(() => {
@@ -65,16 +65,15 @@ export function useMockTestScoring(api: PracticeApiClient, review: PracticeRevie
 
   const scoreAll = useCallback(() => {
     setRequesting(true);
-    setFailed(false);
     api.requestMockTestScoring(sessionId, locale)
       .then(() => api.getReview(sessionId))
       .then((next) => {
         onReviewRef.current(next);
         setWatchRun((run) => run + 1);
       })
-      .catch(() => setFailed(true))
+      .catch(() => showToast(t("review.scoreAllError"), { tone: "error" }))
       .finally(() => setRequesting(false));
-  }, [api, sessionId, locale]);
+  }, [api, sessionId, locale, showToast, t]);
 
-  return { requesting, failed, scoreAll };
+  return { requesting, scoreAll };
 }

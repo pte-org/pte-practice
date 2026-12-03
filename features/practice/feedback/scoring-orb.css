@@ -1,0 +1,49 @@
+/* The ring moves with transform and opacity only, so the browser composites it without repainting. */
+.scoring-orb { --orb-ink: #4a2fd0; --orb-violet: #8b3dff; --orb-pink: #e45cf0; --orb-blue: #3b6cff; --orb-cyan: #35d0f5;
+  position: relative; display: block; flex: 0 0 auto; width: 136px; height: 136px; }
+html[data-theme="dark"] .scoring-orb { --orb-ink: #6a4dff; --orb-violet: #a566ff; --orb-pink: #f57bff; --orb-blue: #5b8cff; --orb-cyan: #5fe6ff; }
+.scoring-orb-small { width: 32px; height: 32px; }
+.scoring-orb > span { position: absolute; inset: 0; border-radius: 50%; }
+.scoring-orb > .scoring-orb-glow { inset: -22%; opacity: 0.7;
+  background: radial-gradient(closest-side at 36% 42%, color-mix(in srgb, var(--orb-cyan) 34%, transparent), transparent),
+    radial-gradient(closest-side at 64% 58%, color-mix(in srgb, var(--orb-pink) 34%, transparent), transparent); }
+
+/* Three rings with off-centre holes, turning at different speeds: together they look like one liquid swirl. */
+.scoring-orb > .scoring-orb-swirl {
+  background: conic-gradient(var(--orb-cyan), var(--orb-blue) 20%, var(--orb-ink) 38%, var(--orb-violet) 56%, var(--orb-pink) 74%, var(--orb-cyan));
+  mask: radial-gradient(circle closest-side at 55% 53%, transparent 66%, rgb(0 0 0 / 55%) 72%, #000 88%); }
+.scoring-orb > .scoring-orb-swirl-mid { inset: 3% -3% -3% 3%; opacity: 0.8; transform-origin: 47% 47%;
+  background: conic-gradient(from 140deg, var(--orb-pink), var(--orb-violet) 30%, transparent 48%, var(--orb-cyan) 70%, var(--orb-blue) 86%, var(--orb-pink));
+  mask: radial-gradient(circle closest-side at 45% 54%, transparent 70%, #000 92%); }
+.scoring-orb > .scoring-orb-swirl-in { inset: 6%; opacity: 0.85;
+  background: conic-gradient(from 250deg, transparent 12%, #fff 24%, var(--orb-cyan) 34%, transparent 52%, var(--orb-pink) 78%, transparent 94%);
+  mask: radial-gradient(closest-side, transparent 64%, #000 78%, transparent 96%); }
+
+.scoring-orb > .scoring-orb-sparks { inset: -20%; border-radius: 0;
+  background: radial-gradient(circle at 10% 38%, var(--orb-cyan) 1.5px, transparent 2.2px),
+    radial-gradient(circle at 19% 17%, var(--orb-blue) 1px, transparent 1.8px),
+    radial-gradient(circle at 52% 5%, var(--orb-violet) 1.5px, transparent 2.2px),
+    radial-gradient(circle at 84% 20%, var(--orb-pink) 2px, transparent 2.8px),
+    radial-gradient(circle at 94% 54%, var(--orb-violet) 1px, transparent 1.8px),
+    radial-gradient(circle at 80% 84%, var(--orb-pink) 1.5px, transparent 2.2px),
+    radial-gradient(circle at 44% 95%, var(--orb-blue) 1.5px, transparent 2.2px),
+    radial-gradient(circle at 14% 76%, var(--orb-cyan) 2px, transparent 2.8px); }
+.scoring-orb-small > .scoring-orb-sparks { display: none; }
+
+/* Waiting message under the ring, centred in the result panel. */
+.practice-review .score-panel.score-panel-scoring { align-content: center; gap: 8px; padding-block: 40px; }
+.score-panel-scoring .scoring-orb { justify-self: center; margin-bottom: 28px; }
+.score-panel.score-panel-scoring > p { margin: 0; color: var(--text); font-size: 1.2rem; font-weight: 700; }
+.score-panel.score-panel-scoring > small { font-size: 0.9rem; }
+.mock-scoring-bar .mock-scoring-wait { display: flex; align-items: center; gap: 14px; }
+
+@keyframes scoring-orb-turn { to { transform: rotate(360deg); } }
+@keyframes scoring-orb-breathe { 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes scoring-orb-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.04); } }
+@media (prefers-reduced-motion: no-preference) {
+  .scoring-orb-glow { animation: scoring-orb-breathe 3.2s ease-in-out infinite; }
+  .scoring-orb-sparks { animation: scoring-orb-twinkle 2.6s ease-in-out infinite; }
+  .scoring-orb-swirl { animation: scoring-orb-turn 3.6s linear infinite; }
+  .scoring-orb > .scoring-orb-swirl-mid { animation-duration: 5.5s; animation-direction: reverse; }
+  .scoring-orb > .scoring-orb-swirl-in { animation-duration: 2.4s; }
+}

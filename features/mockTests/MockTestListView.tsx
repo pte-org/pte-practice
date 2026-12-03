@@ -2,15 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AppIcon, ErrorBanner, LoadingState, Modal, ProgressRing, useToast } from "@/common/components";
+import { AppIcon, ErrorBanner, LoadingState, Modal, useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { createPracticeApiClient } from "@/features/practice/api";
+import { PRACTICE_ROUTES } from "@/features/practice/constants";
 import { mockTarget } from "@/features/practice/mode/mode-target";
 import { practiceMockTestUrl } from "@/features/practice/mode/practice-url";
 import { usePracticeStart } from "@/features/practice/mode/usePracticeStart";
 import { usePractice } from "@/features/practice/PracticeProvider";
+import { reviewHref } from "@/features/practice/review-return";
 import type { MockTest } from "./mock-test-contracts";
-import { formatEstimatedDuration, mockTestAction } from "./mock-test-row";
+import { MockTestEmblem } from "./MockTestEmblem";
+import { estimateTone, formatEstimatedDuration, mockTestAction, reviewableAttempt } from "./mock-test-row";
 
 type LoadState = { status: "loading" } | { status: "error" } | { status: "ready"; tests: MockTest[] };
 
@@ -66,16 +69,10 @@ export function MockTestListView() {
           {state.tests.map((test) => {
             const action = mockTestAction(test);
             const attempt = test.latestAttempt;
+            const reviewId = reviewableAttempt(test);
             return (
               <li className="card mock-test-row" key={test.publicId}>
-                <span className={`mock-test-icon${action === "CONTINUE" ? " mock-test-icon-ring" : ""}`}>
-                  {action === "CONTINUE" && attempt
-                    ? <ProgressRing label={`${attempt.answeredItemCount}/${attempt.totalItemCount}`} variant="progress"
-                        value={attempt.answeredItemCount} max={Math.max(1, attempt.totalItemCount)} size={44}>
-                        <AppIcon name="practice" size={18} />
-                      </ProgressRing>
-                    : <AppIcon name="practice" size={22} />}
-                </span>
+                <MockTestEmblem action={action} answered={attempt?.answeredItemCount ?? 0} total={attempt?.totalItemCount ?? 0} />
                 <span className="mock-test-copy">
                   <strong>{test.title}</strong>
                   <span className="mock-test-chips">
@@ -84,14 +81,20 @@ export function MockTestListView() {
                     {action === "CONTINUE" && attempt
                       ? <span className="chip">{attempt.answeredItemCount}/{attempt.totalItemCount}</span> : null}
                     {action === "RETAKE" && attempt?.estimatedOverall != null
-                      ? <span className="chip">{t("mockTests.estimatedScore")} {attempt.estimatedOverall}</span> : null}
+                      ? <span className={`chip score-badge-${estimateTone(attempt.estimatedOverall)}`}>{t("mockTests.estimatedScore")} {attempt.estimatedOverall}</span> : null}
                   </span>
                 </span>
                 <div className="skill-task-actions">
+                  {reviewId ? (
+                    <button className="button button-outline button-pill" type="button" disabled={!isPracticeUnlocked}
+                      onClick={() => router.push(reviewHref(reviewId, PRACTICE_ROUTES.practiceTests))}>
+                      {t("progress.review")}
+                    </button>
+                  ) : null}
                   {action === "CONTINUE" ? (
                     <>
                       <button
-                        className="button button-outline button-pill"
+                        className="button button-primary button-pill"
                         type="button"
                         disabled={!isPracticeUnlocked}
                         onClick={() => router.push(practiceMockTestUrl(test.publicId))}
@@ -110,7 +113,7 @@ export function MockTestListView() {
                     </>
                   ) : (
                     <button
-                      className="button button-outline button-pill"
+                      className={`button button-pill ${action === "RETAKE" ? "button-outline" : "button-primary"}`}
                       type="button"
                       disabled={!isPracticeUnlocked}
                       onClick={() => openForMock(mockTarget(test.publicId, test.title))}

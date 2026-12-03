@@ -7,6 +7,8 @@ import type { PracticeReviewItem } from "../contracts";
 import { parseBlankPrompt } from "../blank-prompt";
 import { describeSavedAnswer } from "../review-answer";
 import { ChoiceOptionList } from "../renderers/ChoiceOptionList";
+import { dictationWords, highlightedWords, orderedParagraphs } from "./answer-key";
+import { DictationComparison, HighlightedPassage, OrderedParagraphList } from "./AnswerKeyView";
 import { reviewBlankRows, type ReviewBlankRow } from "./review-blank";
 import { reviewChoiceView } from "./review-choice";
 
@@ -21,6 +23,32 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
   const choice = reviewChoiceView(item);
   const blanks = reviewBlankRows(item);
   const isBlankTask = item.taskCode.startsWith("FILL_IN_THE_BLANKS");
+  const segments = item.promptText && (blanks || isBlankTask) ? parseBlankPrompt(item.promptText) : null;
+  // A marked answer is read in its own sentence; the list of gaps is only for a prompt that does not show every gap.
+  const isFilledIn = blanks !== null && segments !== null
+    && blanks.every((row) => segments.some((segment) => segment.kind !== "text" && segment.index === row.gap));
+  if (isFilledIn) {
+    return (
+      <section className="review-block review-block-answer">
+        <h4>{t("review.answerPane")}</h4>
+        <p className="review-prompt review-prompt-filled">
+          {segments.map((segment, index) => segment.kind === "text" ? <span key={index}>{segment.text}</span>
+            : <FilledBlank key={index} row={blanks.find((row) => row.gap === segment.index)} />)}
+        </p>
+      </section>
+    );
+  }
+  const passage = highlightedWords(item);
+  if (passage) {
+    return (
+      <section className="review-block review-block-answer">
+        <h4>{t("review.answerPane")}</h4>
+        <HighlightedPassage words={passage} />
+      </section>
+    );
+  }
+  const paragraphs = orderedParagraphs(item);
+  const dictation = dictationWords(item);
   return (
     <>
       {item.promptText ? (
@@ -29,7 +57,7 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
           <p className="review-prompt">
             {/* A blanks prompt marks its gaps as {{0}}; the review numbers them instead of showing the markers.
                 Type-in answers have no per-gap verdicts, so the task type decides, not the rows. */}
-            {blanks || isBlankTask ? parseBlankPrompt(item.promptText).map((segment, index) => segment.kind === "text"
+            {segments ? segments.map((segment, index) => segment.kind === "text"
               ? <span key={index}>{segment.text}</span>
               : <span key={index} className="review-blank-slot">{segment.index + 1}</span>)
               : item.promptText}
@@ -41,9 +69,26 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
         {choice ? (
           <ChoiceOptionList options={choice.options} selected={choice.selected} multiple={choice.multiple} disabled
             verdicts={choice.verdicts} />
-        ) : blanks ? <BlankRowList rows={blanks} /> : <SavedAnswerView item={item} api={api} />}
+        ) : blanks ? <BlankRowList rows={blanks} />
+          : paragraphs ? <OrderedParagraphList paragraphs={paragraphs} />
+            : dictation ? <DictationComparison words={dictation} /> : <SavedAnswerView item={item} api={api} />}
       </section>
     </>
+  );
+};
+
+/** One gap inside its sentence: the right word, or the student's word struck out followed by the one that belonged there. */
+const FilledBlank = ({ row }: { row: ReviewBlankRow | undefined }): ReactElement | null => {
+  const { t } = useTranslation();
+  if (!row) return null;
+  if (row.state === "right") {
+    return <span className="review-fill review-fill-right" title={t("session.correct")}>{row.chosenWord || row.correctWord} ✓</span>;
+  }
+  return (
+    <span className="review-fill-pair">
+      <del className="review-fill review-fill-wrong">{row.chosenWord || "—"}</del>
+      {row.correctWord ? <ins className="review-fill review-fill-right" title={t("session.rightAnswer")}>{row.correctWord}</ins> : null}
+    </span>
   );
 };
 

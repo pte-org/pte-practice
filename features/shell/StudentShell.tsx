@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { AppIcon, LoadingState, ProductMark } from "@/common/components";
 import { signInHref } from "@/features/auth/return-path";
 import { SessionSkeleton } from "@/features/practice/session/SessionSkeleton";
@@ -57,7 +57,15 @@ export function StudentShell({ children }: { children: ReactNode }) {
     signOut();
   };
   const [deviceCheckKind, setDeviceCheckKind] = useState<DeviceCheckKind | null>(null);
-
+  // The rail starts open; a click on its bare space (not a link or a button) folds it to icons, and the next one opens
+  // it again. A click elsewhere on the page leaves it as it is.
+  const [railOpen, setRailOpen] = useState(true);
+  const toggleRailOnSpace = (event: ReactMouseEvent) => {
+    // A dialog opened from the rail (Settings) is a React child of it but sits elsewhere in the page: its clicks are not the rail's.
+    if (!event.currentTarget.contains(event.target as Node)) return;
+    if ((event.target as HTMLElement).closest("a, button, input, [role='button']")) return;
+    setRailOpen((open) => !open);
+  };
 
   // Global shortcut: ⌘K / Ctrl+K toggles the command palette
   useEffect(() => {
@@ -98,13 +106,14 @@ export function StudentShell({ children }: { children: ReactNode }) {
   return (
     <StudentAvatarProvider>
     <ChatLayout taskCode={null}>
-    <div className={`student-shell${studioRoute ? " studio-shell" : ""}`} data-background={workspaceBackground}
+    <div className={`student-shell${studioRoute ? " studio-shell" : ""}`} data-rail={railOpen ? "open" : "closed"} data-background={workspaceBackground}
       data-background-blur={appearance.blur} data-glass-opacity={appearance.opacity}>
       {workspaceBackground !== "default" ? <PracticeBackground value={appearance} /> : null}
-      <aside className="side-rail" aria-label="Student navigation">
+      <aside className="side-rail" aria-label="Student navigation"
+        onClick={studioRoute ? toggleRailOnSpace : undefined}>
         <div className="rail-brand">
           <div className="brand-mark" aria-hidden="true"><ProductMark /></div>
-          <div>
+          <div className="rail-brand-copy">
             <strong>{t("shell.pearson")}</strong>
             <span>{t("shell.pteOfficialAIPractice")}</span>
           </div>
@@ -121,26 +130,41 @@ export function StudentShell({ children }: { children: ReactNode }) {
                 aria-current={isActive ? "page" : undefined}
               >
                 <span className="nav-icon" aria-hidden="true"><NavIcon name={item.icon as NavIconName} /></span>
-                <span>{t(`nav.${item.icon === "practice" ? "practiceTests" : item.icon}` as TranslationKey)}</span>
+                <span className="nav-label">{t(`nav.${item.icon === "practice" ? "practiceTests" : item.icon}` as TranslationKey)}</span>
               </Link>
             );
           })}
         </nav>
+        {studioRoute ? (
+          <div className="rail-group">
+            <StudentSettings variant="rail" />
+          </div>
+        ) : null}
         <div className="rail-spacer" />
         {studioRoute ? <PipCompanion /> : null}
-        <div className="account-card">
-          <StudentAvatar className="account-avatar" />
-          <div className="account-copy">
-            <strong title={accountName}>{accountName}</strong>
-          </div>
-          <StudentSettings />
-          <button className="icon-button icon-button-danger" type="button" onClick={handleSignOut} aria-label={t("common.signOut")} title={t("common.signOut")}>
-            <AppIcon name="signOut" size={18} />
+        {studioRoute ? (
+          // The overview pages keep the account in the top bar; the rail only needs the way out.
+          <button className="nav-link rail-signout" type="button" onClick={handleSignOut} aria-label={t("common.signOut")} title={t("common.signOut")}>
+            <span className="nav-icon" aria-hidden="true"><AppIcon name="signOut" size={20} /></span>
+            <span className="nav-label">{t("common.signOut")}</span>
           </button>
-          {/* The e-mail gets the full width of the rail: next to the name there is no room to read one whole. */}
-          <span className="account-email" title={accountEmail ?? undefined}>{accountEmail ?? t("shell.account")}</span>
-        </div>
-        <p className="rail-footer">{t("shell.practiceWorkspace")}</p>
+        ) : (
+          <>
+            <div className="account-card">
+              <StudentAvatar className="account-avatar" />
+              <div className="account-copy">
+                <strong title={accountName}>{accountName}</strong>
+              </div>
+              <StudentSettings />
+              <button className="icon-button icon-button-danger" type="button" onClick={handleSignOut} aria-label={t("common.signOut")} title={t("common.signOut")}>
+                <AppIcon name="signOut" size={18} />
+              </button>
+              {/* The e-mail gets the full width of the rail: next to the name there is no room to read one whole. */}
+              <span className="account-email" title={accountEmail ?? undefined}>{accountEmail ?? t("shell.account")}</span>
+            </div>
+            <p className="rail-footer">{t("shell.practiceWorkspace")}</p>
+          </>
+        )}
       </aside>
 
       <div className="workspace">
@@ -161,6 +185,15 @@ export function StudentShell({ children }: { children: ReactNode }) {
             <span>{t("shell.search")}</span>
             <kbd>⌘ K</kbd>
           </button>
+          {studioRoute ? (
+            <div className="top-user">
+              <StudentAvatar className="top-user-avatar" />
+              <div className="top-user-copy">
+                <strong title={accountName}>{accountName}</strong>
+                <span title={accountEmail ?? undefined}>{accountEmail ?? t("shell.account")}</span>
+              </div>
+            </div>
+          ) : null}
           <div className="student-settings-mobile"><StudentSettings /></div>
         </header>
         <main className="main-content">

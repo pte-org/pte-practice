@@ -1,9 +1,10 @@
 "use client";
 
-import { AppIcon, LockBadge } from "@/common/components";
+import { AppIcon, DuoIcon, LockBadge } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { TranslationKey } from "@/common/i18n";
 import { iconForSection } from "@/features/practice/icon-mapping";
+import { toneForSection } from "@/features/practice/icon-tones";
 import { usePracticeStart } from "@/features/practice/mode/usePracticeStart";
 import { usePractice } from "@/features/practice/PracticeProvider";
 import { orderCatalogSections } from "@/features/practice/catalog-order";
@@ -22,9 +23,9 @@ export function StudyPackView() {
         {rows.map((row) => {
           const name = t(`skills.${row.code.toLowerCase()}` as TranslationKey);
           return (
-            <li className="study-skill-row" key={row.code}>
+            <li className="study-skill-row" key={row.code} data-icon-tone={toneForSection(row.code)}>
               <span className="study-skill-icon" aria-hidden="true">
-                <AppIcon name={iconForSection(row.code)} size={22} />
+                <DuoIcon name={iconForSection(row.code)} tone={toneForSection(row.code)} size={28} />
               </span>
               <span className="study-skill-copy">
                 <strong>{name}</strong>

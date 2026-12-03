@@ -2,6 +2,7 @@
 
 import { type ReactElement, type ReactNode, useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { fadeOutOnRemove } from "./fade-out-on-remove";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl";
 
@@ -72,6 +73,7 @@ export function Modal({
 
   return createPortal(
     <div
+      ref={fadeOutOnRemove}
       className="modal-backdrop"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && closeOnBackdropClick && !isDismissDisabled) onClose();

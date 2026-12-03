@@ -132,6 +132,14 @@ export function examDateBounds(today = new Date()): { min: string; max: string; 
   return { min, max, todayStr: min };
 }
 
+/** Whole days from today to the exam: 0 on the day, negative once it has passed; null without a date. */
+export function daysUntilExam(isoDate: string | null, today = new Date()): number | null {
+  if (!isoDate) return null;
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((Date.UTC(year, month - 1, day) - todayUtc) / 86_400_000);
+}
+
 /** True when an ISO date (YYYY-MM-DD) is inside the range the server accepts: today up to two years ahead. */
 export function isExamDateInBounds(iso: string, bounds: { min: string; max: string }): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso >= bounds.min && iso <= bounds.max;

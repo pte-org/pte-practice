@@ -17,7 +17,7 @@ export const THEME_TRANSITION_CONFIG = {
   fadeDelayMs: 100,
   removeDelayMs: 300,
   rippleColors: {
-    dark: "#1e1e1e",
+    dark: "#000000",
     light: "#F7F7F7",
   },
 } as const;
