@@ -1,0 +1,14 @@
+/* Mock test icon: a white exam paper in both themes, so its skill colours are the light-theme ones of duo-icon.css. */
+.mock-emblem { display: block; flex: 0 0 auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mock-emblem-paper { fill: #ffffff; stroke: #8fa9d8; stroke-width: 1.5; }
+.mock-emblem-fold { fill: #b4c7ea; }
+.mock-emblem-line { stroke-width: 3.2; }
+.mock-emblem-speaking { stroke: #2f6bff; }
+.mock-emblem-writing { stroke: #0fa968; }
+.mock-emblem-reading { stroke: #8246f5; }
+.mock-emblem-listening { stroke: #f2710c; }
+.mock-emblem-badge { fill: #2f6bff; stroke: var(--surface); stroke-width: 2.5; }
+.mock-emblem-badge-done { fill: #12935d; }
+.mock-emblem-mark { stroke: #ffffff; stroke-width: 2.2; }
+.mock-emblem-track { stroke: var(--line); stroke-width: 4; }
+.mock-emblem-bar { stroke: var(--accent); stroke-width: 4; }
