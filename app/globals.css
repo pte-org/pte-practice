@@ -2285,6 +2285,8 @@ html[data-theme="light"] { --amber-soft: #fff6e5; --exam-primary: #4169e8; --exa
 .session-header-meta strong { color: var(--text); font-size: 0.95rem; font-weight: 500; }
 /* "Nộp bài" sits right after "Tạm dừng phiên", closer than the bar's 24px gap. */
 .session-finish-btn { min-height: 38px; margin-left: -12px; padding: 6px 20px; font-size: 0.88rem; }
+/* Ending the whole session is outlined: the filled button is the one that moves to the next question. */
+.session-header .button.button-outline.session-finish-btn:not(:disabled) { border-color: color-mix(in srgb, var(--action) 45%, transparent); color: var(--action); }
 .session-pause-btn {
   min-height: 38px;
   padding: 6px 20px;
@@ -2453,14 +2455,6 @@ html[data-theme="dark"] .prompt-audio-panel {
   border-top: 1px solid var(--line);
   background: var(--surface);
 }
-.session-footer-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 .session-footer-nav {
   display: flex;
   align-items: center;
@@ -2475,29 +2469,20 @@ html[data-theme="dark"] .prompt-audio-panel {
     gap: 10px;
     padding: 10px 16px;
   }
-  .session-footer-center {
-    position: static;
-    transform: none;
-    order: 2;
-  }
-  .session-footer-nav {
-    order: 3;
-    margin-left: auto;
-  }
 }
 .session-btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 24px;
   border: 1.5px solid var(--line-strong);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2821,6 +2806,8 @@ html[data-theme="dark"] .media-player {
   .session-header-meta { padding-right: 0; border-right: 0; justify-items: start; }
   .exam-body { padding: 20px 16px 32px; }
   .session-footer { padding: 10px 16px; }
+  .session-footer .session-btn-primary { padding-inline: 20px; }
+  .session-header .session-finish-btn { margin-left: 0; }
   .editor-toolbar button { padding: 8px 10px; }
 }
 

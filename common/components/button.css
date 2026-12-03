@@ -41,7 +41,9 @@ html[data-theme="light"] {
   --button-disabled-border: #e8e8e8;
   --button-disabled-ink: #71717a;
 }
-:root { --primary-action-gradient: linear-gradient(to right, var(--action-gradient-start), var(--action-gradient-mid), var(--action-gradient-end)); --primary-action-shadow: 0 2px 8px rgba(13, 111, 190, 0.22); --primary-action-hover-shadow: 0 4px 12px rgba(13, 111, 190, 0.28); }
+/* The action tokens above stay equal to pte-web's; only the filled buttons differ: a flat blue per theme that keeps white text readable. */
+:root { --primary-action-ink: #ffffff; --primary-action-gradient: linear-gradient(#0b70c0, #0b70c0); --primary-action-shadow: 0 2px 8px rgba(13, 111, 190, 0.22); --primary-action-hover-shadow: 0 4px 12px rgba(13, 111, 190, 0.28); }
+html[data-theme="dark"] { --primary-action-gradient: linear-gradient(#3d63e0, #3d63e0); }
 .pte-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, filter 150ms ease, opacity 150ms ease; }
 .pte-button[data-size="sm"] { min-height: 32px; padding-inline: 12px; font-size: 0.75rem; }
 .pte-button[data-size="lg"] { min-height: 44px; padding-inline: 24px; font-size: 1rem; }
@@ -64,7 +66,7 @@ html[data-theme="light"] {
 .student-shell .quick-study-button,
 .practice-studio .session-btn-primary:not(:disabled),
 .practice-studio .task-recording-actions .button.button-outline:not(.button-outline-danger):not(:disabled) {
-  background: var(--primary-action-gradient); color: var(--action-foreground); border-color: transparent; box-shadow: var(--primary-action-shadow);
+  background: var(--primary-action-gradient); color: var(--primary-action-ink); border-color: transparent; box-shadow: var(--primary-action-shadow);
 }
 .pte-button[data-variant="primary"][data-appearance="fill"]:hover:not(:disabled),
 .button.button-primary:hover:not(:disabled), .button:not([class*="button-"]):hover:not(:disabled),
@@ -72,7 +74,7 @@ html[data-theme="light"] {
 .student-shell .quick-study-button:hover,
 .practice-studio .session-btn-primary:hover:not(:disabled),
 .practice-studio .task-recording-actions .button.button-outline:not(.button-outline-danger):hover:not(:disabled) {
-  background: var(--primary-action-gradient); border-color: transparent; filter: brightness(1.05); box-shadow: var(--primary-action-hover-shadow); color: var(--action-foreground);
+  background: var(--primary-action-gradient); border-color: transparent; filter: brightness(1.05); box-shadow: var(--primary-action-hover-shadow); color: var(--primary-action-ink);
 }
 .pte-button[data-variant="primary"][data-appearance="fill"]:active:not(:disabled), .button.button-primary:active:not(:disabled) { filter: brightness(0.95); }
 .button.button-outline:not(:disabled), .session-header .session-pause-btn:not(:disabled), .session-footer .session-btn-outline:not(:disabled) { border-color: var(--button-border); background: var(--button-surface); color: var(--button-ink); }

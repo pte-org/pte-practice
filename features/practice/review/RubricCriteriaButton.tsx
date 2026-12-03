@@ -30,7 +30,7 @@ export const RubricCriteriaButton = ({ api, taskType }: RubricCriteriaButtonProp
 
   return (
     <>
-      <Button type="button" variant="primary" size="sm" onClick={openCriteria}>{t("review.criteria")}</Button>
+      <Button type="button" variant="primary" appearance="outline" size="sm" onClick={openCriteria}>{t("review.criteria")}</Button>
       <Modal open={open} onClose={() => setOpen(false)} size="xl"
         title={`${t("review.criteriaTitle")} · ${taskType.replaceAll("_", " ")}`}>
         {state.status === "ready" ? <CriteriaBody rubric={state.rubric} vi={locale === "vi"} selectedKey={selectedKey}
