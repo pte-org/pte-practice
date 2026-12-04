@@ -8,7 +8,7 @@ const entry = (id: string, overrides: Partial<PracticeProgressEntry> = {}): Prac
   sessionPublicId: id, productCode: "PTE_CORE", title: "Read Aloud", status: "COMPLETED_PENDING_SCORE",
   sessionStatus: "COMPLETED", startedAt: null, lastActivityAt: null, completedAt: null, answeredItemCount: 6,
   draftItemCount: 0, skippedItemCount: 0, totalItemCount: 6, lowConfidenceCount: 0, mediumConfidenceCount: 0,
-  highConfidenceCount: 0, unscoredAiCount: 0, scoringCount: 0, scoringFailedCount: 0,
+  highConfidenceCount: 0, unscoredAiCount: 0, scoringCount: 0, scoringFailedCount: 0, retryableFailedCount: 0, estimatedOverall: null,
   score: null, kind: "TASK", skillCode: "SPEAKING", taskCode: "READ_ALOUD", ...overrides,
 });
 
@@ -21,7 +21,8 @@ describe("the sessions waiting to be scored", () => {
   });
 
   it("lists unscored and failed sessions first on the page, each with a Score button to its review", () => {
-    const html = render([entry("a"), entry("b", { unscoredAiCount: 1 }), entry("c", { scoringFailedCount: 1 })]);
+    const html = render([entry("a"), entry("b", { unscoredAiCount: 1 }), entry("c", { scoringFailedCount: 1, retryableFailedCount: 1 }),
+      entry("d", { scoringFailedCount: 1 }), entry("e", { unscoredAiCount: 1, status: "IN_PROGRESS", sessionStatus: "IN_PROGRESS" })]);
     expect(html).toContain('data-testid="awaiting-score"');
     expect(html).toContain("sessionId=b");
     expect(html).toContain("sessionId=c");

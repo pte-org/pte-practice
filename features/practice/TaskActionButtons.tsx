@@ -15,12 +15,12 @@ export interface CompletedTaskSession {
   totalItemCount?: number;
   score?: number | null;
   unscoredAiCount?: number;
-  scoringFailedCount?: number;
+  retryableFailedCount?: number;
 }
 
-/** Answers of the session the student still has to send to the AI scorer: never scored, or failed. */
+/** Answers of the session the student still has to send to the AI scorer: never scored, or failed and still retryable. */
 export const awaitingScoreCount = (session: CompletedTaskSession | null | undefined): number =>
-  (session?.unscoredAiCount ?? 0) + (session?.scoringFailedCount ?? 0);
+  (session?.unscoredAiCount ?? 0) + (session?.retryableFailedCount ?? 0);
 
 export interface TaskActionButtonsProps {
   task: PracticeCatalogTask;

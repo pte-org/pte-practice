@@ -19,9 +19,9 @@ export const entryStatusLabel = (entry: PracticeProgressEntry): TranslationKey =
   return isEntryInProgress(entry) ? "progress.inProgress" : "progress.completed";
 };
 
-/** A session the student still has to act on for AI scoring: unscored or failed answers. */
+/** A closed session with answers the student can still send to the AI: never scored, or failed and still retryable. */
 export const isAwaitingScore = (entry: PracticeProgressEntry): boolean =>
-  entry.unscoredAiCount > 0 || entry.scoringFailedCount > 0;
+  !isEntryInProgress(entry) && (entry.unscoredAiCount > 0 || entry.retryableFailedCount > 0);
 
 export const matchesHistoryFilter = (entry: PracticeProgressEntry, filter: HistoryFilter): boolean => {
   switch (filter) {
