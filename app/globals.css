@@ -3085,6 +3085,9 @@ html { scrollbar-gutter: stable; }
 .answer-feedback-reasons li { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: baseline; }
 .answer-feedback-reasons strong { color: var(--text); font-size: 0.88rem; }
 .answer-feedback-band { justify-self: start; color: var(--accent); font-size: 0.82rem; font-weight: 700; }
+.answer-feedback-focus { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--muted-strong); font-size: 0.88rem; }
+.answer-feedback-focus svg { flex: none; color: var(--accent); }
+.answer-feedback-focus strong { color: var(--text); }
 .answer-feedback-reasons p { grid-column: 1 / -1; margin: 0; color: var(--muted-strong); font-size: 0.9rem; line-height: 1.5; }
 .answer-feedback-tips li { position: relative; padding-left: 16px; color: var(--muted-strong); font-size: 0.9rem; line-height: 1.5; }
 .answer-feedback-tips li::before { content: "•"; position: absolute; left: 2px; color: var(--accent); }

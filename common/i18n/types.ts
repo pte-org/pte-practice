@@ -151,6 +151,7 @@ export interface LocaleDict {
     scoringSwitchedOff: string;
     mockScoredLater: string;
     traitReasons: string;
+    focusTrait: string;
     tips: string;
     wordMarks: string;
     omittedWords: string;

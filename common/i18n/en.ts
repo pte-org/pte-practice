@@ -151,6 +151,7 @@ export const en: LocaleDict = {
     scoringSwitchedOff: "AI scoring is switched off by the platform admin for now. Your answer is saved; score it later.",
     mockScoredLater: "This answer is scored when you press Score after submitting the whole test.",
     traitReasons: "Why you got this score",
+    focusTrait: "Trait to improve first:",
     tips: "How to improve",
     wordMarks: "Word check",
     omittedWords: "Left out",

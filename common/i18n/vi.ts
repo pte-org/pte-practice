@@ -151,6 +151,7 @@ export const vi: LocaleDict = {
     scoringSwitchedOff: "Quản trị viên nền tảng đang tạm tắt chấm điểm bằng AI. Bài làm đã được lưu, hãy chấm lại sau.",
     mockScoredLater: "Câu này sẽ được chấm khi bạn bấm Chấm điểm sau khi nộp cả bài.",
     traitReasons: "Vì sao bạn được điểm này",
+    focusTrait: "Tiêu chí cần cải thiện nhất:",
     tips: "Gợi ý cải thiện",
     wordMarks: "Đối chiếu từ",
     omittedWords: "Bỏ sót",
