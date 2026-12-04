@@ -331,6 +331,7 @@ export interface LocaleDict {
     statusSkipped: string;
     statusPending: string;
     answeredOfTotal: string;
+    averageHint: string;
     answers: string;
     viewAll: string;
     continue: string;
@@ -544,6 +545,11 @@ export interface LocaleDict {
     awaitingTitle: string;
     awaitingHint: string;
     scoreAction: string;
+    estimateHint: string;
+    estimateSkillHint: string;
+    sessionScoreHint: string;
+    metricAverageHint: string;
+    questionScoreHint: string;
     historyShowMore: string;
     historyUnscored: string;
     historyScoring: string;

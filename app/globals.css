@@ -1687,7 +1687,7 @@ html[data-theme="light"] { --amber-soft: #fff6e5; --exam-primary: #4169e8; --exa
 .button-ghost:hover:not(:disabled) { background: var(--surface-soft); }
 .button { min-height: 44px; }
 .hint-strip { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--text); font-size: 0.85rem; }
-.score-badge { display: inline-flex; min-width: 52px; justify-content: center; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.score-badge { display: inline-flex; min-width: 52px; white-space: nowrap; justify-content: center; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
 .score-badge-none { background: var(--surface-raised); color: var(--muted); }
 .score-badge-low { background: var(--red-soft); color: var(--red); }
 .score-badge-mid { background: var(--amber-soft); color: var(--amber); }
@@ -1835,6 +1835,8 @@ html[data-theme="light"] { --amber-soft: #fff6e5; --exam-primary: #4169e8; --exa
 .skill-group-copy, .skill-task-copy { display: grid; min-width: 0; flex: 1; gap: 2px; }
 .skill-group-copy strong { font-size: 1.05rem; font-weight: 600; }
 .skill-group-copy span, .skill-task-copy span { color: var(--muted); font-size: 0.78rem; }
+/* The counts wrap instead of being cut off. */
+.skill-task-copy span { white-space: normal; }
 .skill-task-row { display: flex; width: 100%; align-items: center; gap: 14px; padding: 14px 20px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; text-align: left; }
 .skill-task-copy strong { font-size: 0.95rem; font-weight: 600; }
 /* Practice Session Choice Modal (Direct-action cards) */
@@ -2824,13 +2826,13 @@ html[data-theme="dark"] .media-player {
 .metric-card { display: grid; gap: 6px; padding: 18px; }
 .metric-card span { color: var(--muted); font-size: 0.8rem; }
 .metric-card strong { font-size: 1.5rem; font-weight: 600; }
+.metric-card .metric-hint { justify-self: start; }
 .tabs-list { display: flex; gap: 4px; overflow-x: auto; padding: 0 12px; border-bottom: 1px solid var(--line); }
 .tabs-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 14px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .tabs-trigger-selected { border-bottom-color: var(--accent); color: var(--text); }
 .tabs-badge { padding: 2px 6px; border-radius: 999px; background: var(--surface-raised); font-size: 0.72rem; }
 .skill-task-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .skill-task-actions .task-new-set-button { min-height: 36px; padding: 8px 12px; gap: 6px; border-width: 1px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
-.active-session-indicator { color: var(--accent); font-weight: 500; }
 .history-list { display: grid; margin: 0; padding: 0; list-style: none; }
 .history-section .collapsible-toggle { flex: 0 1 auto; }
 .history-section .collapsible-toggle span { flex: 0 1 auto; }
