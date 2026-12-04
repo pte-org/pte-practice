@@ -18,6 +18,7 @@ export { ErrorIllustration } from "./ErrorIllustration";
 export { ErrorPage, errorPageKindOf } from "./ErrorPage";
 export type { ErrorPageKind } from "./ErrorPage";
 export { LoadingState } from "./LoadingState";
+export { TranslatedLoadingState } from "./TranslatedLoadingState";
 export { Skeleton } from "./Skeleton";
 export { LockBadge } from "./LockBadge";
 export { PasswordField } from "./PasswordField";

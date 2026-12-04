@@ -46,6 +46,7 @@ export interface LocaleDict {
     requestFailed: string;
   };
   ui: {
+    reviewPageLoading: string;
     accessChecking: string;
     accessUnlocked: string;
     accessLocked: string;
@@ -620,6 +621,7 @@ export interface LocaleDict {
     progress: string;
   };
   shell: {
+    studentNavLabel: string;
     pearson: string;
     pteOfficialAIPractice: string;
     quickStudy: string;
@@ -630,6 +632,7 @@ export interface LocaleDict {
     account: string;
   };
   home: {
+    carouselNavLabel: string;
     examDate: string;
     notScheduled: string;
     recommendedForYou: string;
@@ -696,6 +699,7 @@ export interface LocaleDict {
     schedule: string;
   };
   commandPalette: {
+    clearQuery: string;
     placeholder: string;
     navigation: string;
     skills: string;
@@ -820,5 +824,23 @@ export interface LocaleDict {
     criteriaSkills: string;
     criteriaTasks: string;
     criteriaEmpty: string;
+  };
+  recorder: {
+    start: string;
+    stop: string;
+    retry: string;
+    recording: string;
+    uploading: string;
+    recorded: string;
+    recordAgain: string;
+    waveform: string;
+    retrySave: string;
+    saveFailed: string;
+    noRecording: string;
+    microphoneDenied: string;
+    microphoneMissing: string;
+    microphoneBusy: string;
+    microphoneUnsupported: string;
+    uploadFailed: string;
   };
 }

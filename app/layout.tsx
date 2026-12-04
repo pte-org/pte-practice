@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "PTE Practice",
     template: "%s · PTE Practice",
   },
-  description: "Student practice workspace for PTE preparation.",
+  description: "Không gian luyện tập PTE dành cho học viên.",
   icons: {
     icon: [
       { url: "/icon.png", sizes: "512x512", type: "image/png" },

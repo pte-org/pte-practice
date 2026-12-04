@@ -46,6 +46,7 @@ export const vi: LocaleDict = {
     requestFailed: "Yêu cầu không thể hoàn tất.",
   },
   ui: {
+    reviewPageLoading: "Đang tải trang xem lại bài...",
     accessChecking: "Đang kiểm tra quyền truy cập",
     accessUnlocked: "Đã mở khóa luyện tập",
     accessLocked: "Luyện tập đã khóa",
@@ -620,6 +621,7 @@ export const vi: LocaleDict = {
     progress: "Tiến trình",
   },
   shell: {
+    studentNavLabel: "Điều hướng học viên",
     pearson: "Pearson",
     pteOfficialAIPractice: "Luyện thi PTE bằng AI",
     quickStudy: "Học nhanh",
@@ -630,6 +632,7 @@ export const vi: LocaleDict = {
     account: "Tài khoản",
   },
   home: {
+    carouselNavLabel: "Điều hướng băng chuyền",
     examDate: "Ngày thi:",
     notScheduled: "Chưa có lịch",
     recommendedForYou: "Đề xuất cho bạn",
@@ -696,6 +699,7 @@ export const vi: LocaleDict = {
     schedule: "Đặt ngày thi",
   },
   commandPalette: {
+    clearQuery: "Xóa nội dung tìm kiếm",
     placeholder: "Nhập lệnh hoặc tìm kiếm",
     navigation: "Điều hướng",
     skills: "Kỹ năng",
@@ -820,5 +824,23 @@ export const vi: LocaleDict = {
     criteriaSkills: "Kỹ năng",
     criteriaTasks: "Dạng bài",
     criteriaEmpty: "Chưa có dạng bài nói hoặc viết nào để xem tiêu chí.",
+  },
+  recorder: {
+    start: "Bắt đầu ghi âm",
+    stop: "Dừng ghi âm",
+    retry: "Thử lại",
+    recording: "Đang ghi âm",
+    uploading: "Đang tải bản ghi lên",
+    recorded: "Bản ghi đã sẵn sàng",
+    recordAgain: "Ghi lại",
+    waveform: "Dạng sóng bản ghi",
+    retrySave: "Lưu lại",
+    saveFailed: "Bản ghi chưa được lưu",
+    noRecording: "Chưa có bản ghi",
+    microphoneDenied: "Cần cấp quyền micro để ghi âm câu trả lời này.",
+    microphoneMissing: "Không tìm thấy micro trên thiết bị này.",
+    microphoneBusy: "Micro đang bận hoặc không dùng được lúc này.",
+    microphoneUnsupported: "Trình duyệt này không ghi âm được ở định dạng yêu cầu.",
+    uploadFailed: "Không tải được bản ghi lên. Câu trả lời của bạn chưa được nộp.",
   },
 };

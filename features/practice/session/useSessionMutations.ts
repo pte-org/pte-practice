@@ -87,7 +87,7 @@ export function useSessionMutations(options: UseSessionMutationsOptions) {
         if (reason instanceof PracticeApiError && reason.code?.startsWith("MEDIA_UPLOAD")) {
           retryMutation.current = null;
           setHasRetryAction(false);
-          dispatch({ type: "noticed", message: reason.message });
+          dispatch({ type: "noticed", message: errorMessage(reason) });
           return;
         }
         retryMutation.current = retry;

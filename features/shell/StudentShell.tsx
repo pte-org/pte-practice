@@ -111,7 +111,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
     <div className={`student-shell${studioRoute ? " studio-shell" : ""}`} data-rail={railOpen ? "open" : "closed"} data-background={workspaceBackground}
       data-background-blur={appearance.blur} data-glass-opacity={appearance.opacity}>
       {workspaceBackground !== "default" ? <PracticeBackground value={appearance} /> : null}
-      <aside className="side-rail" aria-label="Student navigation"
+      <aside className="side-rail" aria-label={t("shell.studentNavLabel")}
         onClick={studioRoute ? toggleRailOnSpace : undefined}>
         <div className="rail-brand">
           <div className="brand-mark" aria-hidden="true"><ProductMark /></div>

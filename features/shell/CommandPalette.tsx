@@ -400,7 +400,7 @@ export function CommandPalette({
                 setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
-              aria-label="Clear query"
+              aria-label={t("commandPalette.clearQuery")}
             >
               <AppIcon name="close" size={16} />
             </button>

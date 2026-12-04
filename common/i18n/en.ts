@@ -46,6 +46,7 @@ export const en: LocaleDict = {
     requestFailed: "The request could not be completed.",
   },
   ui: {
+    reviewPageLoading: "Loading your practice review...",
     accessChecking: "Checking practice access",
     accessUnlocked: "Practice unlocked",
     accessLocked: "Practice locked",
@@ -620,6 +621,7 @@ export const en: LocaleDict = {
     progress: "Progress",
   },
   shell: {
+    studentNavLabel: "Student navigation",
     pearson: "Pearson",
     pteOfficialAIPractice: "PTE Official AI Practice",
     quickStudy: "Quick study",
@@ -630,6 +632,7 @@ export const en: LocaleDict = {
     account: "Account",
   },
   home: {
+    carouselNavLabel: "Carousel navigation",
     examDate: "Exam date:",
     notScheduled: "Not scheduled",
     recommendedForYou: "Recommended for you",
@@ -696,6 +699,7 @@ export const en: LocaleDict = {
     schedule: "Set exam date",
   },
   commandPalette: {
+    clearQuery: "Clear query",
     placeholder: "Type a command or search",
     navigation: "Navigation",
     skills: "Skills",
@@ -820,5 +824,23 @@ export const en: LocaleDict = {
     criteriaSkills: "Skills",
     criteriaTasks: "Task types",
     criteriaEmpty: "There is no speaking or writing task type to show traits for yet.",
+  },
+  recorder: {
+    start: "Start recording",
+    stop: "Stop recording",
+    retry: "Try again",
+    recording: "Recording",
+    uploading: "Uploading recording",
+    recorded: "Recording ready",
+    recordAgain: "Record again",
+    waveform: "Recording waveform",
+    retrySave: "Save again",
+    saveFailed: "Recording not saved yet",
+    noRecording: "No recording yet",
+    microphoneDenied: "Microphone permission is required to record this response.",
+    microphoneMissing: "No microphone was found on this device.",
+    microphoneBusy: "The microphone is busy or unavailable right now.",
+    microphoneUnsupported: "This browser cannot record audio in the required format.",
+    uploadFailed: "The recording could not be uploaded. Your answer was not submitted.",
   },
 };
