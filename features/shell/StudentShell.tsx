@@ -13,6 +13,7 @@ import { PracticeWorkspaceBoundary } from "@/features/workspace/PracticeWorkspac
 import { usePracticeAccessToast } from "@/features/practice/useAccessToast";
 import { readReadingSize, type DeviceCheckKind } from "@/features/deviceCheck/device-check";
 import { DeviceCheckDialog } from "@/features/deviceCheck/DeviceCheckDialog";
+import { ScoringGuideDialog } from "@/features/scoringGuide/ScoringGuideDialog";
 import { useDeviceChecks } from "@/features/deviceCheck/useDeviceChecks";
 import { usePracticeStart } from "@/features/practice/mode/usePracticeStart";
 import { ActiveNavProvider } from "./ActiveNav";
@@ -57,6 +58,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
     signOut();
   };
   const [deviceCheckKind, setDeviceCheckKind] = useState<DeviceCheckKind | null>(null);
+  const [scoringGuideOpen, setScoringGuideOpen] = useState(false);
   // The rail starts open; a click on its bare space (not a link or a button) folds it to icons, and the next one opens
   // it again. A click elsewhere on the page leaves it as it is.
   const [railOpen, setRailOpen] = useState(true);
@@ -210,6 +212,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
           onClose={() => setSearchOpen(false)}
           onStartTask={openFor}
           onOpenDeviceCheck={(kind) => setDeviceCheckKind(kind)}
+          onOpenScoringGuide={() => setScoringGuideOpen(true)}
         />
       ) : null}
       <DeviceCheckDialog
@@ -218,6 +221,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
         onPassed={markPassed}
         onFailed={markFailed}
       />
+      <ScoringGuideDialog open={scoringGuideOpen} onClose={() => setScoringGuideOpen(false)} />
       {practiceModeDialog}
     </div>
     </ChatLayout>

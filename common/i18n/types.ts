@@ -486,6 +486,7 @@ export interface LocaleDict {
     criteriaError: string;
     criteriaLoading: string;
     criteriaSource: string;
+    criteriaGuideLink: string;
     answerPanelTitle: string;
     resultPanelTitle: string;
     resultPanelObjective: string;
@@ -708,6 +709,7 @@ export interface LocaleDict {
     checkSpeaker: string;
     checkKeyboard: string;
     checkReading: string;
+    scoringGuide: string;
     noResults: string;
     hintNavigate: string;
     hintSelect: string;
@@ -784,5 +786,39 @@ export interface LocaleDict {
     retry: string;
     home: string;
     signIn: string;
+  };
+  scoringGuide: {
+    title: string;
+    tabItem: string;
+    tabMock: string;
+    tabCriteria: string;
+    disclaimer: string;
+    objectiveTitle: string;
+    objectiveBody: string;
+    objectivePoint1: string;
+    objectivePoint2: string;
+    aiTitle: string;
+    aiBody: string;
+    aiPoint1: string;
+    aiPoint2: string;
+    aiPoint3: string;
+    resultTitle: string;
+    resultBody: string;
+    resultPoint1: string;
+    resultPoint2: string;
+    mockTitle: string;
+    mockBody: string;
+    mockPoint1: string;
+    mockPoint2: string;
+    mockPoint3: string;
+    requestTitle: string;
+    requestPoint1: string;
+    requestPoint2: string;
+    requestPoint3: string;
+    requestPoint4: string;
+    criteriaBody: string;
+    criteriaSkills: string;
+    criteriaTasks: string;
+    criteriaEmpty: string;
   };
 }
