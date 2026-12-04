@@ -7,8 +7,6 @@ export const THEME_INIT_SCRIPT = `
       var theme = "${DEFAULT_THEME}";
       if (saved === "${THEMES.LIGHT}" || saved === "${THEMES.DARK}") {
         theme = saved;
-      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-        theme = "${THEMES.LIGHT}";
       }
       document.documentElement.setAttribute("${THEME_ATTRIBUTE}", theme);
     } catch (e) {}
