@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactElement } from "react";
-import { AppIcon, DuoIcon, ErrorBanner, Skeleton, TabPanel, Tabs } from "@/common/components";
+import { AppIcon, DuoIcon, ErrorBanner, Skeleton, TabPanel, Tabs, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { orderCatalogSections } from "@/features/practice/catalog-order";
 import { iconForSection } from "@/features/practice/icon-mapping";
@@ -33,7 +33,7 @@ export const ProgressView = (): ReactElement => {
     { label: t("progress.metricSessions"), value: String(metrics.sessions), icon: "responses" as const },
     { label: t("progress.metricCompleted"), value: String(metrics.completed), icon: "check" as const },
     { label: t("progress.metricAnswered"), value: String(metrics.answered), icon: "writing" as const },
-    { label: t("progress.metricAverage"), value: formatScore(metrics.averageScore), icon: "progress" as const },
+    { label: t("progress.metricAverage"), value: formatScore(metrics.averageScore), icon: "progress" as const, hint: t("progress.metricAverageHint") },
   ];
   const current = sections.find((section) => section.code === skill) ?? sections[0];
 
@@ -48,7 +48,9 @@ export const ProgressView = (): ReactElement => {
           <div className="card metric-card" key={cell.label}>
             <AppIcon name={cell.icon} size={20} />
             <span>{cell.label}</span>
-            {loadState === "loading" ? <Skeleton variant="title" /> : <strong>{cell.value}</strong>}
+            {loadState === "loading" ? <Skeleton variant="title" />
+              : cell.hint ? <Tooltip as="strong" className="metric-hint" text={cell.hint}>{cell.value}</Tooltip>
+                : <strong>{cell.value}</strong>}
           </div>
         ))}
       </div>

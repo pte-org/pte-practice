@@ -1,3 +1,4 @@
+import type { TranslationKey } from "@/common/i18n";
 import { API_ERROR_TEXT, API_PATHS, DEFAULT_API_BASE_URL, INVALID_LOGIN_ERROR_CODE, NETWORK_ERROR_CODE } from "./constants";
 import type {
   PracticeCatalog,
@@ -27,6 +28,17 @@ import { scoringRequests, withFeedbackLanguage } from "./scoring-api";
 import type { Locale } from "@/common/i18n/types";
 import type { ChangePasswordBody } from "../auth/change-password-body";
 
+/** An error worded by this client rather than the server; `message` keeps the English wording for logs. */
+export function clientApiError(key: TranslationKey, message: string, status: number, code: string | null): PracticeApiError {
+  return new PracticeApiError(message, status, code, undefined, key);
+}
+
+/** The text to show for a failure: this client's own wording in the student's language, the server's as it came. */
+export function errorText(error: unknown, t: (key: TranslationKey) => string): string | null {
+  if (error instanceof PracticeApiError && error.messageKey) return t(error.messageKey);
+  return error instanceof Error && error.message ? error.message : null;
+}
+
 export class PracticeApiError extends Error {
   constructor(
     message: string,
@@ -34,6 +46,8 @@ export class PracticeApiError extends Error {
     public readonly code: string | null = null,
     /** Structured detail of the error body, e.g. the reset time of an exhausted chat quota. */
     public readonly data?: unknown,
+    /** Set when this client worded the error itself: the UI shows the translation in the student's language. */
+    public readonly messageKey: TranslationKey | null = null,
   ) {
     super(message);
     this.name = "PracticeApiError";
@@ -83,7 +97,7 @@ export function createPracticeApiClient() {
     getCatalog: async (): Promise<PracticeCatalog> => {
       const response = await request<unknown>(API_PATHS.catalog);
       const catalog = normalizeCatalogResponse(response);
-      if (!catalog) throw new PracticeApiError(API_ERROR_TEXT.invalidCatalog, 502, "INVALID_CATALOG");
+      if (!catalog) throw clientApiError("apiError.invalidCatalog", API_ERROR_TEXT.invalidCatalog, 502, "INVALID_CATALOG");
       return catalog;
     },
     listMockTests: async (): Promise<MockTest[]> => normalizeMockTests(await request<unknown>(API_PATHS.mockTests)),
@@ -121,7 +135,7 @@ export function createPracticeApiClient() {
     getRecordingPlayback: async (publicId: string, itemPublicId: string): Promise<PracticeRecordingPlayback> => {
       const response = await request<unknown>(`${API_PATHS.practiceSessions}/${publicId}/items/${itemPublicId}/recording`);
       const playback = normalizeRecordingPlayback(response);
-      if (!playback) throw new PracticeApiError(API_ERROR_TEXT.invalidSession, 502, "INVALID_PLAYBACK");
+      if (!playback) throw clientApiError("apiError.invalidSession", API_ERROR_TEXT.invalidSession, 502, "INVALID_PLAYBACK");
       return playback;
     },
     skip: async (publicId: string, itemPublicId: string, clientVersion: number,
@@ -145,7 +159,7 @@ export function createPracticeApiClient() {
       requireItemResult(await request<unknown>(withFeedbackLanguage(
         `${API_PATHS.practiceSessions}/${sessionPublicId}/items/${itemPublicId}/scoring/retry`, language),
         { method: "POST", headers: { "Idempotency-Key": idempotencyKey } })),
-    ...scoringRequests(request, (code) => new PracticeApiError(API_ERROR_TEXT.invalidSession, 502, code)),
+    ...scoringRequests(request, (code) => clientApiError("apiError.invalidSession", API_ERROR_TEXT.invalidSession, 502, code)),
     getReview: async (sessionPublicId: string): Promise<PracticeReview> =>
       normalizeReview(await request<unknown>(`${API_PATHS.practiceSessions}/${sessionPublicId}/review`), sessionPublicId),
     requestResponseAudio: (body: {
@@ -190,13 +204,13 @@ async function sessionMutation<TBody>(path: string, method: "POST", body: TBody,
 
 function requireItemResult(value: unknown): PracticeItemResult {
   const result = normalizePracticeItemResult(value);
-  if (!result) throw new PracticeApiError(API_ERROR_TEXT.invalidSession, 502, "INVALID_ITEM_RESULT");
+  if (!result) throw clientApiError("apiError.invalidSession", API_ERROR_TEXT.invalidSession, 502, "INVALID_ITEM_RESULT");
   return result;
 }
 
 function requireSession(value: unknown): PracticeSession {
   const session = normalizePracticeSessionResponse(value);
-  if (!session) throw new PracticeApiError(API_ERROR_TEXT.invalidSession, 502, "INVALID_SESSION");
+  if (!session) throw clientApiError("apiError.invalidSession", API_ERROR_TEXT.invalidSession, 502, "INVALID_SESSION");
   return session;
 }
 
@@ -222,7 +236,7 @@ export async function practiceRequest<T>(path: string, options: RequestOptions =
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new PracticeApiError(API_ERROR_TEXT.network, 0, NETWORK_ERROR_CODE);
+    throw clientApiError("commonApiError.network", API_ERROR_TEXT.network, 0, NETWORK_ERROR_CODE);
   }
 
   if (response.status === 401 && allowRefresh && session?.refreshToken) {
@@ -231,7 +245,7 @@ export async function practiceRequest<T>(path: string, options: RequestOptions =
     const refreshed = await refreshOnce(session.refreshToken, refreshSession);
     if (refreshed) return request<T>(path, { ...options, allowRefresh: false });
     if (getPracticeSession()?.refreshToken !== session.refreshToken) {
-      throw new PracticeApiError(API_ERROR_TEXT.requestFailed, 409, "SESSION_CHANGED");
+      throw clientApiError("commonApiError.requestFailed", API_ERROR_TEXT.requestFailed, 409, "SESSION_CHANGED");
     }
     clearPracticeSession();
   }
@@ -243,13 +257,13 @@ export async function practiceRequest<T>(path: string, options: RequestOptions =
     const refusedCredential = errorRecord.code === INVALID_LOGIN_ERROR_CODE;
     if (response.status === 401 && authenticated && session && !refusedCredential
         && getPracticeSession()?.refreshToken === session.refreshToken) clearPracticeSession();
+    const serverWorded = typeof errorRecord.userMessage === "string";
     throw new PracticeApiError(
-      typeof errorRecord.userMessage === "string"
-        ? errorRecord.userMessage
-        : API_ERROR_TEXT.requestFailed,
+      serverWorded ? errorRecord.userMessage as string : API_ERROR_TEXT.requestFailed,
       response.status,
       typeof errorRecord.code === "string" ? errorRecord.code : null,
       errorRecord.data,
+      serverWorded ? null : "commonApiError.requestFailed",
     );
   }
 
@@ -265,14 +279,14 @@ async function refreshSession(refreshToken: string): Promise<boolean> {
       body: JSON.stringify({ refreshToken }),
     });
   } catch {
-    throw new PracticeApiError(API_ERROR_TEXT.network, 0, NETWORK_ERROR_CODE);
+    throw clientApiError("commonApiError.network", API_ERROR_TEXT.network, 0, NETWORK_ERROR_CODE);
   }
   // Only an explicit authentication refusal invalidates credentials. Outages remain retryable.
   if (response.status === 401 || response.status === 403) return false;
-  if (!response.ok) throw new PracticeApiError(API_ERROR_TEXT.requestFailed, response.status, null);
+  if (!response.ok) throw clientApiError("commonApiError.requestFailed", API_ERROR_TEXT.requestFailed, response.status, null);
   const value = unwrap<PracticeSessionTokens>(await parseJson(response));
   if (!value.accessToken || !value.refreshToken) {
-    throw new PracticeApiError(API_ERROR_TEXT.requestFailed, 502, "INVALID_REFRESH_RESPONSE");
+    throw clientApiError("commonApiError.requestFailed", API_ERROR_TEXT.requestFailed, 502, "INVALID_REFRESH_RESPONSE");
   }
   // A response that finishes after sign-out must not resurrect the old session.
   if (getPracticeSession()?.refreshToken !== refreshToken) return false;
@@ -295,7 +309,7 @@ async function parseJson(response: Response): Promise<unknown> {
 function unwrap<T>(value: unknown): T {
   if (isRecord(value) && typeof value.success === "boolean" && "data" in value) {
     if (!value.success) {
-      throw new PracticeApiError(API_ERROR_TEXT.requestRejected, 400, asString(value.code));
+      throw clientApiError("commonApiError.requestRejected", API_ERROR_TEXT.requestRejected, 400, asString(value.code));
     }
     return value.data as T;
   }

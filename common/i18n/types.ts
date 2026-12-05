@@ -46,6 +46,7 @@ export interface LocaleDict {
     requestFailed: string;
   };
   ui: {
+    reviewPageLoading: string;
     accessChecking: string;
     accessUnlocked: string;
     accessLocked: string;
@@ -151,6 +152,7 @@ export interface LocaleDict {
     scoringSwitchedOff: string;
     mockScoredLater: string;
     traitReasons: string;
+    focusTrait: string;
     tips: string;
     wordMarks: string;
     omittedWords: string;
@@ -331,6 +333,7 @@ export interface LocaleDict {
     statusSkipped: string;
     statusPending: string;
     answeredOfTotal: string;
+    averageHint: string;
     answers: string;
     viewAll: string;
     continue: string;
@@ -484,6 +487,7 @@ export interface LocaleDict {
     criteriaError: string;
     criteriaLoading: string;
     criteriaSource: string;
+    criteriaGuideLink: string;
     answerPanelTitle: string;
     resultPanelTitle: string;
     resultPanelObjective: string;
@@ -544,6 +548,11 @@ export interface LocaleDict {
     awaitingTitle: string;
     awaitingHint: string;
     scoreAction: string;
+    estimateHint: string;
+    estimateSkillHint: string;
+    sessionScoreHint: string;
+    metricAverageHint: string;
+    questionScoreHint: string;
     historyShowMore: string;
     historyUnscored: string;
     historyScoring: string;
@@ -612,6 +621,7 @@ export interface LocaleDict {
     progress: string;
   };
   shell: {
+    studentNavLabel: string;
     pearson: string;
     pteOfficialAIPractice: string;
     quickStudy: string;
@@ -622,6 +632,7 @@ export interface LocaleDict {
     account: string;
   };
   home: {
+    carouselNavLabel: string;
     examDate: string;
     notScheduled: string;
     recommendedForYou: string;
@@ -688,6 +699,7 @@ export interface LocaleDict {
     schedule: string;
   };
   commandPalette: {
+    clearQuery: string;
     placeholder: string;
     navigation: string;
     skills: string;
@@ -701,6 +713,7 @@ export interface LocaleDict {
     checkSpeaker: string;
     checkKeyboard: string;
     checkReading: string;
+    scoringGuide: string;
     noResults: string;
     hintNavigate: string;
     hintSelect: string;
@@ -777,5 +790,57 @@ export interface LocaleDict {
     retry: string;
     home: string;
     signIn: string;
+  };
+  scoringGuide: {
+    title: string;
+    tabItem: string;
+    tabMock: string;
+    tabCriteria: string;
+    disclaimer: string;
+    objectiveTitle: string;
+    objectiveBody: string;
+    objectivePoint1: string;
+    objectivePoint2: string;
+    aiTitle: string;
+    aiBody: string;
+    aiPoint1: string;
+    aiPoint2: string;
+    aiPoint3: string;
+    resultTitle: string;
+    resultBody: string;
+    resultPoint1: string;
+    resultPoint2: string;
+    mockTitle: string;
+    mockBody: string;
+    mockPoint1: string;
+    mockPoint2: string;
+    mockPoint3: string;
+    requestTitle: string;
+    requestPoint1: string;
+    requestPoint2: string;
+    requestPoint3: string;
+    requestPoint4: string;
+    criteriaBody: string;
+    criteriaSkills: string;
+    criteriaTasks: string;
+    criteriaEmpty: string;
+  };
+  recorder: {
+    start: string;
+    stop: string;
+    retry: string;
+    recording: string;
+    uploading: string;
+    recorded: string;
+    recordAgain: string;
+    waveform: string;
+    retrySave: string;
+    saveFailed: string;
+    noRecording: string;
+    microphoneDenied: string;
+    microphoneMissing: string;
+    microphoneBusy: string;
+    microphoneUnsupported: string;
+    uploadFailed: string;
   };
 }

@@ -19,6 +19,8 @@ export interface CommandPaletteProps {
   onClose: () => void;
   onStartTask?: (task: PracticeCatalogTask) => void;
   onOpenDeviceCheck?: (kind: DeviceCheckKind) => void;
+  /** Opens the "Cách chấm điểm" dialog. */
+  onOpenScoringGuide?: () => void;
 }
 
 interface CommandItem {
@@ -44,6 +46,7 @@ export function CommandPalette({
   onClose,
   onStartTask,
   onOpenDeviceCheck,
+  onOpenScoringGuide,
 }: CommandPaletteProps) {
   const router = useRouter();
   const { catalog } = usePractice();
@@ -210,6 +213,17 @@ export function CommandPalette({
         },
       },
       {
+        id: "action-scoring-guide",
+        title: t("commandPalette.scoringGuide"),
+        section: "quickActions",
+        icon: "info",
+        keywords: ["cach cham diem", "tieu chi", "scoring", "criteria", "rubric", "diem"],
+        onSelect: () => {
+          onClose();
+          onOpenScoringGuide?.();
+        },
+      },
+      {
         id: "action-check-mic",
         title: t("commandPalette.checkMic"),
         section: "quickActions",
@@ -256,7 +270,7 @@ export function CommandPalette({
     ];
 
     return [...navItems, ...skillItems, ...taskItems, ...actionItems];
-  }, [catalogTasks, locale, onClose, onOpenDeviceCheck, onStartTask, router, setLocale, showToast, t, theme, toggleTheme]);
+  }, [catalogTasks, locale, onClose, onOpenDeviceCheck, onOpenScoringGuide, onStartTask, router, setLocale, showToast, t, theme, toggleTheme]);
 
   // Filter items
   const filteredItems = useMemo(() => {
@@ -386,7 +400,7 @@ export function CommandPalette({
                 setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
-              aria-label="Clear query"
+              aria-label={t("commandPalette.clearQuery")}
             >
               <AppIcon name="close" size={16} />
             </button>

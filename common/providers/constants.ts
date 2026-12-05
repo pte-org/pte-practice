@@ -7,7 +7,7 @@ export type Theme = (typeof THEMES)[keyof typeof THEMES];
 
 export const THEME_ATTRIBUTE = "data-theme";
 export const THEME_STORAGE_KEY = "pte-practice-theme";
-export const DEFAULT_THEME: Theme = THEMES.DARK;
+export const DEFAULT_THEME: Theme = THEMES.LIGHT;
 export const THEME_PROVIDER_REQUIRED = "useTheme must be used within a ThemeProvider";
 
 export const THEME_TRANSITION_CONFIG = {

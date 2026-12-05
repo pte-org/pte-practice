@@ -6,5 +6,6 @@ export default defineConfig({
   test: {
     // Tests live only under tests/ (see AGENTS.md); a test left beside production code is not run.
     include: ["tests/**/*.test.{ts,tsx}", "tests/**/*.spec.{ts,tsx}"],
+    setupFiles: ["tests/setup/english-locale.ts"],
   },
 });

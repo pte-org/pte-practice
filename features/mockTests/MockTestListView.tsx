@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AppIcon, ErrorBanner, LoadingState, Modal, useToast } from "@/common/components";
+import { AppIcon, ErrorBanner, LoadingState, Modal, Tooltip, useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { createPracticeApiClient } from "@/features/practice/api";
 import { PRACTICE_ROUTES } from "@/features/practice/constants";
@@ -81,7 +81,8 @@ export function MockTestListView() {
                     {action === "CONTINUE" && attempt
                       ? <span className="chip">{attempt.answeredItemCount}/{attempt.totalItemCount}</span> : null}
                     {action === "RETAKE" && attempt?.estimatedOverall != null
-                      ? <span className={`chip score-badge-${estimateTone(attempt.estimatedOverall)}`}>{t("mockTests.estimatedScore")} {attempt.estimatedOverall}</span> : null}
+                      ? <Tooltip className={`chip score-badge-${estimateTone(attempt.estimatedOverall)}`} text={t("progress.estimateHint")}>
+                        {t("mockTests.estimatedScore")} {attempt.estimatedOverall}</Tooltip> : null}
                   </span>
                 </span>
                 <div className="skill-task-actions">

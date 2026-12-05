@@ -5,7 +5,7 @@ import { StudyPackView } from "@/features/studyPack/StudyPackView";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Skill practice",
+  title: "Luyện kỹ năng",
 };
 
 export default function StudyPackPage() {

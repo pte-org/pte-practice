@@ -174,7 +174,7 @@ export function RecommendationCarousel({ title, cards, onStartMock }: Recommenda
       {title ? (
         <div className="section-heading-row">
           {title}
-          <div className="carousel-nav-buttons" role="group" aria-label="Carousel navigation">
+          <div className="carousel-nav-buttons" role="group" aria-label={t("home.carouselNavLabel")}>
             <button
               type="button"
               className={`carousel-nav-btn carousel-nav-btn-prev${activeButton === "left" ? " carousel-nav-btn-pressed" : ""}`}
