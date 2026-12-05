@@ -147,23 +147,6 @@ export const API_ERROR_TEXT = {
   invalidSession: "The practice session response was invalid.",
 } as const;
 
-export const AUTH_TEXT = {
-  title: "Continue with email",
-  description: "Use your email to receive a one-time verification code.",
-  emailLabel: "Email address",
-  emailPlaceholder: "you@example.com",
-  codeLabel: "Verification code",
-  codePlaceholder: "Enter 6 digits",
-  continue: "Continue",
-  sending: "Sending…",
-  verify: "Verify and continue",
-  verifying: "Verifying…",
-  useDifferentEmail: "Use a different email",
-  terms: "By continuing, you agree to the PTE Practice terms and privacy policy.",
-  genericError: "We could not verify that request. Please try again.",
-  rateLimited: "Too many requests. Please wait a moment and try again.",
-} as const;
-
 export const TARGET_PRACTICE_SECTIONS = [
   {
     code: "SPEAKING",

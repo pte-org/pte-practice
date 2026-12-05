@@ -103,6 +103,10 @@ export interface PracticeProgressEntry {
   scoringCount: number;
   /** Items whose AI scoring failed and can be retried. */
   scoringFailedCount: number;
+  /** The failed answers the student can still send to the AI again. */
+  retryableFailedCount: number;
+  /** Estimated overall score (10-90) of a completed mock test; null for any other session. */
+  estimatedOverall: number | null;
 }
 
 export interface PracticeProgress {
@@ -216,5 +220,7 @@ function normalizeProgressEntry(value: unknown): PracticeProgressEntry | null {
     unscoredAiCount: asNumber(record.unscoredAiCount, 0),
     scoringCount: asNumber(record.scoringCount, 0),
     scoringFailedCount: asNumber(record.scoringFailedCount, 0),
+    retryableFailedCount: asNumber(record.retryableFailedCount, 0),
+    estimatedOverall: asNullableNumber(record.estimatedOverall),
   };
 }

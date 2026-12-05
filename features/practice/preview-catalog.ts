@@ -29,6 +29,7 @@ export const PREVIEW_CATALOG: PracticeCatalog = {
       answeredQuestionCount: 0,
       availableQuestionCount: 0,
       averageScore: null,
+      scoredQuestionCount: 0,
     })),
     practiceQuestionCount: 0,
     answeredQuestionCount: 0,

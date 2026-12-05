@@ -5,7 +5,7 @@ import { PracticeTestsView } from "@/features/catalog/PracticeTestsView";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Practice tests",
+  title: "Luyện đề",
 };
 
 export default function PracticeTestsPage() {

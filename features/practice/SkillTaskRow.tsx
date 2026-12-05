@@ -2,12 +2,12 @@
 
 import type { ReactElement } from "react";
 import type { PracticeAccessState } from "./access-state";
-import { DuoIcon, LockBadge } from "@/common/components";
+import { DuoIcon, LockBadge, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { canStartPractice, type PracticeCatalogTask } from "./contracts";
 import { iconForTaskType } from "./icon-mapping";
 import { toneForSection } from "./icon-tones";
-import { formatScore, scoreTone, taskDisplayName } from "./presentation";
+import { formatScore, scoredQuestionsNeeded, scoreTone, taskDisplayName } from "./presentation";
 import { awaitingScoreCount, TaskActionButtons, type CompletedTaskSession } from "./TaskActionButtons";
 
 export interface SkillTaskRowProps {
@@ -27,7 +27,7 @@ export interface SkillTaskRowProps {
 
 /**
  * Unified task row component used in both Trang chủ (Home) and Tiến độ (Progress).
- * Includes icon, title, question counts, in-progress indicator, score/lock badge, and chevron right action.
+ * Includes icon, title, question counts, score/lock badge, and chevron right action.
  */
 export const SkillTaskRow = ({
   task,
@@ -47,6 +47,8 @@ export const SkillTaskRow = ({
       : state === "loading" || contentState === "loading" ? t("ui.accessChecking") : t("common.unavailableAction");
 
   const awaiting = awaitingScoreCount(completedSession);
+  const showAverage = task.averageScore !== null && Number.isFinite(task.averageScore)
+    && task.scoredQuestionCount >= scoredQuestionsNeeded(task.availableQuestionCount);
 
   return (
     <div className={`skill-task-row ${className ?? ""}`.trim()}>
@@ -62,11 +64,6 @@ export const SkillTaskRow = ({
             : task.answeredQuestionCount > 0
               ? `${task.answeredQuestionCount} ${t("presentation.answers")}`
               : t("presentation.statusPending")}
-          {activeSession ? (
-            <span className="active-session-indicator">
-              {" "}· {t("progress.inProgress")} ({activeSession.answeredItemCount}/{activeSession.totalItemCount})
-            </span>
-          ) : null}
         </span>
       </span>
       {awaiting > 0 ? (
@@ -74,10 +71,11 @@ export const SkillTaskRow = ({
       ) : null}
       {!canStart ? (
         state === "locked" ? <LockBadge locked label={blockedLabel} /> : <span className="quiet-note" role="status">{blockedLabel}</span>
-      ) : task.averageScore !== null && Number.isFinite(task.averageScore) ? (
-        <span className={`score-badge score-badge-${scoreTone(task.averageScore)}`}>
+      ) : showAverage ? (
+        <Tooltip className={`score-badge score-badge-${scoreTone(task.averageScore)}`}
+          text={t("presentation.averageHint").replace("{count}", String(task.scoredQuestionCount))}>
           {formatScore(task.averageScore)}
-        </span>
+        </Tooltip>
       ) : null}
       <TaskActionButtons
         task={task}

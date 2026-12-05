@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { LoadingState } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { MOCK_TEST_KIND } from "./constants";
-import { createPracticeApiClient, PracticeApiError } from "./api";
+import { createPracticeApiClient, errorText, PracticeApiError } from "./api";
 import type { PracticeItemResult, PracticeReview } from "./contracts";
 import { ReviewPager, ReviewQuestionNav } from "./review/ReviewPager";
 import { ReviewQuestion } from "./review/ReviewQuestion";
@@ -33,7 +33,7 @@ export function PracticeReviewView() {
   useEffect(() => {
     if (!sessionId) return;
     void api.getReview(sessionId).then(setReview).catch((reason: unknown) => {
-      setError(reason instanceof PracticeApiError ? reason.message : t("review.loadError"));
+      setError((reason instanceof PracticeApiError && errorText(reason, t)) || t("review.loadError"));
     });
   }, [api, sessionId, t]);
 

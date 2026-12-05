@@ -50,6 +50,8 @@ export interface SessionErrorMessages {
   conflict: string;
   expired: string;
   fallback: string;
+  /** The failure's own text in the student's language; without it the error's message is shown as it is. */
+  describe?: (reason: unknown) => string | null;
 }
 
 /**
@@ -66,5 +68,5 @@ export function sessionErrorMessage(reason: unknown, messages: SessionErrorMessa
   const error = reason as SessionErrorLike | undefined;
   if (error?.status === 409 || error?.code === "PRACTICE_STALE_SESSION_VERSION") return messages.conflict;
   if (error?.status === 410 || error?.code === "PRACTICE_SESSION_EXPIRED") return messages.expired;
-  return error?.message || messages.fallback;
+  return (messages.describe ? messages.describe(reason) : error?.message) || messages.fallback;
 }

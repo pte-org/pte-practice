@@ -1,9 +1,11 @@
 "use client";
 
+import { AppIcon } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { PracticeItemResult } from "../contracts";
 import type { WordMark } from "../feedback-contracts";
 import { formatSubScore, subScoreLabel } from "../score-labels";
+import { weakestTrait } from "../weakest-trait";
 
 interface AnswerFeedbackProps {
   result: PracticeItemResult;
@@ -18,11 +20,19 @@ export function AnswerFeedback({ result }: AnswerFeedbackProps) {
   const detail = result.feedbackDetail;
   if (!detail) return null;
   const reasons = Object.entries(detail.traitReasons);
+  // Only the trait's share is named, never how the traits add up to the score: the weights stay internal.
+  const focus = weakestTrait(result.subScores, result.subScoreMax);
   return (
     <div className="answer-feedback" data-testid="answer-feedback">
       {reasons.length > 0 ? (
         <section className="inline-result-section answer-feedback-section-traits">
           <h4>{t("score.traitReasons")}</h4>
+          {focus ? (
+            <p className="answer-feedback-focus" data-testid="answer-feedback-focus">
+              <AppIcon name="lightbulb" size={16} />
+              <span>{t("score.focusTrait")} <strong>{subScoreLabel(focus.key)} ({formatSubScore(focus.achieved, focus.max)})</strong></span>
+            </p>
+          ) : null}
           <ul className="answer-feedback-reasons">
             {reasons.map(([trait, reason]) => (
               <li key={trait}>

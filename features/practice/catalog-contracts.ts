@@ -27,6 +27,8 @@ export interface PracticeCatalogTask {
   availableQuestionCount: number;
   /** Mean score (0-100) of the student's scored answers; null while none is scored. */
   averageScore: number | null;
+  /** Distinct questions behind the mean; 0 when the server did not say. */
+  scoredQuestionCount: number;
 }
 
 export interface PracticeCatalogSection {
@@ -115,6 +117,7 @@ function normalizeCatalogTask(value: unknown): PracticeCatalogTask | null {
     answeredQuestionCount: Math.max(0, asNumber(record.answeredQuestionCount, 0)),
     availableQuestionCount: Math.max(0, asNumber(record.availableQuestionCount, 0)),
     averageScore: asNullableNumber(record.averageScore),
+    scoredQuestionCount: Math.max(0, asNumber(record.scoredQuestionCount, 0)),
   };
 }
 

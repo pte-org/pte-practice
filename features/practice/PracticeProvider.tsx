@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 import { COMMON_TEXT } from "@/common/constants";
-import { createPracticeApiClient, PracticeApiError } from "./api";
+import { clientApiError, createPracticeApiClient, PracticeApiError } from "./api";
 import type { PracticeCatalog, PracticeEntitlement } from "./contracts";
 import { PREVIEW_CATALOG } from "./preview-catalog";
 import { practiceRecordingStore } from "./media/recordingStore";
@@ -158,5 +158,5 @@ export function usePractice(): PracticeContextValue {
 
 function toPracticeApiError(reason: unknown): PracticeApiError {
   if (reason instanceof PracticeApiError) return reason;
-  return new PracticeApiError(COMMON_TEXT.genericErrorDescription, 0, "UNKNOWN_ERROR");
+  return clientApiError("common.genericErrorDescription", COMMON_TEXT.genericErrorDescription, 0, "UNKNOWN_ERROR");
 }
