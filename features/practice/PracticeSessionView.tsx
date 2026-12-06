@@ -10,7 +10,7 @@ import { wordCountIssue } from "./answer-checks";
 import { countPracticeWords } from "./media/text-utils";
 import { sessionDisplayName } from "./presentation";
 import { useLeaveGuard } from "./session/useLeaveGuard";
-import { createPracticeApiClient, PracticeApiError } from "./api";
+import { createPracticeApiClient, errorText, PracticeApiError } from "./api";
 import { MOCK_TEST_KIND, PRACTICE_ROUTES } from "./constants";
 import { reviewHref, sessionOrigin } from "./review-return";
 import type { PracticeItemResult, PracticeSession } from "./contracts";
@@ -62,6 +62,7 @@ export function PracticeSessionView() {
 
   const errorMessage = useCallback((reason: unknown) => sessionErrorMessage(reason, {
     conflict: t("ui.sessionConflict"), expired: t("ui.sessionExpired"), fallback: t("ui.sessionError"),
+    describe: (reason) => errorText(reason, t),
   }), [t]);
   const heartbeat = useHeartbeat({ api, phase: state.phase, sessionRef, dispatch, errorMessage });
   const { runMutation, retryLastMutation, hasRetryAction } = useSessionMutations({

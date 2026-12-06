@@ -7,7 +7,8 @@ import { recordingReviewIssue } from "../answer-checks";
 import type { TaskRendererProps } from "./RendererTypes";
 import { AudioWaveform } from "../media/AudioWaveform";
 import { PromptAudioPlayer } from "../media/PromptAudioPlayer";
-import { MAX_RECORDING_DURATION_SECONDS, RECORDING_TEXT } from "../media/constants";
+import { errorText } from "../api";
+import { MAX_RECORDING_DURATION_SECONDS } from "../media/constants";
 import { RecorderError, startWavRecording, type WavRecorderHandle } from "../media/audio-recorder";
 import { clampRecordingDuration, padLevels, WAVEFORM_BAR_COUNT } from "../media/waveform";
 import { createOnceCommand } from "../timed/play-once";
@@ -142,10 +143,10 @@ export function SpeakingRecorder({
       setState("error");
       const isDenied = error instanceof RecorderError && error.code === "PERMISSION_DENIED";
       setIsPermissionDenied(isDenied);
-      setMessage(recordingErrorMessage(error));
+      setMessage(recordingErrorMessage(error, t));
       timed?.onMicError();
     }
-  }, [timed]);
+  }, [t, timed]);
 
   /** Keeps the selected take in memory; only submitting or exiting commits it remotely. */
   const saveRecording = useCallback(async (recording: PendingRecording) => {
@@ -159,10 +160,10 @@ export function SpeakingRecorder({
       timed?.onSaved();
     } catch (error) {
       setState("saveFailed");
-      setMessage(recordingErrorMessage(error));
+      setMessage(recordingErrorMessage(error, t));
       timed?.onSaveFailed();
     }
-  }, [onChange, timed]);
+  }, [onChange, t, timed]);
 
   const stopRecording = useCallback(async () => {
     const active = recorder.current;
@@ -237,7 +238,7 @@ export function SpeakingRecorder({
           <div className="record-card-meta">
             <span className={`recording-status-badge recording-status-${state}`}>
               <span className="recording-status-dot" aria-hidden="true" />
-              {statusText(state)}
+              {t(statusKey(state))}
             </span>
             <span className="task-recording-duration">{formatDuration(shownDuration)} / {formatDuration(maxSeconds)}</span>
           </div>
@@ -245,7 +246,7 @@ export function SpeakingRecorder({
 
         {state === "recording" ? (
           <div className="recording-live-wave">
-            <AudioWaveform peaks={padLevels(liveLevels)} label={RECORDING_TEXT.waveform} />
+            <AudioWaveform peaks={padLevels(liveLevels)} label={t("recorder.waveform")} />
           </div>
         ) : null}
 
@@ -295,17 +296,17 @@ export function SpeakingRecorder({
           {state === "recording" ? (
             timed ? null : (
               <button className="button button-danger button-pill" type="button" disabled={disabled} onClick={() => void stopRecording()}>
-                <AppIcon name="stop" size={18} /> {RECORDING_TEXT.stop}
+                <AppIcon name="stop" size={18} /> {t("recorder.stop")}
               </button>
             )
           ) : state === "uploading" ? (
             <div className="recording-loading-strip">
-              <LoadingState compact message={RECORDING_TEXT.uploading} />
+              <LoadingState compact message={t("recorder.uploading")} />
             </div>
           ) : state === "review" ? (
             <>
               <button className="button button-outline-danger button-pill" type="button" disabled={disabled} onClick={recordAgain}>
-                <AppIcon name="retake" size={18} /> {RECORDING_TEXT.recordAgain}
+                <AppIcon name="retake" size={18} /> {t("recorder.recordAgain")}
               </button>
               <button className="button button-outline button-pill" type="button" disabled={disabled}
                 onClick={() => { setIssue(null); if (pending.current) void saveRecording(pending.current); }}>
@@ -315,12 +316,12 @@ export function SpeakingRecorder({
           ) : state === "saveFailed" ? (
             <button className="button button-outline button-pill" type="button" disabled={disabled}
               onClick={() => { if (pending.current) void saveRecording(pending.current); }}>
-              {RECORDING_TEXT.retrySave}
+              {t("recorder.retrySave")}
             </button>
           ) : state === "recorded" ? (
             timed ? null : (
               <button className="button button-outline-danger button-pill" type="button" disabled={disabled} onClick={recordAgain}>
-                <AppIcon name="retake" size={18} /> {RECORDING_TEXT.recordAgain}
+                <AppIcon name="retake" size={18} /> {t("recorder.recordAgain")}
               </button>
             )
           ) : timed ? null : (
@@ -329,8 +330,8 @@ export function SpeakingRecorder({
               {isPermissionDenied
                 ? t("deviceCheck.grantPermission")
                 : state === "error"
-                ? RECORDING_TEXT.retry
-                : RECORDING_TEXT.start}
+                ? t("recorder.retry")
+                : t("recorder.start")}
             </button>
           )}
         </div>
@@ -339,13 +340,13 @@ export function SpeakingRecorder({
   );
 }
 
-function statusText(state: RecordingState): string {
-  if (state === "review") return RECORDING_TEXT.recorded;
-  if (state === "recording") return RECORDING_TEXT.recording;
-  if (state === "uploading") return RECORDING_TEXT.uploading;
-  if (state === "recorded") return RECORDING_TEXT.recorded;
-  if (state === "saveFailed") return RECORDING_TEXT.saveFailed;
-  return RECORDING_TEXT.noRecording;
+function statusKey(state: RecordingState): TranslationKey {
+  if (state === "review") return "recorder.recorded";
+  if (state === "recording") return "recorder.recording";
+  if (state === "uploading") return "recorder.uploading";
+  if (state === "recorded") return "recorder.recorded";
+  if (state === "saveFailed") return "recorder.saveFailed";
+  return "recorder.noRecording";
 }
 
 function hasRecording(value: Record<string, unknown>): boolean {
@@ -362,13 +363,12 @@ function formatDuration(seconds: number): string {
   return `${String(Math.floor(whole / 60)).padStart(2, "0")}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-function recordingErrorMessage(error: unknown): string {
+function recordingErrorMessage(error: unknown, t: (key: TranslationKey) => string): string {
   if (error instanceof RecorderError) {
-    if (error.code === "PERMISSION_DENIED") return RECORDING_TEXT.microphoneDenied;
-    if (error.code === "NO_DEVICE") return RECORDING_TEXT.microphoneMissing;
-    if (error.code === "BUSY") return RECORDING_TEXT.microphoneBusy;
-    if (error.code === "UNSUPPORTED") return RECORDING_TEXT.microphoneUnsupported;
+    if (error.code === "PERMISSION_DENIED") return t("recorder.microphoneDenied");
+    if (error.code === "NO_DEVICE") return t("recorder.microphoneMissing");
+    if (error.code === "BUSY") return t("recorder.microphoneBusy");
+    if (error.code === "UNSUPPORTED") return t("recorder.microphoneUnsupported");
   }
-  if (error instanceof Error && error.message) return error.message;
-  return RECORDING_TEXT.uploadFailed;
+  return errorText(error, t) ?? t("recorder.uploadFailed");
 }

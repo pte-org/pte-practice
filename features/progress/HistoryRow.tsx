@@ -6,7 +6,8 @@ import { useTranslation } from "@/common/i18n";
 import type { PracticeProgressEntry } from "@/features/practice/contracts";
 import { PRACTICE_ROUTES } from "@/features/practice/constants";
 import { reviewHref } from "@/features/practice/review-return";
-import { formatScore, scoreTone, sessionDisplayName } from "@/features/practice/presentation";
+import { sessionDisplayName } from "@/features/practice/presentation";
+import { EntryScoreBadge } from "./EntryScoreBadge";
 import { entryStatusLabel, isEntryInProgress } from "./history-filter";
 
 interface HistoryRowProps {
@@ -26,7 +27,8 @@ export const HistoryRow = ({ entry, taskName, actionLabel }: HistoryRowProps): R
   const badges: Array<{ key: string; tone: string; text: string }> = [];
   if (entry.scoringCount > 0) badges.push({ key: "scoring", tone: "info", text: t("progress.historyScoring").replace("{count}", String(entry.scoringCount)) });
   if (entry.scoringFailedCount > 0) badges.push({ key: "failed", tone: "error", text: t("progress.historyScoringFailed").replace("{count}", String(entry.scoringFailedCount)) });
-  if (entry.unscoredAiCount > 0) badges.push({ key: "unscored", tone: "warn", text: t("progress.historyUnscored").replace("{count}", String(entry.unscoredAiCount)) });
+  // A session still being done is not waiting to be scored yet, the same rule as the Waiting to be scored section.
+  if (!inProgress && entry.unscoredAiCount > 0) badges.push({ key: "unscored", tone: "warn", text: t("progress.historyUnscored").replace("{count}", String(entry.unscoredAiCount)) });
 
   return (
     <li className="history-row">
@@ -35,10 +37,7 @@ export const HistoryRow = ({ entry, taskName, actionLabel }: HistoryRowProps): R
         <span>{formatDate(entry.completedAt ?? entry.lastActivityAt ?? entry.startedAt)} · {entry.answeredItemCount}/{entry.totalItemCount} · {t(entryStatusLabel(entry))}</span>
       </Link>
       {badges.map((badge) => <span key={badge.key} className={`history-scoring history-scoring-${badge.tone}`}>{badge.text}</span>)}
-      {/* The score averages only the answered items, so a half-done session would read as 100%. */}
-      {!inProgress && entry.score !== null && Number.isFinite(entry.score) ? (
-        <span className={`score-badge score-badge-${scoreTone(entry.score)}`}>{formatScore(entry.score)}</span>
-      ) : null}
+      <EntryScoreBadge entry={entry} />
       <Link className="button button-outline button-pill" href={targetUrl}>
         {actionLabel ?? (inProgress ? t("progress.resume") : t("progress.review"))}
       </Link>

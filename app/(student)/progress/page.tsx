@@ -5,7 +5,7 @@ import { ProgressView } from "@/features/progress/ProgressView";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Progress",
+  title: "Tiến trình",
 };
 
 export default function ProgressPage() {

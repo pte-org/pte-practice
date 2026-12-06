@@ -6,14 +6,14 @@ const entry = (overrides: Partial<PracticeProgressEntry> = {}): PracticeProgress
   sessionPublicId: "s", productCode: "PTE_CORE", title: "Read Aloud", status: "COMPLETED_PENDING_SCORE",
   sessionStatus: "COMPLETED", startedAt: null, lastActivityAt: null, completedAt: null, answeredItemCount: 6,
   draftItemCount: 0, skippedItemCount: 0, totalItemCount: 6, lowConfidenceCount: 0, mediumConfidenceCount: 0,
-  highConfidenceCount: 0, unscoredAiCount: 0, scoringCount: 0, scoringFailedCount: 0,
+  highConfidenceCount: 0, unscoredAiCount: 0, scoringCount: 0, scoringFailedCount: 0, retryableFailedCount: 0, estimatedOverall: null,
   score: null, kind: "TASK", skillCode: "SPEAKING", taskCode: "READ_ALOUD", ...overrides,
 });
 
 describe("history filter", () => {
   const live = entry({ status: "IN_PROGRESS", sessionStatus: "IN_PROGRESS" });
   const unscored = entry({ unscoredAiCount: 6 });
-  const failed = entry({ scoringFailedCount: 1 });
+  const failed = entry({ scoringFailedCount: 1, retryableFailedCount: 1 });
   const scoring = entry({ scoringCount: 2 });
 
   it("splits in-progress and completed sessions", () => {

@@ -26,7 +26,7 @@ interface ThemeProviderProps {
 const getServerTheme = (): Theme => DEFAULT_THEME;
 
 const getBrowserTheme = (): Theme =>
-  document.documentElement.getAttribute(THEME_ATTRIBUTE) === THEMES.LIGHT ? THEMES.LIGHT : THEMES.DARK;
+  document.documentElement.getAttribute(THEME_ATTRIBUTE) === THEMES.DARK ? THEMES.DARK : THEMES.LIGHT;
 
 const subscribeTheme = (onChange: () => void): (() => void) => {
   const observer = new MutationObserver(onChange);

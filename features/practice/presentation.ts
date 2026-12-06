@@ -11,6 +11,13 @@ export function scoreTone(score: number | null): ScoreTone {
   return "high";
 }
 
+/** Scored questions a task type needs before its average is shown; one or two say too little. */
+const MIN_SCORED_QUESTIONS = 3;
+
+/** The same minimum, lowered for a task type whose bank holds fewer questions. */
+export const scoredQuestionsNeeded = (availableQuestionCount: number): number =>
+  availableQuestionCount > 0 ? Math.min(MIN_SCORED_QUESTIONS, availableQuestionCount) : MIN_SCORED_QUESTIONS;
+
 export function formatScore(score: number | null): string {
   return score === null || !Number.isFinite(score) ? "—" : `${Math.round(score)}%`;
 }

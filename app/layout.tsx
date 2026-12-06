@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "PTE Practice",
     template: "%s · PTE Practice",
   },
-  description: "Student practice workspace for PTE preparation.",
+  description: "Không gian luyện tập PTE dành cho học viên.",
   icons: {
     icon: [
       { url: "/icon.png", sizes: "512x512", type: "image/png" },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
+    <html lang="vi" suppressHydrationWarning className={inter.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

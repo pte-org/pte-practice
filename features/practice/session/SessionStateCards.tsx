@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AppIcon, ErrorPage } from "@/common/components";
+import { AppIcon, ErrorPage, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "../api";
 import type { PracticeSession } from "../contracts";
@@ -85,7 +85,9 @@ export function SessionCompleteCard({ session, api, onReview, onBackHome }: Sess
         .replace("{total}", String(session.totalItemCount))}</p>
       <p className="complete-average">
         {t("review.averageScore")}:
-        <span className={`score-badge score-badge-${scoreTone(summary.average)}`}>{formatScore(summary.average)}</span>
+        <Tooltip className={`score-badge score-badge-${scoreTone(summary.average)}`} text={t("progress.sessionScoreHint")}>
+          {formatScore(summary.average)}
+        </Tooltip>
         {/* A skipped question has no score, so the average covers fewer answers than the session has. Say so. */}
         {summary.scored > 0 ? (
           <span className="complete-average-basis">

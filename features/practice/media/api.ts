@@ -1,4 +1,4 @@
-import { PracticeApiError, type PracticeApiClient } from "../api";
+import { clientApiError, PracticeApiError, type PracticeApiClient } from "../api";
 import { PRACTICE_RESPONSE_AUDIO_PURPOSE, RECORDING_TEXT } from "./constants";
 import type { RecordedPracticeMedia } from "./contracts";
 
@@ -34,11 +34,11 @@ export async function uploadPracticeRecording(client: PracticeApiClient, blob: B
       window.clearTimeout(timeout);
     }
     const body = await parseJson(response);
-    if (!response.ok) throw new PracticeApiError(RECORDING_TEXT.uploadFailed, response.status, "MEDIA_UPLOAD_FAILED");
+    if (!response.ok) throw clientApiError("recorder.uploadFailed", RECORDING_TEXT.uploadFailed, response.status, "MEDIA_UPLOAD_FAILED");
     uploaded = asRecord(body);
   } catch (error) {
     if (error instanceof PracticeApiError) throw error;
-    throw new PracticeApiError(RECORDING_TEXT.uploadFailed, 0, "MEDIA_UPLOAD_FAILED");
+    throw clientApiError("recorder.uploadFailed", RECORDING_TEXT.uploadFailed, 0, "MEDIA_UPLOAD_FAILED");
   }
 
   const secureUrl = asString(uploaded.secure_url);
@@ -49,7 +49,7 @@ export async function uploadPracticeRecording(client: PracticeApiClient, blob: B
   const version = asNumber(uploaded.version);
   const bytes = asNumber(uploaded.bytes) || blob.size;
   if (!secureUrl || !publicId || !assetId || !resourceType || !signature || !version) {
-    throw new PracticeApiError(RECORDING_TEXT.uploadFailed, 502, "MEDIA_UPLOAD_INVALID_RESPONSE");
+    throw clientApiError("recorder.uploadFailed", RECORDING_TEXT.uploadFailed, 502, "MEDIA_UPLOAD_INVALID_RESPONSE");
   }
 
   await client.completeResponseAudio(grant.mediaPublicId, {

@@ -16,6 +16,7 @@ const sampleTask: PracticeCatalogTask = {
   answeredQuestionCount: 5,
   availableQuestionCount: 20,
   averageScore: 78,
+  scoredQuestionCount: 5,
 };
 
 const renderWithLocale = (element: React.ReactElement) =>
@@ -115,7 +116,7 @@ describe("SkillTaskRow", () => {
     expect(html).toContain("skill-task-actions");
   });
 
-  it("shows in-progress indicator when activeSession is provided", () => {
+  it("leaves the live session to the Continue action when activeSession is provided", () => {
     const html = renderWithLocale(
       <SkillTaskRow
         task={sampleTask}
@@ -125,8 +126,8 @@ describe("SkillTaskRow", () => {
       />
     );
 
-    expect(html).toContain("active-session-indicator");
-    expect(html).toContain("3/10");
+    expect(html).toContain("sessionId=sess-456");
+    expect(html).not.toContain("3/10");
   });
 
   it("renders LockBadge when practice is locked", () => {
@@ -155,7 +156,7 @@ describe("SkillTaskRow", () => {
 });
 
 describe("a finished session with answers still to score", () => {
-  const awaiting = { sessionPublicId: "sess-9", unscoredAiCount: 1, scoringFailedCount: 1 };
+  const awaiting = { sessionPublicId: "sess-9", unscoredAiCount: 1, retryableFailedCount: 1 };
 
   it("turns Review into Score and leads to that session", () => {
     const html = renderWithLocale(

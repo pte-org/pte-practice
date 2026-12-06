@@ -7,12 +7,13 @@ import { AppIcon, ArrowAction, LoadingState, Tabs } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { PracticeCatalogSection, PracticeCatalogTask, PracticeProgressEntry } from "@/features/practice/contracts";
 import { PRACTICE_ROUTES } from "@/features/practice/constants";
-import { formatScore, scoreTone, skillKey, sessionDisplayName } from "@/features/practice/presentation";
+import { skillKey, sessionDisplayName } from "@/features/practice/presentation";
 import { SkillTaskList } from "@/features/catalog/SkillTaskList";
 import { orderCatalogSections } from "@/features/practice/catalog-order";
 import { ExamDateLine } from "./ExamDateLine";
 import { DASHBOARD_COPY, DASHBOARD_RECENT_ITEMS } from "./constants";
 import type { PracticeAccessState } from "@/features/practice/access-state";
+import { EntryScoreBadge } from "@/features/progress/EntryScoreBadge";
 import { entryStatusLabel, isEntryInProgress } from "@/features/progress/history-filter";
 import { reviewHref } from "@/features/practice/review-return";
 import { ActivityIcon } from "./ActivityIcon";
@@ -88,9 +89,7 @@ export const DashboardSidebar = ({ entries, state, taskName, sections, organizat
                   <span className="dashboard-activity-copy"><strong>{entry.taskCode && entry.kind === "TASK" ? taskName(entry.taskCode) : sessionDisplayName(entry, taskName, t)}</strong>
                     <span>{details.filter(Boolean).map((detail, index, all) => <span key={detail}>{detail}{index < all.length - 1 ? " · " : null}</span>)}</span>
                   </span>
-                  {/* As in the history list: the score averages only the answered items, so an unfinished session shows none. */}
-                  {!inProgress && entry.score !== null && Number.isFinite(entry.score)
-                    ? <span className={`score-badge score-badge-${scoreTone(entry.score)}`}>{formatScore(entry.score)}</span> : null}
+                  <EntryScoreBadge entry={entry} insideLink />
                 </Link>
               </li>
             );

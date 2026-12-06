@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
+import { Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "../api";
 import type { PracticeItemResult, PracticeReviewItem } from "../contracts";
@@ -56,7 +57,8 @@ export const ReviewQuestion = ({ item, sessionId, api, canRequestScoring, onResu
         <header className="review-panel-head">
           <span className="review-panel-dot" />{resultTitle}
           {hasScore && objectiveScore === null
-            ? <span className={`score-badge score-badge-${scoreTone(item.score)}`}>{formatScore(item.score)}</span> : null}
+            ? <Tooltip className={`score-badge score-badge-${scoreTone(item.score)}`} text={t("progress.questionScoreHint")}>
+              {formatScore(item.score)}</Tooltip> : null}
         </header>
         {item.status !== "ANSWERED" ? <p className="review-answer-empty">{t("score.answerNotSubmitted")}</p>
           : objectiveScore !== null && scored ? (

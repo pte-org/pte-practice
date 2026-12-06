@@ -1,6 +1,6 @@
 "use client";
 
-import { AppIcon, DuoIcon } from "@/common/components";
+import { AppIcon, DuoIcon, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { TranslationKey } from "@/common/i18n";
 import { iconForSection } from "@/features/practice/icon-mapping";
@@ -37,7 +37,7 @@ export function EstimatedScores({ scores, compact = false, selectedSections, ava
     <section className="estimated-scores" aria-label={t("mockTests.estimateTitle")} data-testid="estimated-scores">
       <div className="estimated-overall">
         <span>{t("mockTests.estimateTitle")}</span>
-        <strong>{scores.overall ?? "-"}</strong>
+        <Tooltip as="strong" text={t("progress.estimateHint")}>{scores.overall ?? "-"}</Tooltip>
         {scores.pending ? <span className="estimated-provisional" title={t("mockTests.estimatePending")}>{t("mockTests.estimateProvisional")}</span> : null}
       </div>
       <ul className="estimated-skills">
@@ -48,10 +48,10 @@ export function EstimatedScores({ scores, compact = false, selectedSections, ava
             <li key={skill}>
               <button type="button" className="estimated-skill" data-icon-tone={toneForSection(skill)}
                 aria-pressed={selectedSections.includes(section)} disabled={!availableSections.includes(section)}
-                title={t("review.filterSkill").replace("{skill}", name)} onClick={() => onToggleSection(section)}>
+                onClick={() => onToggleSection(section)}>
                 <DuoIcon name={iconForSection(skill)} tone={toneForSection(skill)} size={18} />
-                <span>{name}</span>
-                <strong>{scores[skill] ?? "-"}</strong>
+                <span title={t("review.filterSkill").replace("{skill}", name)}>{name}</span>
+                <Tooltip as="strong" text={t("progress.estimateSkillHint")} focusable={false}>{scores[skill] ?? "-"}</Tooltip>
                 <AppIcon name="filter" size={16} />
                 <span className="estimated-skill-check" aria-hidden="true">✓</span>
               </button>
