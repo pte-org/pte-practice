@@ -333,7 +333,7 @@ export const vi: LocaleDict = {
     statusSkipped: "Đã bỏ qua",
     statusPending: "Chưa trả lời",
     answeredOfTotal: "Đã trả lời {answered}/{total} câu",
-    averageHint: "Điểm trung bình của {count} câu đã chấm ở dạng bài này, thang 100. Câu chưa làm không tính.",
+    averageHint: "Điểm trung bình của {count} câu đã chấm ở dạng bài này, thang 100, tính theo lần làm gần nhất của mỗi câu: làm lại một câu sẽ thay điểm cũ của câu đó. Câu chưa làm không tính.",
     answers: "câu trả lời",
     viewAll: "Xem tất cả",
     continue: "Tiếp tục",
