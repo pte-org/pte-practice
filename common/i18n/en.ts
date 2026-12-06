@@ -333,7 +333,7 @@ export const en: LocaleDict = {
     statusSkipped: "Skipped",
     statusPending: "Not answered",
     answeredOfTotal: "{answered}/{total} questions answered",
-    averageHint: "Average of the {count} scored questions of this task type, out of 100. Questions not done are not counted.",
+    averageHint: "Average of the {count} scored questions of this task type, out of 100, using your latest attempt at each question: answering a question again replaces its earlier score. Questions not done are not counted.",
     answers: "answers",
     viewAll: "View all",
     continue: "Continue",
