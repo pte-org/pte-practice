@@ -106,7 +106,12 @@ export function useSessionLifecycle(options: UseSessionLifecycleOptions): { relo
     void loadSession()
       .then((session) => {
         hydrateDraft(session);
-        if (!sessionId) router.replace(`${PRACTICE_ROUTES.practiceSession}?sessionId=${session.publicId}`);
+        if (!sessionId) {
+          // The start went through, so the next start (e.g. "practise again" with the same settings) is a new request
+          // and must not replay this one; only a retry of a failed start reuses the key.
+          startKey.current = null;
+          router.replace(`${PRACTICE_ROUTES.practiceSession}?sessionId=${session.publicId}`);
+        }
         dispatch({ type: "received", session });
       })
       .catch((reason: unknown) => dispatch({ type: "failed", message: errorMessage(reason) }));
