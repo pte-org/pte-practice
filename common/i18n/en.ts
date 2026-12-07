@@ -486,7 +486,6 @@ export const en: LocaleDict = {
     criteriaError: "The criteria could not be loaded.",
     criteriaLoading: "Loading the criteria…",
     criteriaSource: "From the Pearson Score Guide; the AI scores each trait against these levels.",
-    criteriaGuideLink: "See how scoring works",
     answerPanelTitle: "Question & answer",
     resultPanelTitle: "AI scoring",
     resultPanelObjective: "Result",
