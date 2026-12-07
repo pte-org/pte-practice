@@ -79,8 +79,6 @@
 .rubric-levels strong { flex: 0 0 64px; color: var(--text); }
 .rubric-levels span { color: var(--muted-strong); line-height: 1.5; }
 .rubric-note { color: var(--muted); font-size: 0.8rem; }
-.rubric-guide-link { display: inline-flex; align-items: center; justify-self: start; gap: 4px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-.rubric-guide-link:hover { text-decoration: underline; }
 
 /* A marked fill-in-the-blanks answer: a row per gap, tinted by whether its word was right. */
 .review-blank-rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }

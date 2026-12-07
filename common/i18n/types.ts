@@ -487,7 +487,6 @@ export interface LocaleDict {
     criteriaError: string;
     criteriaLoading: string;
     criteriaSource: string;
-    criteriaGuideLink: string;
     answerPanelTitle: string;
     resultPanelTitle: string;
     resultPanelObjective: string;
