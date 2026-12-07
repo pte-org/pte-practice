@@ -486,7 +486,6 @@ export const vi: LocaleDict = {
     criteriaError: "Không tải được tiêu chí.",
     criteriaLoading: "Đang tải tiêu chí…",
     criteriaSource: "Theo Pearson Score Guide; AI chấm từng tiêu chí theo các mức này.",
-    criteriaGuideLink: "Xem cách chấm điểm",
     answerPanelTitle: "Đề & bài làm",
     resultPanelTitle: "Phần chấm của AI",
     resultPanelObjective: "Kết quả",
