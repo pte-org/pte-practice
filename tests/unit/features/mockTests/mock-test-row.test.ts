@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatEstimatedDuration, mockTestAction } from "@/features/mockTests/mock-test-row";
+import { estimateTone, formatEstimatedDuration, mockTestAction } from "@/features/mockTests/mock-test-row";
 
 const test = (status?: string) => ({
   latestAttempt: status ? { status } : null,
@@ -12,6 +12,18 @@ describe("mockTestAction", () => {
     expect(mockTestAction(test("IN_PROGRESS"))).toBe("CONTINUE");
     expect(mockTestAction(test("COMPLETED"))).toBe("RETAKE");
     expect(mockTestAction(test("EXPIRED"))).toBe("START");
+  });
+});
+
+describe("estimateTone", () => {
+  it("judges an estimate by its place on the scale it is on", () => {
+    expect(estimateTone(85, { min: 10, max: 90 })).toBe("high");
+    expect(estimateTone(85, { min: 0, max: 300 })).toBe("low");
+    expect(estimateTone(12, { min: 10, max: 90 })).toBe("low");
+  });
+
+  it("stays neutral when the scale is unknown", () => {
+    expect(estimateTone(85, null)).toBe("none");
   });
 });
 

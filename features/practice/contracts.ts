@@ -1,7 +1,7 @@
 import { asArray, asNullableNumber, asNullableString, asNumber, asRecord, asString } from "./contract-helpers";
 import { normalizeSessionStatus, type PracticeSessionItemStatus, type PracticeSessionStatus } from "./session-contracts";
 import type { PracticeItemResult, PracticeTaskContentOption } from "./session-contracts";
-import type { EstimatedScores } from "../mockTests/mock-test-contracts";
+import { normalizeScoreScale, type EstimatedScores, type ScoreScale } from "../mockTests/mock-test-contracts";
 
 // Catalog and session contracts live in their own files; they are re-exported so existing imports keep working.
 export * from "./catalog-contracts";
@@ -68,7 +68,7 @@ export interface PracticeReviewItem {
 export interface PracticeReview {
   sessionPublicId: string;
   items: PracticeReviewItem[];
-  /** Reference 10-90 estimate; only a finished mock test has one. */
+  /** Reference estimate; only a finished mock test has one. */
   estimatedScores: EstimatedScores | null;
   /** TASK, SKILL or MOCK_TEST; null from servers that predate kinds. */
   kind: string | null;
@@ -105,8 +105,10 @@ export interface PracticeProgressEntry {
   scoringFailedCount: number;
   /** The failed answers the student can still send to the AI again. */
   retryableFailedCount: number;
-  /** Estimated overall score (10-90) of a completed mock test; null for any other session. */
+  /** Estimated overall score of a completed mock test; null for any other session. */
   estimatedOverall: number | null;
+  /** The scale the estimate is on; null when there is no estimate. */
+  estimatedScale: ScoreScale | null;
 }
 
 export interface PracticeProgress {
@@ -222,5 +224,6 @@ function normalizeProgressEntry(value: unknown): PracticeProgressEntry | null {
     scoringFailedCount: asNumber(record.scoringFailedCount, 0),
     retryableFailedCount: asNumber(record.retryableFailedCount, 0),
     estimatedOverall: asNullableNumber(record.estimatedOverall),
+    estimatedScale: normalizeScoreScale(record.estimatedScale),
   };
 }

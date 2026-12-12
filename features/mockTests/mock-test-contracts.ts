@@ -2,13 +2,21 @@ import { asArray, asNullableNumber, asNumber, asRecord, asString } from "@/featu
 
 export type MockAttemptStatus = "OVERVIEW" | "IN_PROGRESS" | "COMPLETED" | "EXPIRED";
 
+/** Lowest and highest score the platform's formula can give; for display only. */
+export interface ScoreScale {
+  min: number;
+  max: number;
+}
+
 export interface MockTestAttempt {
   sessionPublicId: string;
   status: MockAttemptStatus;
   answeredItemCount: number;
   totalItemCount: number;
-  /** 10-90 reference estimate, only once the attempt is complete and scored. */
+  /** Reference estimate, only once the attempt is complete and scored. */
   estimatedOverall: number | null;
+  /** The scale the estimate is on; null when there is no estimate. */
+  estimatedScale: ScoreScale | null;
 }
 
 export interface MockTest {
@@ -20,7 +28,7 @@ export interface MockTest {
   latestAttempt: MockTestAttempt | null;
 }
 
-/** Reference-only 10-90 estimate of a finished mock test; a skill is null until it has a scored task type. */
+/** Reference-only estimate of a finished mock test; a skill is null until it has a scored task type. */
 export interface EstimatedScores {
   overall: number | null;
   speaking: number | null;
@@ -36,6 +44,13 @@ function normalizeStatus(value: unknown): MockAttemptStatus | null {
   return value === "OVERVIEW" || value === "IN_PROGRESS" || value === "COMPLETED" || value === "EXPIRED" ? value : null;
 }
 
+export function normalizeScoreScale(value: unknown): ScoreScale | null {
+  const record = asRecord(value);
+  const min = asNullableNumber(record.min);
+  const max = asNullableNumber(record.max);
+  return min !== null && max !== null && max > min ? { min, max } : null;
+}
+
 function normalizeAttempt(value: unknown): MockTestAttempt | null {
   const record = asRecord(value);
   const status = normalizeStatus(record.status);
@@ -47,6 +62,7 @@ function normalizeAttempt(value: unknown): MockTestAttempt | null {
     answeredItemCount: Math.max(0, asNumber(record.answeredItemCount, 0)),
     totalItemCount: Math.max(0, asNumber(record.totalItemCount, 0)),
     estimatedOverall: asNullableNumber(record.estimatedOverall),
+    estimatedScale: normalizeScoreScale(record.estimatedScale),
   };
 }
 
