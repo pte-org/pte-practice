@@ -20,7 +20,7 @@ interface EstimatedScoresProps {
 }
 
 /**
- * Reference 10-90 estimate of a finished mock test; always labelled as unofficial. Each skill is also a filter for the
+ * Reference estimate of a finished mock test; always labelled as unofficial. Each skill is also a filter for the
  * questions of that section. The score itself can draw on task types of other sections too.
  */
 export function EstimatedScores({ scores, compact = false, selectedSections, availableSections, onToggleSection }: EstimatedScoresProps) {

@@ -81,7 +81,7 @@ export function MockTestListView() {
                     {action === "CONTINUE" && attempt
                       ? <span className="chip">{attempt.answeredItemCount}/{attempt.totalItemCount}</span> : null}
                     {action === "RETAKE" && attempt?.estimatedOverall != null
-                      ? <Tooltip className={`chip score-badge-${estimateTone(attempt.estimatedOverall)}`} text={t("progress.estimateHint")}>
+                      ? <Tooltip className={`chip score-badge-${estimateTone(attempt.estimatedOverall, attempt.estimatedScale)}`} text={t("progress.estimateHint")}>
                         {t("mockTests.estimatedScore")} {attempt.estimatedOverall}</Tooltip> : null}
                   </span>
                 </span>

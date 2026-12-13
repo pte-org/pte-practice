@@ -16,7 +16,7 @@ const entry = (id: string, status: string, kind: string | null) => ({
 }) as never;
 const mock = (n: number, status?: string) => ({
   publicId: `m${n}`, title: `Mock ${n}`, sequenceNo: n, itemCount: 65, estimatedMinutes: 135,
-  latestAttempt: status ? { sessionPublicId: `s${n}`, status, answeredItemCount: 23, totalItemCount: 65, estimatedOverall: null } : null,
+  latestAttempt: status ? { sessionPublicId: `s${n}`, status, answeredItemCount: 23, totalItemCount: 65, estimatedOverall: null, estimatedScale: null } : null,
 }) as never;
 
 describe("buildRecommendations", () => {

@@ -14,22 +14,20 @@ interface EntryScoreBadgeProps {
   insideLink?: boolean;
 }
 
-/** Top of the 10-90 scale a mock test is estimated on. */
-const ESTIMATE_MAX = 90;
-
 /**
- * Score of a finished session in the history: a mock test shows its 10-90 estimate ("30/90", the same number as its
- * review), any other session the mean of its scored answers ("51%"). A session in progress shows none.
+ * Score of a finished session in the history: a mock test shows its estimate out of the
+ * top of its scale ("30/90", the same number as its review), any other session the mean of its scored answers ("51%"). A session in progress shows none.
  */
 export const EntryScoreBadge = ({ entry, insideLink = false }: EntryScoreBadgeProps): ReactElement | null => {
   const { t } = useTranslation();
   if (isEntryInProgress(entry)) return null;
   if (entry.kind === "MOCK_TEST") {
-    if (entry.estimatedOverall === null) return null;
+    const { estimatedOverall, estimatedScale } = entry;
+    if (estimatedOverall === null) return null;
     return (
-      <Tooltip className={`score-badge score-badge-${estimateTone(entry.estimatedOverall)}`} text={t("progress.estimateHint")}
+      <Tooltip className={`score-badge score-badge-${estimateTone(estimatedOverall, estimatedScale)}`} text={t("progress.estimateHint")}
         focusable={!insideLink}>
-        {entry.estimatedOverall}/{ESTIMATE_MAX}
+        {estimatedScale ? `${estimatedOverall}/${estimatedScale.max}` : estimatedOverall}
       </Tooltip>
     );
   }
