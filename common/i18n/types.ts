@@ -157,6 +157,12 @@ export interface LocaleDict {
     wordMarks: string;
     omittedWords: string;
     insertedWords: string;
+    evidence: string;
+    azureMeasure: string;
+    bandRange: string;
+    bandTop: string;
+    bandBottom: string;
+    contentCount: string;
     audioPrompt: string;
     imagePrompt: string;
     wordCount: string;

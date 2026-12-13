@@ -12,6 +12,9 @@ const scored: PracticeItemResult = {
   feedback: "Khá tốt.", transcript: "Solar power", failureCode: null, retryable: false, scoredAt: null,
   feedbackDetail: {
     traitReasons: { PRONUNCIATION: "Phát âm rõ." },
+    traitEvidence: {},
+    speechMeasures: {},
+    contentCount: null,
     tips: ["Đọc theo cụm từ."],
     wordMarks: [{ word: "annual", mark: "OMITTED" }, { word: "very", mark: "INSERTED" }],
   },
@@ -28,6 +31,24 @@ describe("AnswerFeedback", () => {
     expect(html).toContain("answer-feedback-word-omitted\">annual");
     expect(html).toContain("answer-feedback-word-inserted\">very");
     expect(html).toContain("Đọc theo cụm từ.");
+  });
+
+  it("shows what each level rests on: quoted words, the Azure score between its cut-offs, the counted words", () => {
+    const html = render(<AnswerFeedback result={{ ...scored, feedbackDetail: { ...scored.feedbackDetail!,
+      traitEvidence: { PRONUNCIATION: "solar power" },
+      speechMeasures: { PRONUNCIATION: { value: 72, band: 4, from: 65, below: 80 },
+        ORAL_FLUENCY: { value: 91.5, band: 5, from: 80, below: null } },
+      contentCount: { wordCount: 7, achieved: 5, replacements: 1, omissions: 1, insertions: 0 } } }} />);
+    expect(html).toContain("solar power");
+    expect(html).toContain("Azure measured 72/100 → within 65 to below 80 in the scoring criteria → level 4.");
+    expect(html).toContain("Azure measured 91.5/100 → 80 or above in the scoring criteria → level 5.");
+    expect(html).toContain("Word count: 5/7 words credited · 1 misread · 1 left out · 0 added.");
+  });
+
+  it("shows only the Azure score of a result scored before its cut-offs were stored", () => {
+    const html = render(<AnswerFeedback result={{ ...scored, feedbackDetail: { ...scored.feedbackDetail!,
+      speechMeasures: { PRONUNCIATION: { value: 72, band: null, from: null, below: null } } } }} />);
+    expect(html).toContain("Azure measured 72/100<");
   });
 
   it("renders nothing for a result scored before feedback existed", () => {
