@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { AppIcon, PasswordField } from "@/common/components";
+import { AppIcon, PasswordField, useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { TranslationKey } from "@/common/i18n";
 import { createPracticeApiClient } from "@/features/practice/api";
@@ -19,6 +19,7 @@ interface ChangePasswordFormProps {
 /** First sign-in with a roster password: the student must replace it before entering practice. */
 export function ChangePasswordForm({ currentPassword, onChanged, onCancel }: ChangePasswordFormProps) {
   const { t } = useTranslation();
+  const { showToast } = useToast();
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,7 +43,8 @@ export function ChangePasswordForm({ currentPassword, onChanged, onCancel }: Cha
       // Let the student see the confirmation before the page moves on.
       window.setTimeout(onChanged, PASSWORD_CHANGED_NOTICE_MS);
     } catch {
-      setErrorKey("auth.changePasswordError");
+      // The password rules stay on the form; a refused change is reported as a toast.
+      showToast(t("auth.changePasswordError"), { tone: "error" });
       setIsSubmitting(false);
     }
   }
