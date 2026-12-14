@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactElement } from "react";
-import { AppIcon, Button, PasswordField } from "@/common/components";
+import { AppIcon, Button, PasswordField, useToast } from "@/common/components";
 import { useTranslation, type TranslationKey } from "@/common/i18n";
 import { newPasswordError } from "@/features/auth/password-rules";
 import { buildChangePasswordBody } from "@/features/auth/change-password-body";
@@ -26,6 +26,7 @@ function refusalText(error: unknown, t: (key: TranslationKey) => string): string
 /** Changing the password from Settings: the same three fields, checks and order as the tenant portal's form. */
 export const PasswordSettings = (): ReactElement => {
   const { t } = useTranslation();
+  const { showToast } = useToast();
   const [open, setOpen] = useState(false);
   const [isChanged, setIsChanged] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
@@ -66,7 +67,8 @@ export const PasswordSettings = (): ReactElement => {
       close();
       setIsChanged(true);
     } catch (failure) {
-      setError(refusalText(failure, t));
+      // The password rules stay on the form; a refused change is reported as a toast.
+      showToast(refusalText(failure, t), { tone: "error" });
     } finally {
       setIsSubmitting(false);
     }

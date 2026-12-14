@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
+import { useToast } from "@/common/components";
 import { useTranslation, type TranslationKey } from "@/common/i18n";
 import { AVATAR_GENDERS, type AvatarGender } from "@/features/practice/avatar/avatar";
 import { StudentAvatar } from "@/features/practice/avatar/StudentAvatar";
@@ -15,11 +16,10 @@ const AVATAR_LABELS: Record<AvatarGender, TranslationKey> = {
 export const AvatarSettings = (): ReactElement => {
   const { t } = useTranslation();
   const { gender, choose } = useStudentAvatar();
-  const [failed, setFailed] = useState(false);
+  const { showToast } = useToast();
 
   const pick = (next: AvatarGender): void => {
-    setFailed(false);
-    choose(next).catch(() => setFailed(true));
+    choose(next).catch(() => showToast(t("settings.avatarSaveError"), { tone: "error" }));
   };
 
   return (
@@ -34,7 +34,6 @@ export const AvatarSettings = (): ReactElement => {
           </label>
         ))}
       </div>
-      {failed ? <p className="form-error" role="alert">{t("settings.avatarSaveError")}</p> : null}
     </section>
   );
 };

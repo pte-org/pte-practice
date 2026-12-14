@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { ToastProvider } from "@/common/components";
 import { LocaleProvider } from "@/common/i18n";
 import { ThemeProvider } from "@/common/providers/ThemeProvider";
 import { StudentSettings } from "@/features/settings/StudentSettings";
@@ -25,7 +26,7 @@ describe("student settings", () => {
   });
 
   it("embeds background controls directly without creating a second dialog", () => {
-    const html = renderToStaticMarkup(<LocaleProvider><AppearanceSettings value={DEFAULT_APPEARANCE} /></LocaleProvider>);
+    const html = renderToStaticMarkup(<LocaleProvider><ToastProvider><AppearanceSettings value={DEFAULT_APPEARANCE} /></ToastProvider></LocaleProvider>);
     expect(html).toContain('type="file"');
     // The sliders live behind the folded "Advanced" group, so only its toggle is in the first render.
     expect(html).toContain("Advanced");
