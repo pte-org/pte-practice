@@ -20,9 +20,11 @@ export function AnswerFeedback({ result }: AnswerFeedbackProps) {
   const { t } = useTranslation();
   const detail = result.feedbackDetail;
   if (!detail) return null;
-  // A trait is listed when anything explains it: a reason, quoted evidence, or a measured input.
-  const traits = [...new Set([...Object.keys(detail.traitReasons), ...Object.keys(detail.traitEvidence),
-    ...Object.keys(detail.speechMeasures), ...(detail.contentCount ? ["CONTENT"] : [])])];
+  // A trait is listed when anything explains it: its score, a reason, quoted evidence, or a measured input,
+  // so no trait's score drops out of sight.
+  const traits = [...new Set([...Object.keys(result.subScores), ...Object.keys(detail.traitReasons),
+    ...Object.keys(detail.traitEvidence), ...Object.keys(detail.speechMeasures),
+    ...(detail.contentCount ? ["CONTENT"] : [])])];
   // Only the trait's share is named, never how the traits add up to the score: the weights stay internal.
   const focus = weakestTrait(result.subScores, result.subScoreMax);
   return (

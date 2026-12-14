@@ -102,7 +102,7 @@ describe("TaskActionButtons", () => {
 });
 
 describe("SkillTaskRow", () => {
-  it("renders task name, answered count, score badge, and action buttons", () => {
+  it("renders task name, answered count, level ring, and action buttons", () => {
     const html = renderWithLocale(
       <SkillTaskRow
         task={sampleTask}
@@ -112,7 +112,9 @@ describe("SkillTaskRow", () => {
     );
 
     expect(html).toContain("Read Aloud");
-    expect(html).toContain("score-badge");
+    expect(html).toContain("skill-task-ring");
+    expect(html).toContain("skill-task-level-");
+    expect(html).not.toContain("score-badge");
     expect(html).toContain("skill-task-actions");
   });
 
@@ -142,7 +144,7 @@ describe("SkillTaskRow", () => {
     expect(html).toContain("state-badge-locked");
   });
 
-  it("hides score-badge when task has no score yet (null)", () => {
+  it("shows no level when task has no score yet (null)", () => {
     const html = renderWithLocale(
       <SkillTaskRow
         task={{ ...sampleTask, averageScore: null }}
@@ -151,7 +153,7 @@ describe("SkillTaskRow", () => {
       />
     );
 
-    expect(html).not.toContain("score-badge");
+    expect(html).not.toContain("skill-task-level-");
   });
 });
 
