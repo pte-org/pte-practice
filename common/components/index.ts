@@ -30,6 +30,7 @@ export type { ProgressRingProps, ProgressRingTone, ProgressRingVariant } from ".
 export { Stepper } from "./Stepper";
 export type { StepItem, StepperProps } from "./Stepper";
 export { ToastProvider, useToast, DEFAULT_TOAST_DURATION_MS } from "./Toast";
+export { useToastOnChange } from "./useToastOnChange";
 export type { ShowToastOptions, ToastTone } from "./Toast";
 export { Tooltip } from "./Tooltip";
 export { ScoreGauge } from "./ScoreGauge";

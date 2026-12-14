@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactElement } from "react";
-import { AppIcon, CollapsibleSection } from "@/common/components";
+import { AppIcon, CollapsibleSection, useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { BACKGROUND_BLUR_OPTIONS, GLASS_OPACITY_OPTIONS } from "./constants";
 import { BackgroundImageError, prepareBackground } from "./prepareBackground";
@@ -18,8 +18,14 @@ export const AppearanceSettings = ({ value, onBusyChange }: AppearanceSettingsPr
   const imageRequest = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => () => { imageRequest.current += 1; }, []);
+  const { showToast } = useToast();
+  // A picture the browser cannot use is explained beside the picker; a failed save is a toast.
+  const storeResult = (saved: boolean): void => {
+    if (saved) setError(null);
+    else showToast(t("appearance.storageError"), { tone: "error" });
+  };
   const update = (patch: Partial<PracticeAppearance>): void => {
-    setError(saveAppearance({ ...value, ...patch }) ? null : t("appearance.storageError"));
+    storeResult(saveAppearance({ ...value, ...patch }));
   };
   const selectFile = async (file: File): Promise<void> => {
     const request = ++imageRequest.current;
@@ -94,7 +100,7 @@ export const AppearanceSettings = ({ value, onBusyChange }: AppearanceSettingsPr
             <label className="practice-appearance-focus"><input type="checkbox" checked={value.focus}
               onChange={(event) => update({ focus: event.target.checked })} />{t("appearance.focus")}</label>
           </CollapsibleSection>
-          <button type="button" className="text-button" onClick={() => setError(resetAppearance() ? null : t("appearance.storageError"))}>
+          <button type="button" className="text-button" onClick={() => storeResult(resetAppearance())}>
             {t("appearance.reset")}
           </button>
         </fieldset>

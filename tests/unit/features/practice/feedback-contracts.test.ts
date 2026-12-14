@@ -10,7 +10,18 @@ describe("answer feedback contract", () => {
       traitReasons: { CONTENT: "Đủ ý.", ORAL_FLUENCY: " ", GRAMMAR: 3 },
       tips: ["Nói chậm lại.", "", 4],
       wordMarks: [{ word: "of", mark: "OMITTED" }, { word: "x", mark: "SUBSTITUTED" }, { mark: "INSERTED" }],
-    })).toEqual({ traitReasons: { CONTENT: "Đủ ý." }, tips: ["Nói chậm lại."], wordMarks: [{ word: "of", mark: "OMITTED" }] });
+    })).toEqual({ traitReasons: { CONTENT: "Đủ ý." }, traitEvidence: {}, speechMeasures: {}, contentCount: null,
+      tips: ["Nói chậm lại."], wordMarks: [{ word: "of", mark: "OMITTED" }] });
+  });
+
+  it("keeps quoted evidence, measured Azure scores and the Read Aloud word count", () => {
+    expect(normalizeAnswerFeedback({
+      traitEvidence: { CONTENT: "solar power", ORAL_FLUENCY: "" },
+      speechMeasures: { PRONUNCIATION: { value: 72, band: 4, from: 65, below: 80 }, ORAL_FLUENCY: { value: "x" } },
+      contentCount: { wordCount: 7, achieved: 5, replacements: 1 },
+    })).toEqual({ traitReasons: {}, traitEvidence: { CONTENT: "solar power" },
+      speechMeasures: { PRONUNCIATION: { value: 72, band: 4, from: 65, below: 80 } },
+      contentCount: { wordCount: 7, achieved: 5, replacements: 1, omissions: 0, insertions: 0 }, tips: [], wordMarks: [] });
   });
 
   it("is absent when the scorer wrote nothing", () => {

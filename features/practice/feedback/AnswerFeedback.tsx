@@ -6,6 +6,7 @@ import type { PracticeItemResult } from "../contracts";
 import type { WordMark } from "../feedback-contracts";
 import { formatSubScore, subScoreLabel } from "../score-labels";
 import { weakestTrait } from "../weakest-trait";
+import { TraitBasis } from "./TraitBasis";
 
 interface AnswerFeedbackProps {
   result: PracticeItemResult;
@@ -19,14 +20,16 @@ export function AnswerFeedback({ result }: AnswerFeedbackProps) {
   const { t } = useTranslation();
   const detail = result.feedbackDetail;
   if (!detail) return null;
-  const reasons = detail.traitReasons;
-  // Every scored trait gets a row, with its reason when the scorer gave one, so no trait's score drops out of sight.
-  const traits = [...new Set([...Object.keys(result.subScores), ...Object.keys(reasons)])];
+  // A trait is listed when anything explains it: its score, a reason, quoted evidence, or a measured input,
+  // so no trait's score drops out of sight.
+  const traits = [...new Set([...Object.keys(result.subScores), ...Object.keys(detail.traitReasons),
+    ...Object.keys(detail.traitEvidence), ...Object.keys(detail.speechMeasures),
+    ...(detail.contentCount ? ["CONTENT"] : [])])];
   // Only the trait's share is named, never how the traits add up to the score: the weights stay internal.
   const focus = weakestTrait(result.subScores, result.subScoreMax);
   return (
     <div className="answer-feedback" data-testid="answer-feedback">
-      {Object.keys(reasons).length > 0 ? (
+      {traits.length > 0 ? (
         <section className="inline-result-section answer-feedback-section-traits">
           <h4>{t("score.traitReasons")}</h4>
           {focus ? (
@@ -42,7 +45,9 @@ export function AnswerFeedback({ result }: AnswerFeedbackProps) {
                 {result.subScores[trait] !== undefined
                   ? <span className="answer-feedback-band">{formatSubScore(result.subScores[trait],
                     result.subScoreMax?.[trait])}</span> : null}
-                {reasons[trait] ? <p>{reasons[trait]}</p> : null}
+                {detail.traitReasons[trait] ? <p>{detail.traitReasons[trait]}</p> : null}
+                <TraitBasis trait={trait} evidence={detail.traitEvidence[trait]}
+                  measure={detail.speechMeasures[trait]} content={detail.contentCount} />
               </li>
             ))}
           </ul>
