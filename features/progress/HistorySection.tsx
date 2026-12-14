@@ -3,7 +3,7 @@
 import { useState, type ReactElement } from "react";
 import { CollapsibleSection, Tabs } from "@/common/components";
 import { useTranslation, type TranslationKey } from "@/common/i18n";
-import type { PracticeProgressEntry } from "@/features/practice/contracts";
+import type { PracticeCatalogSection, PracticeProgressEntry } from "@/features/practice/contracts";
 import { HISTORY_FILTERS, HISTORY_PAGE_SIZE, historyFilterCounts, matchesHistoryFilter, type HistoryFilter } from "./history-filter";
 import { HistoryRow } from "./HistoryRow";
 
@@ -18,9 +18,10 @@ interface HistorySectionProps {
   entries: readonly PracticeProgressEntry[];
   ready: boolean;
   taskName: (code: string) => string;
+  sections?: readonly PracticeCatalogSection[];
 }
 
-export const HistorySection = ({ entries, ready, taskName }: HistorySectionProps): ReactElement => {
+export const HistorySection = ({ entries, ready, taskName, sections }: HistorySectionProps): ReactElement => {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<HistoryFilter>("ALL");
   const [limit, setLimit] = useState(HISTORY_PAGE_SIZE);
@@ -42,7 +43,7 @@ export const HistorySection = ({ entries, ready, taskName }: HistorySectionProps
           {visible.length === 0 ? <p className="catalog-note">{t("progress.historyFilterEmpty")}</p> : (
             <ul className="card card-flush history-list">
               {visible.slice(0, limit).map((entry) => (
-                <HistoryRow key={entry.sessionPublicId} entry={entry} taskName={taskName} />
+                <HistoryRow key={entry.sessionPublicId} entry={entry} taskName={taskName} sections={sections} />
               ))}
             </ul>
           )}

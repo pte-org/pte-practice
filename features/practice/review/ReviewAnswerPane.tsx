@@ -64,7 +64,8 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
           </p>
         </section>
       ) : null}
-      <section className="review-block review-block-answer">
+      {/* A skipped question has no answer to show: the question card says it was skipped instead. */}
+      {item.status !== "ANSWERED" ? null : <section className="review-block review-block-answer">
         <h4>{t("review.answerPane")}</h4>
         {choice ? (
           <ChoiceOptionList options={choice.options} selected={choice.selected} multiple={choice.multiple} disabled
@@ -72,7 +73,7 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
         ) : blanks ? <BlankRowList rows={blanks} />
           : paragraphs ? <OrderedParagraphList paragraphs={paragraphs} />
             : dictation ? <DictationComparison words={dictation} /> : <SavedAnswerView item={item} api={api} />}
-      </section>
+      </section>}
     </>
   );
 };

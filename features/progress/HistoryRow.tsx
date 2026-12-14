@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import type { ReactElement } from "react";
+import { ProgressRing, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
-import type { PracticeProgressEntry } from "@/features/practice/contracts";
+import { ActivityIcon, entrySection } from "@/features/home/ActivityIcon";
+import { MOCK_TEST_KIND } from "@/features/practice/constants";
+import type { PracticeCatalogSection, PracticeProgressEntry } from "@/features/practice/contracts";
+import { toneForSection } from "@/features/practice/icon-tones";
 import { PRACTICE_ROUTES } from "@/features/practice/constants";
 import { reviewHref } from "@/features/practice/review-return";
 import { sessionDisplayName } from "@/features/practice/presentation";
@@ -13,12 +17,14 @@ import { entryStatusLabel, isEntryInProgress } from "./history-filter";
 interface HistoryRowProps {
   entry: PracticeProgressEntry;
   taskName: (code: string) => string;
+  /** The catalog, to name the skill of a task type for its icon and colour; without it the icon is the skill's own. */
+  sections?: readonly PracticeCatalogSection[];
   /** The button text; by default "Tiếp tục" for a live session and "Xem lại" for a finished one. */
   actionLabel?: string;
 }
 
-/** One practice session: name, date, answered count, scoring badges, score and the button that opens it. */
-export const HistoryRow = ({ entry, taskName, actionLabel }: HistoryRowProps): ReactElement => {
+/** One practice session: its icon, name, date, answered count, scoring badges, score and the button that opens it. */
+export const HistoryRow = ({ entry, taskName, sections = [], actionLabel }: HistoryRowProps): ReactElement => {
   const { t } = useTranslation();
   const inProgress = isEntryInProgress(entry);
   const targetUrl = inProgress
@@ -32,6 +38,7 @@ export const HistoryRow = ({ entry, taskName, actionLabel }: HistoryRowProps): R
 
   return (
     <li className="history-row">
+      <HistoryIcon entry={entry} sections={sections} />
       <Link className="history-copy history-row-link" href={targetUrl}>
         <strong>{sessionDisplayName(entry, taskName, t)}</strong>
         <span>{formatDate(entry.completedAt ?? entry.lastActivityAt ?? entry.startedAt)} · {entry.answeredItemCount}/{entry.totalItemCount} · {t(entryStatusLabel(entry))}</span>
@@ -42,6 +49,29 @@ export const HistoryRow = ({ entry, taskName, actionLabel }: HistoryRowProps): R
         {actionLabel ?? (inProgress ? t("progress.resume") : t("progress.review"))}
       </Link>
     </li>
+  );
+};
+
+/**
+ * The task's or skill's icon. A session with answers gets a ring in the skill's colour filled by how many of its
+ * questions are answered; one with none keeps the bare icon. A mock test's emblem shows its own progress.
+ */
+const HistoryIcon = ({ entry, sections }: { entry: PracticeProgressEntry; sections: readonly PracticeCatalogSection[] }): ReactElement => {
+  const { t } = useTranslation();
+  const icon = <ActivityIcon entry={entry} sections={sections} />;
+  if (entry.kind === MOCK_TEST_KIND) return <span className="history-icon">{icon}</span>;
+  const done = t("presentation.ringDone").replace("{answered}", String(entry.answeredItemCount))
+    .replace("{total}", String(entry.totalItemCount));
+  return (
+    <span className="history-icon skill-task-ring" data-icon-tone={toneForSection(entrySection(entry, sections))}>
+      {entry.answeredItemCount > 0 && entry.totalItemCount > 0 ? (
+        <Tooltip text={done}>
+          <ProgressRing label={done} variant="progress" value={entry.answeredItemCount} max={entry.totalItemCount} size={44} thickness={3}>
+            {icon}
+          </ProgressRing>
+        </Tooltip>
+      ) : icon}
+    </span>
   );
 };
 

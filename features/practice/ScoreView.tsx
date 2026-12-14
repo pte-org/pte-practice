@@ -5,6 +5,7 @@ import { useTranslation } from "@/common/i18n";
 import type { PracticeApiClient } from "./api";
 import type { PracticeItemResult } from "./contracts";
 import { formatSubScore, subScoreLabel } from "./score-labels";
+import { scoringFailureReason } from "./scoring-failure";
 import { AnswerFeedback } from "./feedback/AnswerFeedback";
 import { ScoringOrb } from "./feedback/ScoringOrb";
 import { ScoringRequest } from "./feedback/ScoringRequest";
@@ -13,6 +14,9 @@ import { useItemResult } from "./useItemResult";
 import { usePracticeScoringSwitch } from "./usePracticeScoringSwitch";
 
 export { formatSubScore, subScoreLabel };
+
+const hasTraitReasons = (result: PracticeItemResult): boolean =>
+  Object.keys(result.feedbackDetail?.traitReasons ?? {}).length > 0;
 
 interface ScoreViewProps {
   api: PracticeApiClient;
@@ -59,6 +63,8 @@ export function ScoreView({ api, sessionId, itemId, initial, compact = false, ca
     return (
       <div className={className} role="alert">
         <p>{t("score.failed")}</p>
+        {/* Say why, so the student knows whether to wait and retry or whether the answer itself was the problem. */}
+        <small>{t(scoringFailureReason(result.failureCode))}</small>
         {result.retryable ? (
           <button className="button button-outline button-pill" type="button" disabled={retrying} onClick={retryScoring}>
             {retrying ? t("score.retrying") : t("score.retry")}
@@ -84,7 +90,8 @@ export function ScoreView({ api, sessionId, itemId, initial, compact = false, ca
     <div className={className} data-testid="practice-score">
       {result.transcript ? <div className="score-transcript"><h3>{t("score.transcript")}</h3><p>{result.transcript}</p></div> : null}
       <div className="score-dial-wrap"><ScoreDial score={result.score} /></div>
-      {subScores.length > 0 ? (
+      {/* With per-trait reasons the feedback below lists every trait and its score, so the bare list would repeat it. */}
+      {subScores.length > 0 && !hasTraitReasons(result) ? (
         <div className="score-breakdown">
           <h3>{t("score.subScores")}</h3>
           <ul>{subScores.map(([key, value]) => (

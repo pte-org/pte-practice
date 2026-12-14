@@ -19,12 +19,14 @@ export function AnswerFeedback({ result }: AnswerFeedbackProps) {
   const { t } = useTranslation();
   const detail = result.feedbackDetail;
   if (!detail) return null;
-  const reasons = Object.entries(detail.traitReasons);
+  const reasons = detail.traitReasons;
+  // Every scored trait gets a row, with its reason when the scorer gave one, so no trait's score drops out of sight.
+  const traits = [...new Set([...Object.keys(result.subScores), ...Object.keys(reasons)])];
   // Only the trait's share is named, never how the traits add up to the score: the weights stay internal.
   const focus = weakestTrait(result.subScores, result.subScoreMax);
   return (
     <div className="answer-feedback" data-testid="answer-feedback">
-      {reasons.length > 0 ? (
+      {Object.keys(reasons).length > 0 ? (
         <section className="inline-result-section answer-feedback-section-traits">
           <h4>{t("score.traitReasons")}</h4>
           {focus ? (
@@ -34,13 +36,13 @@ export function AnswerFeedback({ result }: AnswerFeedbackProps) {
             </p>
           ) : null}
           <ul className="answer-feedback-reasons">
-            {reasons.map(([trait, reason]) => (
+            {traits.map((trait) => (
               <li key={trait}>
                 <strong>{subScoreLabel(trait)}</strong>
                 {result.subScores[trait] !== undefined
                   ? <span className="answer-feedback-band">{formatSubScore(result.subScores[trait],
                     result.subScoreMax?.[trait])}</span> : null}
-                <p>{reason}</p>
+                {reasons[trait] ? <p>{reasons[trait]}</p> : null}
               </li>
             ))}
           </ul>
