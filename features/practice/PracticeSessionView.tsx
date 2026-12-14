@@ -23,9 +23,7 @@ import { effectiveDraft, hasAnswer, parsePayload, sessionErrorMessage } from "./
 import { footerButtons } from "./session/footer-buttons";
 import { pendingResult, type HistoryItem } from "./session/session-history";
 import { checksOnSelect, hasVerdicts, showsAnswerCheck } from "./session/instant-feedback";
-import {
-  SessionCompleteCard, SessionErrorCard, SessionLoading,
-} from "./session/SessionStateCards";
+import { SessionErrorCard, SessionLoading } from "./session/SessionStateCards";
 import { FinishSessionButton } from "./session/FinishSessionButton";
 import { SessionTaskView, type MissingField } from "./session/SessionTaskView";
 import { useHeartbeat } from "./session/useHeartbeat";
@@ -51,7 +49,7 @@ export function PracticeSessionView() {
   const { showToast } = useToast();
   const online = useOnlineStatus();
   const [recorderBusy, setRecorderBusy] = useState(false);
-  const [confirm, setConfirm] = useState<null | "pause" | { words: number; min: number | null; max: number | null }>(null);
+  const [confirm, setConfirm] = useState<null | "pause" | "finish" | "finishEmpty" | { words: number; min: number | null; max: number | null }>(null);
   useLeaveGuard(recorderBusy || hasRecordingDrafts, () => showToast(t("session.exitBeforeLeaving"), { tone: "warning" }));
   const wasOnline = useRef(online);
   useEffect(() => {
@@ -261,12 +259,16 @@ export function PracticeSessionView() {
     });
   };
 
+  const skippedCount = history.filter((entry) => entry.isSkipped).length;
+
   const handleNext = () => {
     if (viewingHistoryIndex === null) { void skip(); return; }
     setViewingHistoryIndex(viewingHistoryIndex < history.length - 1 ? viewingHistoryIndex + 1 : null);
   };
 
   const handleSubmitAnswer = () => {
+    // Sending the last question ends the session and locks the skipped ones, so that is confirmed first.
+    if (buttons.finishes && skippedCount > 0) { setConfirm("finish"); return; }
     void submit();
   };
 
@@ -300,6 +302,13 @@ export function PracticeSessionView() {
 
   const retry = () => { if (!retryLastMutation()) reload(); };
 
+  // A finished session has one result screen, whichever way it ended: the review with the summary on top.
+  const finishedSessionId = state.phase === "completed" && viewingHistoryIndex === null ? state.session?.publicId : undefined;
+  const finishedOrigin = state.session ? sessionOrigin(state.session) : undefined;
+  useEffect(() => {
+    if (finishedSessionId) router.replace(reviewHref(finishedSessionId, finishedOrigin));
+  }, [finishedSessionId, finishedOrigin, router]);
+
   const session = state.session;
   if (state.phase === "loading") return <SessionLoading />;
   if (state.phase === "error") {
@@ -311,10 +320,7 @@ export function PracticeSessionView() {
 
   // A new session starts straight away: the mode was chosen before it was created, so there is no overview step.
   if (state.phase === "overview") return <SessionLoading />;
-  if (state.phase === "completed" && viewingHistoryIndex === null) {
-    return <SessionCompleteCard session={session} api={api} onBackHome={goHome}
-      onReview={() => router.push(reviewHref(session.publicId, sessionOrigin(session)))} />;
-  }
+  if (state.phase === "completed" && viewingHistoryIndex === null) return <SessionLoading />;
   const currentTask = activeTask;
   if (!currentTask) return <SessionLoading />;
 
@@ -324,11 +330,13 @@ export function PracticeSessionView() {
   const isScoring = activeHistoryItem?.result?.state === "SCORING";
   const currentDraft = effectiveDraft(currentTask, draftTaskId, draft);
   const activeValue = activeHistoryItem && isItemScored ? activeHistoryItem.answer : currentDraft;
+  const isLastItem = viewingHistoryIndex === null && session.currentTask !== null
+    && session.currentTask.orderIndex >= session.totalItemCount - 1;
   const buttons = footerButtons({
     viewingHistory: viewingHistoryIndex !== null, atFirstHistoryItem: viewingHistoryIndex === 0,
     historyLength: history.length, itemScored: isItemScored, isScoring,
     submitting: state.phase === "submitting", hasAnswer: hasAnswer(currentDraft),
-    instantFeedback: showsAnswerCheck(session, currentTask),
+    instantFeedback: showsAnswerCheck(session, currentTask), isLastItem,
   });
 
   const title = sessionDisplayName(session, (code) => (code === currentTask.taskCode ? currentTask.displayName : code), t);
@@ -357,10 +365,13 @@ export function PracticeSessionView() {
         onPrev={handlePrev}
         prevDisabled={buttons.prevDisabled}
         showSkip={buttons.showSkip}
-        onSkip={() => void skip()}
+        skipLabel={buttons.skipFinishes ? t("session.finish") : undefined}
+        // The last question left empty ends the session as well, so that is confirmed like any submit.
+        onSkip={() => { if (buttons.skipFinishes) setConfirm("finishEmpty"); else void skip(); }}
         showSubmit={buttons.showSubmit}
         submitDisabled={state.phase === "submitting"}
-        submitLabel={buttons.submitAdvances ? t(buttons.checksFirst ? "session.check" : "session.next") : t("session.submitAnswer")}
+        submitLabel={buttons.finishes ? t("session.finish")
+          : buttons.submitAdvances ? t(buttons.checksFirst ? "session.check" : "session.next") : t("session.submitAnswer")}
         onSubmitAnswer={handleSubmitAnswer}
         onTimeUp={handleTimeUp}
         readOnly={session.status === "COMPLETED" && viewingHistoryIndex !== null && !isItemScored}
@@ -387,12 +398,16 @@ export function PracticeSessionView() {
             && !hasAnswer(effectiveDraft(currentTask, draftTaskId, draft));
           if (untouched) void exitWithoutSaving(); else setConfirm("pause");
         }}
-        finishAction={session.kind === MOCK_TEST_KIND && session.timingMode === "TIMED" ? undefined : <FinishSessionButton api={api} sessionId={session.publicId} reviewFrom={sessionOrigin(session)} mockTest={session.kind === MOCK_TEST_KIND}
+        finishAction={isLastItem || (session.kind === MOCK_TEST_KIND && session.timingMode === "TIMED") ? undefined : <FinishSessionButton api={api} sessionId={session.publicId} reviewFrom={sessionOrigin(session)} mockTest={session.kind === MOCK_TEST_KIND}
           answeredCount={session.answeredItemCount} totalCount={session.totalItemCount} disabled={state.phase === "submitting" || recorderBusy || !online} />}
       />
       <ConfirmDialog open={confirm === "pause"} tone="accent" title={t("session.pauseTitle")} description={t("session.pauseDescription")}
         confirmLabel={t("session.pauseConfirm")} cancelLabel={t("session.exitWithoutSaving")} closeLabel={t("session.cancel")}
         onClose={closeConfirm} onCancel={() => void exitWithoutSaving()} onConfirm={() => { closeConfirm(); void saveAndExit(); }} />
+      <ConfirmDialog open={confirm === "finish" || confirm === "finishEmpty"} tone="warning" title={t("session.finishTitle")}
+        description={t("session.finishSkipped").replace("{n}", String(skippedCount + (confirm === "finishEmpty" ? 1 : 0)))}
+        confirmLabel={t("session.finish")} cancelLabel={t("session.finishBack")}
+        onClose={closeConfirm} onConfirm={() => { const empty = confirm === "finishEmpty"; closeConfirm(); void (empty ? skip() : submit()); }} />
       {confirm !== null && typeof confirm === "object" ? (
         <ConfirmDialog open tone="warning" title={t("session.wordsTitle").replace("{n}", String(confirm.words))}
           description={t("session.wordsDescription").replace("{min}", String(confirm.min ?? 0))

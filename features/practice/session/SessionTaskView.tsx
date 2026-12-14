@@ -61,6 +61,7 @@ interface SessionTaskViewProps {
   onPrev?: () => void;
   prevDisabled?: boolean;
   showSkip?: boolean;
+  skipLabel?: string;
   showSubmit?: boolean;
   submitDisabled?: boolean;
   submitLabel?: string;
@@ -143,7 +144,7 @@ export function SessionTaskView(props: SessionTaskViewProps) {
         finishAction={props.finishAction} />}
       footer={<SessionFooter
         busy={locked} showPrev={showPrev} onPrev={onPrev} prevDisabled={disabled.prev}
-        showSkip={props.showSkip} skipDisabled={disabled.skip} onSkip={props.onSkip}
+        showSkip={props.showSkip} skipLabel={props.skipLabel} skipDisabled={disabled.skip} onSkip={props.onSkip}
         showSubmit={props.showSubmit} submitDisabled={disabled.submit}
         submitLabel={props.submitLabel} onSubmit={props.onSubmitAnswer}
         showNext={props.showNext} nextDisabled={disabled.next}

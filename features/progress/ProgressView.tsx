@@ -10,7 +10,7 @@ import { usePracticeStart } from "@/features/practice/mode/usePracticeStart";
 import { usePractice } from "@/features/practice/PracticeProvider";
 import { formatScore, skillKey, taskDisplayName } from "@/features/practice/presentation";
 import { SkillTaskRow } from "@/features/practice/SkillTaskRow";
-import { latestActiveTaskSession } from "@/features/practice/task-session";
+import { latestActiveTaskSession, latestFinishedTaskSession } from "@/features/practice/task-session";
 import { AwaitingScoreSection } from "./AwaitingScoreSection";
 import { HistorySection } from "./HistorySection";
 import { progressMetrics } from "./progress-summary";
@@ -56,7 +56,7 @@ export const ProgressView = (): ReactElement => {
       </div>
       <p className="estimated-note" data-testid="progress-practice-note">{t("progress.practiceNote")}</p>
 
-      <AwaitingScoreSection entries={progress.entries} taskName={taskName} />
+      <AwaitingScoreSection entries={progress.entries} taskName={taskName} sections={sections} />
 
       <section className="home-section" aria-labelledby="by-skill-title">
         <h2 id="by-skill-title" className="section-title">{t("progress.bySkill")}</h2>
@@ -70,11 +70,7 @@ export const ProgressView = (): ReactElement => {
             <TabPanel id={`progress-${current.code}`} active>
               {current.taskTypes.map((task) => {
                 const activeSession = latestActiveTaskSession(progress.entries, task.code);
-                const completedSession = progress.entries.find(
-                  (entry) =>
-                    entry.taskCode === task.code &&
-                    (entry.status !== "IN_PROGRESS" && entry.sessionStatus !== "IN_PROGRESS"),
-                );
+                const completedSession = latestFinishedTaskSession(progress.entries, task);
                 return (
                   <SkillTaskRow
                     key={task.code}
@@ -93,7 +89,7 @@ export const ProgressView = (): ReactElement => {
         </div>
       </section>
 
-      <HistorySection entries={progress.entries} ready={loadState === "ready"} taskName={taskName} />
+      <HistorySection entries={progress.entries} ready={loadState === "ready"} taskName={taskName} sections={sections} />
       {dialog}
     </div>
   );

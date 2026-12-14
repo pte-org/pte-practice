@@ -10,7 +10,7 @@ import { toneForSection } from "@/features/practice/icon-tones";
 import { skillKey } from "@/features/practice/presentation";
 import { SkillTaskRow } from "@/features/practice/SkillTaskRow";
 import type { PracticeAccessState } from "@/features/practice/access-state";
-import { latestActiveTaskSession } from "@/features/practice/task-session";
+import { latestActiveTaskSession, latestFinishedTaskSession } from "@/features/practice/task-session";
 
 interface SkillTaskListProps {
   sections: PracticeCatalogSection[];
@@ -55,11 +55,7 @@ export const SkillTaskList = ({ sections, isPracticeUnlocked, onStartIntent, pro
             </div> : null}
             {section.taskTypes.map((task) => {
               const activeSession = latestActiveTaskSession(progressEntries ?? [], task.code);
-              const completedSession = progressEntries?.find(
-                (entry) =>
-                  entry.taskCode === task.code &&
-                  (entry.status !== "IN_PROGRESS" && entry.sessionStatus !== "IN_PROGRESS"),
-              );
+              const completedSession = latestFinishedTaskSession(progressEntries ?? [], task);
               return (
                 <SkillTaskRow
                   key={task.code}

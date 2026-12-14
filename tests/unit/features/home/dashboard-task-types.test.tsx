@@ -35,7 +35,8 @@ describe("home task-type practice", () => {
     expect(html).toContain('id="skill-WRITING"');
     expect(html).toContain('id="skill-READING"');
     expect(html).toContain('id="skill-LISTENING"');
-    expect(html).not.toContain('class="ring-root');
+    // The only rings are the progress rings around each task icon, never a skill-level start card.
+    expect(html.match(/class="ring-root/g)).toHaveLength(html.match(/class="skill-task-ring"/g)?.length ?? 0);
     expect(html).not.toContain("answers</span>");
     expect(html).not.toContain("dashboard-skill-action");
   });
