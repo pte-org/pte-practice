@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent, type ReactElement } from "react";
-import { Button } from "@/common/components";
+import { Button, useToastOnChange } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import type { ChatApi } from "./api";
 import { ChatComposer } from "./ChatComposer";
@@ -48,6 +48,7 @@ export function ChatPanel({ api, quota, setQuota, refreshQuota, unavailable = fa
     language: locale,
     onQuota: setQuota,
   });
+  useToastOnChange(state.errorKey, state.errorKey ? t(`chat.errors.${state.errorKey}`) : null, "error");
 
   useEffect(() => {
     // The layout read the quota when the page opened; do not ask again for a few seconds after that.
@@ -97,10 +98,6 @@ export function ChatPanel({ api, quota, setQuota, refreshQuota, unavailable = fa
         <div className="chat-notice" data-kind="error" role="alert">
           <p>{t(`chat.errors.${availabilityError}`)}</p>
           <Button variant="secondary" size="sm" onClick={() => void refreshQuota()}>{t("common.tryAgain")}</Button>
-        </div>
-      ) : state.errorKey ? (
-        <div className="chat-notice" data-kind="error" role="alert">
-          <p>{t(`chat.errors.${state.errorKey}`)}</p>
         </div>
       ) : null}
       <ChatQuotaNotice quota={quota} onExpired={refreshQuota} />

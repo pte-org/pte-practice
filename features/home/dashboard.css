@@ -132,16 +132,19 @@
 .dashboard-empty { display: flex; align-items: center; gap: 20px; }
 .dashboard-empty-icon { flex-shrink: 0; }
 .dashboard-empty p { margin-top: 4px; }
-.dashboard-task-types { scroll-margin-top: 96px; }
+/* Two cards side by side only when the section itself is wide enough, whatever the window's width. */
+.dashboard-task-types { scroll-margin-top: 96px; container: task-types / inline-size; }
 .dashboard-task-types .skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
 .dashboard-task-types .skill-group { border: 1px solid var(--line); border-radius: 16px; box-shadow: none; }
 .dashboard-task-types .skill-task-row { padding: 14px 16px; }
 .dashboard-task-types .skill-task-copy strong { white-space: normal; line-height: 1.5; }
 .dashboard-task-types .tabs { min-width: 0; }
-.dashboard-task-types .tabs-list { overflow-x: auto; max-width: 100%; }
+.dashboard-task-types .tabs-list { overflow-x: auto; max-width: 100%; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 @media (max-width: 1199px) {
   .main-content:has(.learning-dashboard) { padding: 24px; }
   .dashboard-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Once the sidebar no longer fits beside the task list it goes under the welcome, not under every task type. */
+  .learning-dashboard .workspace-layout-sidebar { order: -1; }
   .dashboard-welcome { padding: 28px; }
 }
 @media (max-width: 767px) {
@@ -200,4 +203,10 @@
 .learning-dashboard .skill-task-actions .task-new-set-button { width: 34px; min-width: 34px; padding: 0; gap: 0; justify-content: center; font-size: 0; }
 @media (max-width: 760px) {
   .learning-dashboard .skill-task-actions { flex-basis: auto; }
+}
+@container task-types (max-width: 880px) {
+  .dashboard-task-types .skill-groups { grid-template-columns: minmax(0, 1fr); }
+}
+@container skill-group (max-width: 480px) {
+  .learning-dashboard .skill-group .skill-task-actions { flex: 1 1 100%; }
 }

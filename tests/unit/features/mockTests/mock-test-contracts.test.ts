@@ -11,7 +11,15 @@ describe("normalizeMockTests", () => {
     expect(tests).toHaveLength(2);
     expect(tests[0].latestAttempt).toBeNull();
     expect(tests[1].latestAttempt).toEqual({ sessionPublicId: "s", status: "IN_PROGRESS", answeredItemCount: 5,
-      totalItemCount: 65, estimatedOverall: null });
+      totalItemCount: 65, estimatedOverall: null, estimatedScale: null });
+  });
+
+  it("reads the scale an estimate is on and drops one that is not a range", () => {
+    const attempt = (estimatedScale: unknown) => normalizeMockTests([{ publicId: "a",
+      latestAttempt: { sessionPublicId: "s", status: "COMPLETED", estimatedOverall: 42, estimatedScale } }])[0].latestAttempt;
+    expect(attempt({ min: 0, max: 50 })?.estimatedScale).toEqual({ min: 0, max: 50 });
+    expect(attempt({ min: 50, max: 50 })?.estimatedScale).toBeNull();
+    expect(attempt({ max: 50 })?.estimatedScale).toBeNull();
   });
 
   it("drops malformed entries and attempts instead of failing", () => {

@@ -1,5 +1,5 @@
 import { scoreTone } from "@/features/practice/presentation";
-import type { MockTest } from "./mock-test-contracts";
+import type { MockTest, ScoreScale } from "./mock-test-contracts";
 
 export type MockTestAction = "START" | "CONTINUE" | "RETAKE";
 
@@ -19,8 +19,12 @@ export function reviewableAttempt(test: MockTest): string | null {
   return readable ? attempt.sessionPublicId : null;
 }
 
-/** Tone of a 10-90 estimate, on the same low/mid/high limits as the 0-100 scores. */
-export const estimateTone = (estimate: number): ReturnType<typeof scoreTone> => scoreTone(((estimate - 10) / 80) * 100);
+/**
+ * Tone of an estimate by its place on its scale, on the same low/mid/high limits as the 0-100 scores; neutral when the
+ * scale is unknown.
+ */
+export const estimateTone = (estimate: number, scale: ScoreScale | null): ReturnType<typeof scoreTone> =>
+  scoreTone(scale ? ((estimate - scale.min) / (scale.max - scale.min)) * 100 : null);
 
 /** "2h 15m", "45m", "2h" - the estimated length shown on a row. */
 export function formatEstimatedDuration(minutes: number): string {

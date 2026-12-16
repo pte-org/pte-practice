@@ -1,14 +1,18 @@
 import type { PracticeReviewItem } from "../contracts";
 import { scoreTone } from "../presentation";
 
-/** The groups of the question chips, in legend order: scored (by the colour band of the score), answered without a score, no answer. */
-export const REVIEW_GROUPS = ["high", "mid", "low", "answered", "empty"] as const;
+/**
+ * The groups of the question chips, in legend order: scored (by the colour band of the score), answered and waiting
+ * for a score, answered but its scoring failed, no answer.
+ */
+export const REVIEW_GROUPS = ["high", "mid", "low", "answered", "failed", "empty"] as const;
 export type ReviewGroup = (typeof REVIEW_GROUPS)[number];
 
 export function reviewGroup(item: PracticeReviewItem): ReviewGroup {
   const tone = scoreTone(item.score);
   if (tone !== "none") return tone;
-  return item.status === "ANSWERED" ? "answered" : "empty";
+  if (item.status !== "ANSWERED") return "empty";
+  return item.result?.state === "FAILED" ? "failed" : "answered";
 }
 
 /** Chosen statuses and test sections ("READING"); within each an empty list means all, and a question must match both. */
@@ -29,9 +33,6 @@ const toggled = <T>(list: readonly T[], entry: T): T[] =>
 export function groupCount(items: readonly PracticeReviewItem[], sections: readonly string[], group: ReviewGroup): number {
   return items.filter((item) => inSections(item, sections) && reviewGroup(item) === group).length;
 }
-
-export const toggleGroup = (filter: ReviewFilter, group: ReviewGroup): ReviewFilter =>
-  ({ ...filter, groups: toggled(filter.groups, group) });
 
 /** Also turns off the statuses the new choice of sections has no question for, so the list never ends up empty. */
 export function toggleSection(items: readonly PracticeReviewItem[], filter: ReviewFilter, section: string): ReviewFilter {

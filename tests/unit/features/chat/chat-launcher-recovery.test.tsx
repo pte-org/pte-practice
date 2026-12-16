@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "@/common/components";
 import { LocaleProvider } from "@/common/i18n";
 import { ChatLayout } from "@/features/chat/ChatLayout";
 import { useChatLauncher } from "@/features/chat/ChatLauncher";
@@ -39,7 +40,7 @@ function SidebarPip(): ReactElement {
   return <div data-chat-connected={launcher !== null}><PipCompanion /></div>;
 }
 function renderWorkspace(): string {
-  return renderToStaticMarkup(<LocaleProvider><ChatLayout taskCode={null}><SidebarPip /></ChatLayout></LocaleProvider>);
+  return renderToStaticMarkup(<LocaleProvider><ToastProvider><ChatLayout taskCode={null}><SidebarPip /></ChatLayout></ToastProvider></LocaleProvider>);
 }
 
 describe("Pip chat availability recovery", () => {

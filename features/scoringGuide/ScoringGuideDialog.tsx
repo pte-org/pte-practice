@@ -28,7 +28,7 @@ interface ScoringGuideDialogProps {
 
 /**
  * "Cách chấm điểm": what a practice score is based on, in plain words, with the criteria of each speaking or writing
- * task type. It explains the levels and the 10-90 estimate but never the trait weights, which stay internal.
+ * task type. It explains the levels and the score estimate but never the trait weights, which stay internal.
  */
 export function ScoringGuideDialog({ open, onClose, initialTaskCode }: ScoringGuideDialogProps): ReactElement {
   const { t } = useTranslation();

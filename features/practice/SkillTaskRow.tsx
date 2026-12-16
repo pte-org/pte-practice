@@ -2,12 +2,13 @@
 
 import type { ReactElement } from "react";
 import type { PracticeAccessState } from "./access-state";
-import { DuoIcon, LockBadge, Tooltip } from "@/common/components";
+import { DuoIcon, LockBadge, ProgressRing, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { canStartPractice, type PracticeCatalogTask } from "./contracts";
 import { iconForTaskType } from "./icon-mapping";
 import { toneForSection } from "./icon-tones";
-import { formatScore, scoredQuestionsNeeded, scoreTone, taskDisplayName } from "./presentation";
+import { taskDisplayName } from "./presentation";
+import { taskRing } from "./task-ring";
 import { awaitingScoreCount, TaskActionButtons, type CompletedTaskSession } from "./TaskActionButtons";
 
 export interface SkillTaskRowProps {
@@ -47,13 +48,22 @@ export const SkillTaskRow = ({
       : state === "loading" || contentState === "loading" ? t("ui.accessChecking") : t("common.unavailableAction");
 
   const awaiting = awaitingScoreCount(completedSession);
-  const showAverage = task.averageScore !== null && Number.isFinite(task.averageScore)
-    && task.scoredQuestionCount >= scoredQuestionsNeeded(task.availableQuestionCount);
+  const ring = taskRing(task);
+  const ringDone = t("presentation.ringDone").replace("{answered}", String(ring.value)).replace("{total}", String(ring.max));
+  const ringHint = ring.level
+    ? `${ringDone} · ${t("presentation.ringLevel").replace("{level}", t(ring.level.label)).replace("{count}", String(task.scoredQuestionCount))}`
+    : `${ringDone} · ${t("presentation.ringNoLevel")}`;
 
   return (
     <div className={`skill-task-row ${className ?? ""}`.trim()}>
-      <span className="skill-task-icon" aria-hidden="true">
-        <DuoIcon name={iconForTaskType(task.code)} tone={toneForSection(task.section)} />
+      {/* How much of the task type is done, in the skill's own colour so every row of a skill matches. */}
+      <span className="skill-task-ring" data-icon-tone={toneForSection(task.section)}>
+        <Tooltip text={ringHint}>
+          <ProgressRing label={ringHint} variant={ring.value > 0 ? "progress" : "empty"} value={ring.value} max={ring.max}
+            size={48} thickness={3}>
+            <DuoIcon name={iconForTaskType(task.code)} tone={toneForSection(task.section)} size={20} />
+          </ProgressRing>
+        </Tooltip>
       </span>
       <span className="skill-task-copy">
         <strong>{taskDisplayName(task.code, task.displayName, t)}</strong>
@@ -64,6 +74,8 @@ export const SkillTaskRow = ({
             : task.answeredQuestionCount > 0
               ? `${task.answeredQuestionCount} ${t("presentation.answers")}`
               : t("presentation.statusPending")}
+          {/* How well it goes is a band in words, never a number: practice has no score. */}
+          {ring.level ? <> · <em className={`skill-task-level skill-task-level-${ring.level.band}`}>{t(ring.level.label)}</em></> : null}
         </span>
       </span>
       {awaiting > 0 ? (
@@ -71,11 +83,6 @@ export const SkillTaskRow = ({
       ) : null}
       {!canStart ? (
         state === "locked" ? <LockBadge locked label={blockedLabel} /> : <span className="quiet-note" role="status">{blockedLabel}</span>
-      ) : showAverage ? (
-        <Tooltip className={`score-badge score-badge-${scoreTone(task.averageScore)}`}
-          text={t("presentation.averageHint").replace("{count}", String(task.scoredQuestionCount))}>
-          {formatScore(task.averageScore)}
-        </Tooltip>
       ) : null}
       <TaskActionButtons
         task={task}

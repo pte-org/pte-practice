@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactElement } from "react";
-import { Button } from "@/common/components";
+import { Button, useToast } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { normalizeAssistantName, resetAssistantName, saveAssistantName } from "./assistant-name";
 import { ASSISTANT_NAME_MAX_LENGTH } from "./constants";
@@ -18,34 +18,30 @@ export function AssistantNameEditor({ onSaved, onCancel }: AssistantNameEditorPr
   const { t } = useTranslation();
   const customName = useAssistantName();
   const [draft, setDraft] = useState(customName ?? "");
-  const [failed, setFailed] = useState(false);
+  const { showToast } = useToast();
   const inputId = useId();
   const noticeId = useId();
-  const errorId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const normalized = normalizeAssistantName(draft);
   useEffect(() => { if (onCancel) inputRef.current?.focus(); }, [onCancel]);
   const save = (event: FormEvent) => {
     event.preventDefault();
     if (!normalized) return;
-    if (!saveAssistantName(normalized)) { setFailed(true); return; }
-    setFailed(false);
+    if (!saveAssistantName(normalized)) { showToast(t("chat.nameSaveError"), { tone: "error" }); return; }
     onSaved?.();
   };
   const reset = () => {
-    if (!resetAssistantName()) { setFailed(true); return; }
+    if (!resetAssistantName()) { showToast(t("chat.nameSaveError"), { tone: "error" }); return; }
     setDraft("");
-    setFailed(false);
     onSaved?.();
   };
   return (
     <form className="assistant-name-editor" onSubmit={save}>
       <label htmlFor={inputId}>{t("chat.assistantName")}</label>
       <input ref={inputRef} id={inputId} value={draft} placeholder={t("chat.title")} maxLength={ASSISTANT_NAME_MAX_LENGTH * 2}
-        aria-describedby={failed ? `${noticeId} ${errorId}` : noticeId} autoComplete="off"
-        onChange={(event) => { setDraft(event.target.value); setFailed(false); }} />
+        aria-describedby={noticeId} autoComplete="off"
+        onChange={(event) => setDraft(event.target.value)} />
       <p id={noticeId}>{formatChatText(t("chat.nameLocalNotice"), { limit: ASSISTANT_NAME_MAX_LENGTH })}</p>
-      {failed ? <p id={errorId} className="assistant-name-error" role="alert">{t("chat.nameSaveError")}</p> : null}
       <div className="assistant-name-actions">
         <Button type="submit" size="sm" disabled={!normalized}>{t("chat.saveName")}</Button>
         <Button variant="secondary" size="sm" onClick={reset}>{t("chat.resetName")}</Button>

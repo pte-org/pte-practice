@@ -6,14 +6,16 @@ import { LoadingState } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
 import { MOCK_TEST_KIND } from "./constants";
 import { createPracticeApiClient, errorText, PracticeApiError } from "./api";
-import type { PracticeItemResult, PracticeReview } from "./contracts";
-import { ReviewPager, ReviewQuestionNav } from "./review/ReviewPager";
+import type { PracticeItemResult, PracticeReview, PracticeSession } from "./contracts";
+import { ReviewPager } from "./review/ReviewPager";
+import { ReviewSidebar } from "./review/ReviewSidebar";
+import { statusGroups } from "./review/review-status";
 import { ReviewQuestion } from "./review/ReviewQuestion";
-import { filteredPositions, NO_REVIEW_FILTER, shownPositions, toggleGroup, toggleSection, type ReviewFilter } from "./review/review-filter";
+import { filteredPositions, NO_REVIEW_FILTER, shownPositions, toggleSection, type ReviewFilter } from "./review/review-filter";
 import { REVIEW_FROM_PARAM, reviewReturnTarget } from "./review-return";
 import { useActiveNav } from "@/features/shell/ActiveNav";
 import { EstimatedScores } from "../mockTests/EstimatedScores";
-import { MockTestScoringBar } from "./feedback/MockTestScoringBar";
+import { SessionResultSummary } from "./review/SessionResultSummary";
 import "./review/review.css";
 
 export function PracticeReviewView() {
@@ -26,6 +28,7 @@ export function PracticeReviewView() {
   useActiveNav(returnTarget.href);
   const api = useMemo(() => createPracticeApiClient(), []);
   const [review, setReview] = useState<PracticeReview | null>(null);
+  const [session, setSession] = useState<PracticeSession | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   const [filter, setFilter] = useState<ReviewFilter>(NO_REVIEW_FILTER);
@@ -35,6 +38,8 @@ export function PracticeReviewView() {
     void api.getReview(sessionId).then(setReview).catch((reason: unknown) => {
       setError((reason instanceof PracticeApiError && errorText(reason, t)) || t("review.loadError"));
     });
+    // Only names the session and offers "practise again"; the results stand without it.
+    void api.getSession(sessionId).then(setSession).catch(() => undefined);
   }, [api, sessionId, t]);
 
   // Keep each newer score in the loaded review: moving to another question and back must not show the old state.
@@ -60,30 +65,24 @@ export function PracticeReviewView() {
 
   return (
     <section className="practice-review" data-testid="practice-review">
-      <div className="page-heading">
-        <div><h1>{t("review.title")}</h1>
-          <p>{t("review.description")}</p></div>
-        <div className="review-heading-actions">
-          {isMockTest ? <MockTestScoringBar api={api} review={review} onReview={setReview} /> : null}
-          <button className="button button-outline button-pill" type="button" onClick={() => router.push(returnTarget.href)}>
-            {t(returnTarget.label)}
-          </button>
-        </div>
-      </div>
+      <SessionResultSummary api={api} review={review} session={session} isMockTest={isMockTest}
+        returnLabel={returnTarget.label} onBack={() => router.push(returnTarget.href)} onReview={setReview} />
       {review.estimatedScores ? (
         <EstimatedScores scores={review.estimatedScores} compact selectedSections={filter.sections}
           availableSections={review.items.map((item) => item.section.toUpperCase())}
           onToggleSection={(section) => applyFilter(toggleSection(review.items, filter, section))} />
       ) : null}
       {current ? (
-        <>
-          <ReviewQuestionNav items={review.items} positions={positions} index={index} filter={filter}
-            onSelect={setIndex} onToggleGroup={(group) => applyFilter(toggleGroup(filter, group))} />
-          {/* A new scoring state remounts the score so it starts from the review's latest result. */}
-          <ReviewQuestion key={`${current.publicId}:${current.result?.state ?? ""}`} item={current} sessionId={sessionId} api={api}
-            canRequestScoring={!isMockTest} onResultChange={(result) => updateResult(current.publicId, result)} />
-          <ReviewPager positions={positions} index={index} onSelect={setIndex} />
-        </>
+        <div className="review-layout">
+          <ReviewSidebar items={review.items} positions={positions} index={index} filter={filter} onSelect={setIndex}
+            onStatus={(status) => applyFilter({ ...filter, groups: statusGroups(status) })} />
+          <article className="review-detail">
+            {/* A new scoring state remounts the score so it starts from the review's latest result. */}
+            <ReviewQuestion key={`${current.publicId}:${current.result?.state ?? ""}`} item={current} sessionId={sessionId} api={api}
+              canRequestScoring={!isMockTest} onResultChange={(result) => updateResult(current.publicId, result)} />
+            <ReviewPager positions={positions} index={index} onSelect={setIndex} />
+          </article>
+        </div>
       ) : null}
     </section>
   );
