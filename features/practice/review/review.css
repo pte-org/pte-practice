@@ -111,10 +111,11 @@
 .review-status[aria-pressed="true"] .review-status-count { background: var(--accent-soft); color: var(--action); }
 .review-groups { display: grid; gap: 10px; }
 .review-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.review-group-head { display: flex; align-items: baseline; gap: 8px; padding: 8px 4px 4px; }
-.review-group-head strong { min-width: 0; flex: 1; overflow: hidden; color: var(--text); font-size: 0.84rem; font-weight: 700;
-  text-overflow: ellipsis; white-space: nowrap; }
-.review-group-head span { flex-shrink: 0; color: var(--muted); font-size: 0.74rem; }
+/* The task name wraps onto as many lines as it needs, so a long bilingual name is read in full; the count stays on its first line. */
+.review-group-head { display: flex; align-items: flex-start; gap: 8px; padding: 8px 4px 4px; }
+.review-group-head strong { min-width: 0; flex: 1; color: var(--text); font-size: 0.84rem; font-weight: 700;
+  line-height: 1.35; overflow-wrap: anywhere; }
+.review-group-head span { flex-shrink: 0; padding-top: 0.1em; color: var(--muted); font-size: 0.74rem; white-space: nowrap; }
 /* One question: its number in a circle coloured by where it stands, that standing in a word, its score when scored. */
 .review-row { --row-tone: var(--muted); --row-soft: var(--surface-raised); display: flex; width: 100%; align-items: center; gap: 10px;
   padding: 6px 8px 6px 6px; border: 1px solid transparent; border-radius: 10px; background: none; color: inherit; font: inherit;
