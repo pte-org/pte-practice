@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { stringArray } from "../answer-payloads";
 import { useLocale } from "../../../common/i18n/LocaleProvider";
 import type { TaskRendererProps } from "./RendererTypes";
@@ -13,10 +13,8 @@ export function OrderRenderer({ fixture, value, disabled = false, onChange }: Ta
   const order = hasSavedOrder ? savedOrder : paragraphs.map((item) => item.id);
   const byId = new Map(paragraphs.map((paragraph) => [paragraph.id, paragraph]));
 
-  // The shown order is the answer; keep the form value in step so a learner who submits as-is sends it.
-  useEffect(() => {
-    if (!hasSavedOrder && order.length > 0 && !disabled) onChange({ order });
-  }, [hasSavedOrder, order, disabled, onChange]);
+  // The shuffled order is not an answer: only the first drag or arrow press saves one. Until then the question has
+  // no answer, so the footer offers "Bỏ qua" and a quick click past it skips the question instead of sending the shuffle.
 
   // Dragging a row: `dragId` is the row in hand, `overId` the row it hovers (the dragged row lands in that slot).
   const [dragId, setDragId] = useState<string | null>(null);
