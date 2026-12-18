@@ -7,21 +7,36 @@ import type { PracticeApiClient } from "./api";
 import type { PracticeReview } from "./contracts";
 import { POLL_MAX_DELAY_MS, POLL_TIMEOUT_MS } from "./scoring-poll";
 
-/** Unscored and still-scoring answers of a review, from each answer's scoring state. */
-export function scoringCounts(review: PracticeReview): { unscored: number; scoring: number } {
-  let unscored = 0;
-  let scoring = 0;
+export interface ScoringCounts {
+  unscored: number;
+  scoring: number;
+  /** Failed answers that may still be scored again (a passing failure, attempts left). */
+  retryable: number;
+  /** Failed answers that can no longer be scored. */
+  notRetryable: number;
+}
+
+/** Unscored, still-scoring and failed answers of a review, from each answer's scoring state. */
+export function scoringCounts(review: PracticeReview): ScoringCounts {
+  const counts: ScoringCounts = { unscored: 0, scoring: 0, retryable: 0, notRetryable: 0 };
   for (const item of review.items) {
-    if (item.result?.state === "NONE") unscored += 1;
-    if (item.result?.state === "SCORING") scoring += 1;
+    const result = item.result;
+    if (result?.state === "NONE") counts.unscored += 1;
+    if (result?.state === "SCORING") counts.scoring += 1;
+    if (result?.state === "FAILED") {
+      if (result.retryable) counts.retryable += 1;
+      else counts.notRetryable += 1;
+    }
   }
-  return { unscored, scoring };
+  return counts;
 }
 
 export interface MockTestScoringControls {
   requesting: boolean;
   /** "Chấm điểm": queue every unscored answer, then refresh the review until none is scoring. A failure shows a toast. */
   scoreAll: () => void;
+  /** "Chấm lại các câu lỗi": queue again every failed answer that may still be retried, then watch as scoreAll does. */
+  retryFailed: () => void;
 }
 
 /**
@@ -63,9 +78,9 @@ export function useMockTestScoring(api: PracticeApiClient, review: PracticeRevie
     };
   }, [api, sessionId, scoring, watchRun]);
 
-  const scoreAll = useCallback(() => {
+  const start = useCallback((send: () => Promise<unknown>) => {
     setRequesting(true);
-    api.requestMockTestScoring(sessionId, locale)
+    send()
       .then(() => api.getReview(sessionId))
       .then((next) => {
         onReviewRef.current(next);
@@ -73,7 +88,12 @@ export function useMockTestScoring(api: PracticeApiClient, review: PracticeRevie
       })
       .catch(() => showToast(t("review.scoreAllError"), { tone: "error" }))
       .finally(() => setRequesting(false));
-  }, [api, sessionId, locale, showToast, t]);
+  }, [api, sessionId, showToast, t]);
 
-  return { requesting, scoreAll };
+  const scoreAll = useCallback(() => start(() => api.requestMockTestScoring(sessionId, locale)),
+    [start, api, sessionId, locale]);
+  const retryFailed = useCallback(() => start(() => api.retryMockTestScoring(sessionId, locale)),
+    [start, api, sessionId, locale]);
+
+  return { requesting, scoreAll, retryFailed };
 }
