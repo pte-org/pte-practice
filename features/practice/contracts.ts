@@ -63,6 +63,10 @@ export interface PracticeReviewItem {
   result: PracticeItemResult | null;
   /** CEFR level of the source question; null when unclassified. */
   cefrLevel: string | null;
+  /** Short-lived link to the question's audio (Repeat Sentence, lectures...); null when it has none. */
+  audioUrl?: string | null;
+  /** Short-lived link to the question's picture (Describe Image); null when it has none. */
+  imageUrl?: string | null;
 }
 
 export interface PracticeReview {

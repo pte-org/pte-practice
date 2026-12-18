@@ -51,17 +51,25 @@ export const ReviewAnswerPane = ({ item, api }: ReviewAnswerPaneProps): ReactEle
   const dictation = dictationWords(item);
   return (
     <>
-      {item.promptText ? (
+      {item.promptText || item.audioUrl || item.imageUrl ? (
         <section className="review-block review-block-question">
           <h4>{t("review.questionLabel")}</h4>
-          <p className="review-prompt">
+          {item.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- presigned, short-lived URL; not optimizable
+            <img className="review-prompt-image" src={item.imageUrl} alt={t("score.imagePrompt")} />
+          ) : null}
+          {item.audioUrl ? (
+            <audio className="review-audio" controls preload="metadata" src={item.audioUrl}
+              aria-label={t("score.audioPrompt")} />
+          ) : null}
+          {item.promptText ? <p className="review-prompt">
             {/* A blanks prompt marks its gaps as {{0}}; the review numbers them instead of showing the markers.
                 Type-in answers have no per-gap verdicts, so the task type decides, not the rows. */}
             {segments ? segments.map((segment, index) => segment.kind === "text"
               ? <span key={index}>{segment.text}</span>
               : <span key={index} className="review-blank-slot">{segment.index + 1}</span>)
               : item.promptText}
-          </p>
+          </p> : null}
         </section>
       ) : null}
       {/* A skipped question has no answer to show: the question card says it was skipped instead. */}

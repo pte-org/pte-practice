@@ -40,6 +40,6 @@ describe("answer feedback contract", () => {
     });
     const review: PracticeReview = { sessionPublicId: "s", estimatedScores: null, kind: "MOCK_TEST",
       items: [item("NONE"), item("NONE"), item("SCORING"), item("SCORED"), item(null)] };
-    expect(scoringCounts(review)).toEqual({ unscored: 2, scoring: 1 });
+    expect(scoringCounts(review)).toEqual({ unscored: 2, scoring: 1, retryable: 0, notRetryable: 0 });
   });
 });
