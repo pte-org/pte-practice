@@ -28,7 +28,9 @@ export function normalizeReview(response: unknown, sessionPublicId: string): Pra
       options: reviewOptions(item.options),
       score: typeof item.aiScore === "number" ? item.aiScore : typeof item.objectiveScore === "number" ? item.objectiveScore : null,
       result: normalizePracticeItemResult(item.result),
-      cefrLevel: typeof item.cefrLevel === "string" ? item.cefrLevel : null }];
+      cefrLevel: typeof item.cefrLevel === "string" ? item.cefrLevel : null,
+      audioUrl: typeof item.audioUrl === "string" && item.audioUrl ? item.audioUrl : null,
+      imageUrl: typeof item.imageUrl === "string" && item.imageUrl ? item.imageUrl : null }];
   }) : [];
   return { sessionPublicId: typeof record.sessionPublicId === "string" ? record.sessionPublicId : sessionPublicId, items,
     estimatedScores: normalizeEstimatedScores(record.estimatedScores),

@@ -65,7 +65,9 @@ export function ScoreView({ api, sessionId, itemId, initial, compact = false, ca
         <p>{t("score.failed")}</p>
         {/* Say why, so the student knows whether to wait and retry or whether the answer itself was the problem. */}
         <small>{t(scoringFailureReason(result.failureCode))}</small>
-        {result.retryable ? (
+        {/* A mock test retries its failed answers together from the report's own button. */}
+        {result.retryable && !canRequestScoring ? <small>{t("score.retryFromReport")}</small>
+          : result.retryable ? (
           <button className="button button-outline button-pill" type="button" disabled={retrying} onClick={retryScoring}>
             {retrying ? t("score.retrying") : t("score.retry")}
           </button>

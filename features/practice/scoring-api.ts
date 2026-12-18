@@ -56,5 +56,14 @@ export function scoringRequests(request: PracticeRequest, invalid: (code: string
         scoringCount: typeof response?.scoringCount === "number" ? response.scoringCount : 0,
       };
     },
+    /** "Chấm lại các câu lỗi" of a finished mock test: queues again every failed answer that may still be retried. */
+    retryMockTestScoring: async (sessionPublicId: string, language?: Locale): Promise<MockTestScoringStart> => {
+      const response = await request<{ queuedCount?: unknown; scoringCount?: unknown }>(
+        withFeedbackLanguage(`${API_PATHS.practiceSessions}/${sessionPublicId}/scoring/retry`, language), { method: "POST" });
+      return {
+        queuedCount: typeof response?.queuedCount === "number" ? response.queuedCount : 0,
+        scoringCount: typeof response?.scoringCount === "number" ? response.scoringCount : 0,
+      };
+    },
   };
 }

@@ -135,6 +135,7 @@ export interface LocaleDict {
     retry: string;
     retrying: string;
     retryLimit: string;
+    retryFromReport: string;
     failedBusy: string;
     failedDisabled: string;
     failedInvalidAnswer: string;
@@ -492,6 +493,11 @@ export interface LocaleDict {
     scoringAllOne: string;
     scoringAll: string;
     scoreAllError: string;
+    retryFailed: string;
+    retryFailedHint: string;
+    retryFailedHintOne: string;
+    notRetryable: string;
+    notRetryableOne: string;
     eyebrow: string;
     title: string;
     back: string;
