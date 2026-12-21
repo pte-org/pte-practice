@@ -798,7 +798,7 @@ export const en: LocaleDict = {
     errors: {
       quotaExceeded: "You have no questions left today.",
       inFlight: "Your previous question is still being answered. Please wait.",
-      busy: "The assistant is busy. You were not charged, please try again in a few minutes.",
+      busy: "The assistant could not answer this time. You were not charged; send it again or try again in a few minutes.",
       invalidRequest: "That message is not valid. Please check it and try again.",
       network: "Could not reach the server. Check your connection and try again.",
       accessDenied: "Your account does not currently have access to the AI assistant. Check your practice access or try again.",
