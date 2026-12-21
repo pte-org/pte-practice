@@ -19,7 +19,7 @@ export const CHAT_PATHS = {
 export const CHAT_EXERCISE_MAX_CHARS = 1500;
 
 /** Mirrors the server limit (`chat.ai.max-input-chars`); the server stays the authority. */
-export const CHAT_MAX_INPUT_CHARS = 1000;
+export const CHAT_MAX_INPUT_CHARS = 9999;
 
 /**
  * Earlier turns (6 questions and their answers) sent with a new question. The server keeps the same number,

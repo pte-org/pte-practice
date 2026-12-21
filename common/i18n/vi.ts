@@ -798,7 +798,7 @@ export const vi: LocaleDict = {
     errors: {
       quotaExceeded: "Bạn đã hết lượt hỏi hôm nay.",
       inFlight: "Câu hỏi trước vẫn đang được xử lý. Vui lòng đợi.",
-      busy: "Hệ thống đang bận. Bạn không bị trừ lượt, hãy thử lại sau ít phút.",
+      busy: "Trợ lý AI chưa trả lời được câu này. Bạn không bị trừ lượt, hãy gửi lại hoặc thử lại sau ít phút.",
       invalidRequest: "Tin nhắn không hợp lệ. Hãy kiểm tra lại nội dung.",
       network: "Không kết nối được máy chủ. Kiểm tra mạng và thử lại.",
       accessDenied: "Tài khoản hiện chưa có quyền dùng trợ lý AI. Hãy kiểm tra quyền luyện tập hoặc thử lại.",

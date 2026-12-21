@@ -3,6 +3,7 @@ import type { ChatReply, LimitedChatQuota } from "@/features/chat/contracts";
 
 type LimitedReply = Extract<ChatReply, { unlimited: false }>;
 import { chatComposerState, chatReducer, INITIAL_CHAT_STATE, type ChatState } from "@/features/chat/chat-state";
+import { CHAT_MAX_INPUT_CHARS } from "@/features/chat/constants";
 
 const RESET_AT = "2026-10-29T03:00:00Z";
 
@@ -135,8 +136,8 @@ describe("chatComposerState", () => {
     expect(chatComposerState({ quota: null, pending: false, draft: "hello" })).toEqual({ disabled: false, reason: null });
   });
 
-  it("is enabled for exactly 1000 characters", () => {
-    expect(chatComposerState({ quota: quota(5), pending: false, draft: "a".repeat(1000) }).disabled).toBe(false);
+  it("is enabled for a draft exactly at the limit", () => {
+    expect(chatComposerState({ quota: quota(5), pending: false, draft: "a".repeat(CHAT_MAX_INPUT_CHARS) }).disabled).toBe(false);
   });
 
   it("reports pending", () => {
@@ -154,7 +155,7 @@ describe("chatComposerState", () => {
   });
 
   it("reports too_long", () => {
-    expect(chatComposerState({ quota: quota(10), pending: false, draft: "a".repeat(1001) })).toEqual({
+    expect(chatComposerState({ quota: quota(10), pending: false, draft: "a".repeat(CHAT_MAX_INPUT_CHARS + 1) })).toEqual({
       disabled: true,
       reason: "too_long",
     });
@@ -165,16 +166,16 @@ describe("chatComposerState", () => {
   });
 
   it("gives pending priority over exhausted, too_long and empty", () => {
-    expect(chatComposerState({ quota: quota(0), pending: true, draft: "a".repeat(2000) }).reason).toBe("pending");
+    expect(chatComposerState({ quota: quota(0), pending: true, draft: "a".repeat(CHAT_MAX_INPUT_CHARS + 1) }).reason).toBe("pending");
     expect(chatComposerState({ quota: quota(0), pending: true, draft: "" }).reason).toBe("pending");
   });
 
   it("gives exhausted priority over too_long and empty", () => {
-    expect(chatComposerState({ quota: quota(0), pending: false, draft: "a".repeat(2000) }).reason).toBe("exhausted");
+    expect(chatComposerState({ quota: quota(0), pending: false, draft: "a".repeat(CHAT_MAX_INPUT_CHARS + 1) }).reason).toBe("exhausted");
     expect(chatComposerState({ quota: quota(0), pending: false, draft: "" }).reason).toBe("exhausted");
   });
 
   it("gives too_long priority over empty", () => {
-    expect(chatComposerState({ quota: quota(3), pending: false, draft: "a".repeat(1001) }).reason).toBe("too_long");
+    expect(chatComposerState({ quota: quota(3), pending: false, draft: "a".repeat(CHAT_MAX_INPUT_CHARS + 1) }).reason).toBe("too_long");
   });
 });
