@@ -44,8 +44,8 @@ describe("chat constants", () => {
     });
   });
 
-  it("limits a question to 1000 characters and warns at 3 remaining", () => {
-    expect(CHAT_MAX_INPUT_CHARS).toBe(1000);
+  it("limits a question to 9999 characters and warns at 3 remaining", () => {
+    expect(CHAT_MAX_INPUT_CHARS).toBe(9999);
     expect(CHAT_WARNING_THRESHOLD).toBe(3);
   });
 
