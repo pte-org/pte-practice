@@ -15,18 +15,18 @@ describe("validateChatInput", () => {
     expect(validateChatInput(text)).toEqual({ ok: false, reason: "empty" });
   });
 
-  it("accepts exactly 1000 characters", () => {
-    const text = "a".repeat(1000);
+  it("accepts exactly 9999 characters", () => {
+    const text = "a".repeat(9999);
     expect(validateChatInput(text)).toEqual({ ok: true, text });
   });
 
-  it("rejects 1001 characters", () => {
-    expect(validateChatInput("a".repeat(1001))).toEqual({ ok: false, reason: "too_long" });
+  it("rejects one character past the limit", () => {
+    expect(validateChatInput("a".repeat(CHAT_MAX_INPUT_CHARS + 1))).toEqual({ ok: false, reason: "too_long" });
   });
 
   it("measures length after trimming", () => {
-    const padded = `   ${"a".repeat(1000)}   `;
-    expect(validateChatInput(padded)).toEqual({ ok: true, text: "a".repeat(1000) });
+    const padded = `   ${"a".repeat(9999)}   `;
+    expect(validateChatInput(padded)).toEqual({ ok: true, text: "a".repeat(9999) });
   });
 
   it("uses the shared limit constant", () => {
@@ -37,18 +37,18 @@ describe("validateChatInput", () => {
 
 describe("remainingInputChars", () => {
   it("is the full limit for empty text", () => {
-    expect(remainingInputChars("")).toBe(1000);
+    expect(remainingInputChars("")).toBe(9999);
   });
 
   it("counts down as the student types", () => {
-    expect(remainingInputChars("hello")).toBe(995);
+    expect(remainingInputChars("hello")).toBe(9994);
   });
 
   it("is zero at the limit", () => {
-    expect(remainingInputChars("a".repeat(1000))).toBe(0);
+    expect(remainingInputChars("a".repeat(9999))).toBe(0);
   });
 
   it("goes negative past the limit", () => {
-    expect(remainingInputChars("a".repeat(1005))).toBe(-5);
+    expect(remainingInputChars("a".repeat(CHAT_MAX_INPUT_CHARS + 5))).toBe(-5);
   });
 });
