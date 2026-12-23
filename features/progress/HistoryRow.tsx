@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import type { ReactElement } from "react";
-import { ProgressRing, Tooltip } from "@/common/components";
+import { AppIcon, ProgressRing, Tooltip } from "@/common/components";
 import { useTranslation } from "@/common/i18n";
-import { ActivityIcon, entrySection } from "@/features/home/ActivityIcon";
+import { ActivityIcon } from "@/features/home/ActivityIcon";
 import { MOCK_TEST_KIND } from "@/features/practice/constants";
 import type { PracticeCatalogSection, PracticeProgressEntry } from "@/features/practice/contracts";
 import { toneForSection } from "@/features/practice/icon-tones";
@@ -12,7 +12,7 @@ import { PRACTICE_ROUTES } from "@/features/practice/constants";
 import { reviewHref } from "@/features/practice/review-return";
 import { sessionDisplayName } from "@/features/practice/presentation";
 import { EntryScoreBadge } from "./EntryScoreBadge";
-import { entryStatusLabel, isEntryInProgress } from "./history-filter";
+import { entrySection, entryStatusLabel, isEntryInProgress } from "./history-filter";
 
 interface HistoryRowProps {
   entry: PracticeProgressEntry;
@@ -41,7 +41,13 @@ export const HistoryRow = ({ entry, taskName, sections = [], actionLabel }: Hist
       <HistoryIcon entry={entry} sections={sections} />
       <Link className="history-copy history-row-link" href={targetUrl}>
         <strong>{sessionDisplayName(entry, taskName, t)}</strong>
-        <span>{formatDate(entry.completedAt ?? entry.lastActivityAt ?? entry.startedAt)} · {entry.answeredItemCount}/{entry.totalItemCount} · {t(entryStatusLabel(entry))}</span>
+        <span>
+          {formatDate(entry.completedAt ?? entry.lastActivityAt ?? entry.startedAt)} · {entry.answeredItemCount}/{entry.totalItemCount} · {t(entryStatusLabel(entry))}
+          {entry.timingMode ? <> · <span className={`history-timing history-timing-${entry.timingMode.toLowerCase()}`}>
+            {entry.timingMode === "TIMED" ? <AppIcon name="timer" size={13} /> : null}
+            {t(entry.timingMode === "TIMED" ? "progress.historyTimed" : "progress.historyUntimed")}
+          </span></> : null}
+        </span>
       </Link>
       {badges.map((badge) => <span key={badge.key} className={`history-scoring history-scoring-${badge.tone}`}>{badge.text}</span>)}
       <EntryScoreBadge entry={entry} />

@@ -571,7 +571,6 @@ export interface LocaleDict {
     metricCompleted: string;
     metricAnswered: string;
     metricAverage: string;
-    bySkill: string;
     practise: string;
     practiseRemaining: string;
     practiseNewSet: string;
@@ -581,6 +580,11 @@ export interface LocaleDict {
     historyFilterCompleted: string;
     historyFilterAwaitingScore: string;
     historyFilterEmpty: string;
+    historyKind: string;
+    historyKindAll: string;
+    historyKindMock: string;
+    historyTimed: string;
+    historyUntimed: string;
     awaitingTitle: string;
     awaitingHint: string;
     scoreAction: string;
