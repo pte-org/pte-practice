@@ -33,6 +33,8 @@ export { ToastProvider, useToast, DEFAULT_TOAST_DURATION_MS } from "./Toast";
 export { useToastOnChange } from "./useToastOnChange";
 export type { ShowToastOptions, ToastTone } from "./Toast";
 export { Tooltip } from "./Tooltip";
+export { Select } from "./Select";
+export type { SelectOption, SelectProps } from "./Select";
 export { ScoreGauge } from "./ScoreGauge";
 export type { ScoreGaugeProps, ScoreGaugeTone } from "./ScoreGauge";
 export { fadeOutOnRemove } from "./fade-out-on-remove";
