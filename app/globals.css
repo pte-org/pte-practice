@@ -3119,10 +3119,38 @@ html { scrollbar-gutter: stable; }
 .scoring-request p { margin: 0; color: var(--muted-strong); font-size: 0.9rem; }
 .mock-scoring-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .mock-scoring-bar p { margin: 0; color: var(--muted-strong); font-size: 0.92rem; }
-.history-section .history-filters { margin-bottom: 12px; }
+.history-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.history-toolbar .history-filters { flex: 1 1 auto; min-width: 0; }
+.history-kind-select { flex: 0 0 auto; width: auto; }
+/* Select (common/components/Select): a pill trigger and an app-styled listbox in a portal. */
+.select-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 0 12px 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.875rem;
+  font-weight: 600; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
+.select-trigger:hover { border-color: var(--accent); }
+.select-trigger:focus-visible, .select-trigger[data-open] { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.select-trigger:disabled { cursor: not-allowed; opacity: 0.6; }
+.select-trigger-sm { min-height: 32px; padding: 0 10px 0 12px; font-size: 0.8rem; }
+.select-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.select-placeholder { color: var(--muted); font-weight: 500; }
+.select-chevron { flex: 0 0 auto; color: var(--muted); transition: transform 0.15s; }
+.select-trigger[data-open] .select-chevron { transform: rotate(180deg); color: var(--accent); }
+.select-backdrop { position: fixed; inset: 0; z-index: 105; border: 0; background: transparent; cursor: default; }
+.select-list { position: fixed; z-index: 110; max-height: 280px; max-width: calc(100vw - 16px); overflow: auto; margin: 0; padding: 6px; list-style: none;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.18);
+  animation: select-list-in 0.12s ease-out; }
+.select-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 10px;
+  color: var(--text); font-size: 0.875rem; white-space: nowrap; cursor: pointer; }
+.select-option[data-active] { background: var(--surface-raised); }
+.select-option[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-strong); font-weight: 650; }
+.select-option[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
+.select-check { flex: 0 0 auto; color: var(--accent); }
+@keyframes select-list-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .select-list { animation: none; } .select-chevron { transition: none; } }
 .history-scoring { padding: 4px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 650; white-space: nowrap; }
 .history-scoring-warn { background: var(--amber-soft); color: var(--amber); }
 .history-scoring-info { background: var(--accent-soft); color: var(--accent); }
 .history-scoring-error { background: var(--red-soft); color: var(--red); }
 .awaiting-score-section .section-title { display: flex; align-items: center; gap: 8px; }
 .history-more { justify-self: center; margin: 12px auto 0; display: flex; }
+.history-timing { display: inline-flex; align-items: center; gap: 3px; vertical-align: -2px; }
+.history-timing-timed { color: var(--accent); font-weight: 650; }

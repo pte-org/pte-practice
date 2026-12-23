@@ -6,7 +6,7 @@ const entry = (overrides: Partial<PracticeProgressEntry> = {}): PracticeProgress
   sessionPublicId: "s", productCode: "PTE_CORE", title: "Read Aloud", status: "COMPLETED_PENDING_SCORE",
   sessionStatus: "COMPLETED", startedAt: null, lastActivityAt: null, completedAt: null, answeredItemCount: 6,
   draftItemCount: 0, skippedItemCount: 0, totalItemCount: 6, lowConfidenceCount: 0, mediumConfidenceCount: 0,
-  highConfidenceCount: 0, unscoredAiCount: 0, scoringCount: 0, scoringFailedCount: 0, retryableFailedCount: 0, estimatedOverall: null, estimatedScale: null,
+  highConfidenceCount: 0, unscoredAiCount: 0, scoringCount: 0, scoringFailedCount: 0, retryableFailedCount: 0, timingMode: null, estimatedOverall: null, estimatedScale: null,
   score: null, kind: "TASK", skillCode: "SPEAKING", taskCode: "READ_ALOUD", ...overrides,
 });
 

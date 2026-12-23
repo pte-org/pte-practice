@@ -109,6 +109,8 @@ export interface PracticeProgressEntry {
   scoringFailedCount: number;
   /** The failed answers the student can still send to the AI again. */
   retryableFailedCount: number;
+  /** TIMED or UNTIMED; null from servers that predate it. */
+  timingMode: "TIMED" | "UNTIMED" | null;
   /** Estimated overall score of a completed mock test; null for any other session. */
   estimatedOverall: number | null;
   /** The scale the estimate is on; null when there is no estimate. */
@@ -227,6 +229,7 @@ function normalizeProgressEntry(value: unknown): PracticeProgressEntry | null {
     scoringCount: asNumber(record.scoringCount, 0),
     scoringFailedCount: asNumber(record.scoringFailedCount, 0),
     retryableFailedCount: asNumber(record.retryableFailedCount, 0),
+    timingMode: record.timingMode === "TIMED" || record.timingMode === "UNTIMED" ? record.timingMode : null,
     estimatedOverall: asNullableNumber(record.estimatedOverall),
     estimatedScale: normalizeScoreScale(record.estimatedScale),
   };
